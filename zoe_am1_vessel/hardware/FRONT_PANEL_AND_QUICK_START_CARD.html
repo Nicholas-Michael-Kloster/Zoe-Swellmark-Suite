@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>AM-1 Autonomy Monitor - Cart Quick Start Card</title>
+  <link rel="stylesheet" href="card.css">
+</head>
+<body>
+
+  <!-- SIDE 1: FRONT PANEL, 3-STEP SETUP & BLOCK RATINGS -->
+  <section class="sheet" aria-label="Side 1: Setup and Block Ratings">
+    <header class="card-header">
+      <div>
+        <h1>Zoe Swellmark AM-1 Autonomy Monitor</h1>
+        <p class="card-subtitle">Rev A Cart Quick Start Card | 500 kbps Receive-Only CAN + Aux Telemetry</p>
+      </div>
+      <span class="side-badge">SIDE 1: SETUP &amp; RATINGS</span>
+    </header>
+
+    <div class="front-panel-strip">
+      <p class="front-panel-title">Front Panel Layout (Left to Right, Centerline Z = 28.0 mm)</p>
+      <div class="port-row">
+        <div class="port-item">
+          <strong>POWER BTN</strong>
+          <span>16.2 mm (X=28)</span>
+          <span>Tap: Mark / Hold 4s: Halt</span>
+        </div>
+        <div class="port-item">
+          <span class="led-dot led-green"></span>
+          <strong>PWR LED</strong>
+          <span>X=52 (GPIO17)</span>
+        </div>
+        <div class="port-item">
+          <span class="led-dot led-blue"></span>
+          <strong>LOG LED</strong>
+          <span>X=64 (GPIO27)</span>
+        </div>
+        <div class="port-item">
+          <span class="led-dot led-amber"></span>
+          <strong>CART LED</strong>
+          <span>X=76 (GPIO22)</span>
+        </div>
+        <div class="port-item">
+          <strong>USB-A CART</strong>
+          <span>15.5x8 (X=104)</span>
+          <span>AM1_CART Drive</span>
+        </div>
+        <div class="port-item">
+          <strong>DB9 CAN</strong>
+          <span>31x12.5 (X=140)</span>
+          <span>Pin2 L / 3 GND / 7 H</span>
+        </div>
+        <div class="port-item">
+          <strong>DC JACK</strong>
+          <span>12.2 mm (X=174)</span>
+          <span>19V Med PSU</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <article class="box">
+        <h2>3-Step Session Setup (&lt;= 30 s)</h2>
+        <ol class="steps">
+          <li><strong>Plug Power &amp; CAN:</strong> Connect 19V DC barrel plug (X=174) and DB9 exoskeleton tap (X=140). Wait for solid green <strong>POWER</strong> LED (~20 s).</li>
+          <li><strong>Insert Cartridge &amp; Select ID:</strong> Plug labeled <code>AM1_CART</code> USB drive into X=104 (wait for solid green <strong>CART</strong> LED). On tablet (<code>http://127.0.0.1:8080</code>), select pseudonymized ID (e.g., <code>SUBJ001</code>) and session code.</li>
+          <li><strong>Press Start Block:</strong> Tap <strong>Start Block</strong> on tablet (or tap front <strong>POWER BTN</strong>). Verify <strong>LOG</strong> LED blinks steady blue/green while walking.</li>
+        </ol>
+      </article>
+
+      <article class="box">
+        <h2>End-of-Block Ratings (0-10 Scale)</h2>
+        <p>Optional 5-second tap check at the end of each walking or task block:</p>
+        <table class="rating-scale">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th>0 Anchor</th>
+              <th>5 Anchor</th>
+              <th>10 Anchor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pain (0-10)</strong></td>
+              <td>No pain</td>
+              <td>Moderate</td>
+              <td>Worst imaginable</td>
+            </tr>
+            <tr>
+              <td><strong>Fatigue (0-10)</strong></td>
+              <td>Rested</td>
+              <td>Tired</td>
+              <td>Exhausted</td>
+            </tr>
+            <tr>
+              <td><strong>Comfort (0-10)</strong></td>
+              <td>Uncomfortable</td>
+              <td>Acceptable</td>
+              <td>Fully comfortable</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </div>
+
+    <div class="ok-without-box">
+      <h3>Green Time At-a-Glance (A_0.7,w Windowed Autonomy)</h3>
+      <p><strong>Sun / Emerald (&gt;= 0.70):</strong> Strong independent movement | <strong>Amber (0.40 - 0.69):</strong> Mixed / assisted | <strong>Cloudy / Red (&lt; 0.40):</strong> High assist or instability flag</p>
+    </div>
+  </section>
+
+  <!-- SIDE 2: END-OF-SESSION, LED TROUBLESHOOTING & CONSTITUTIONAL NOTICE -->
+  <section class="sheet" aria-label="Side 2: End of Session and Troubleshooting">
+    <header class="card-header">
+      <div>
+        <h1>Zoe Swellmark AM-1 - End-of-Session &amp; Troubleshooting</h1>
+        <p class="card-subtitle">Rev A Cart Quick Start Card | Passive Receive-Only Instrumentation</p>
+      </div>
+      <span class="side-badge">SIDE 2: EJECT &amp; SAFETY</span>
+    </header>
+
+    <div class="box">
+      <h2>End-of-Session Eject Checklist</h2>
+      <ol class="steps">
+        <li>Tap <strong>End Block</strong> (then <strong>End Session</strong>) on the tablet UI and enter optional 0-10 Pain/Fatigue ratings.</li>
+        <li>Confirm <code>SUMMARY.txt</code>, <code>SUMMARY.json</code>, and <code>BLACKBOX.json</code> flush completes (<strong>LOG</strong> stops blinking; <strong>CART</strong> stays solid green).</li>
+        <li>Click <strong>Safe Eject Cartridge</strong> (or hold front <strong>POWER BTN</strong> for 4 s until all LEDs go dark) before pulling the USB drive.</li>
+      </ol>
+    </div>
+
+    <table class="led-table">
+      <thead>
+        <tr>
+          <th>LED</th>
+          <th>Color / Pattern</th>
+          <th>Meaning</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>POWER</strong></td>
+          <td><span class="led-dot led-green"></span> Solid Green</td>
+          <td>OS + edge_daemon healthy (127.0.0.1:8080)</td>
+          <td>Ready to capture</td>
+        </tr>
+        <tr>
+          <td><strong>POWER</strong></td>
+          <td><span class="led-dot led-off"></span> Off</td>
+          <td>Unpowered or halted</td>
+          <td>Check 19V DC plug &amp; outlet; proceed without AM-1 if busy</td>
+        </tr>
+        <tr>
+          <td><strong>LOG</strong></td>
+          <td><span class="led-dot led-blue"></span> Blinking Blue/Green</td>
+          <td>Active block logging (CAN + Aux)</td>
+          <td>Normal capture in progress</td>
+        </tr>
+        <tr>
+          <td><strong>LOG</strong></td>
+          <td><span class="led-dot led-amber"></span> Blinking Amber</td>
+          <td>Mode A/B partial stream (CAN or Aux dropout)</td>
+          <td>Session continues cleanly; inspect DB9/BLE at break</td>
+        </tr>
+        <tr>
+          <td><strong>CART</strong></td>
+          <td><span class="led-dot led-green"></span> Solid Green</td>
+          <td>AM1_CART USB drive mounted &amp; synced</td>
+          <td>Safe to record</td>
+        </tr>
+        <tr>
+          <td><strong>CART</strong></td>
+          <td><span class="led-dot led-amber"></span> Blinking Amber / <span class="led-dot led-red"></span> Red</td>
+          <td>Mode C: Cartridge missing or full (spooling to RAM)</td>
+          <td>Insert spare AM1_CART drive before power-off</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="ok-without-box">
+      <h3>Operational Invariant: "OK without it"</h3>
+      <p>Standard therapy and gait sessions NEVER depend on AM-1. If any cable, cartridge, or tablet step slows down the session, unplug or ignore AM-1 and continue normal care immediately. AM-1 is strictly receive-only (listen-only CAN / UDP) and cannot actuate hardware.</p>
+    </div>
+
+    <div class="const-notice">
+      <strong>NON-CLINICAL COMPUTATIONAL RESEARCH PROTOTYPE NOTICE</strong>
+      advisory_only = True | clinical_action_authorized = False | cure_claim = False | wet_lab_validation_required = True | sentience_claimed = False | zoe_clone_claimed = False | l5_agi_qualified = False. Use pseudonymized IDs only (e.g., SUBJ001). Never enter patient names, dates of birth, or MRNs onto the AM-1 cartridge or browser interface.
+    </div>
+  </section>
+
+</body>
+</html>

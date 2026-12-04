@@ -1,0 +1,6 @@
+stage_id,stage_name,mathematical_operator,computational_implementation,domain_bridge
+1,Auditory Meter & Cadence,C_meter(t) = exp(-lambda_m * H_meter(t)),Beat-tap inter-onset variance & live acoustic envelope,Temporal rhythmic predictability gating attentional resonance
+2,Dorsal Loop vs. Subwords,"w_t |-> (u_{t,1}, ..., u_{t,m_t})",Deterministic subword tokenization & syllable structure,Phonological loop alignment with discrete sequence units
+3,N400 Semantic Surprise,S_t = -log2 P(w_t | w_{1:t-1}) and A_{p_t(w_t)}(p_t),Exact log-sum-exp over causal logits & rival-candidate count,Goldilocks surprisal peak paired with active rival cohort size
+4,Anti-Cliche / Zero-Noise Creativity,Bandpass KKT root p_t*(x) and K_band(p_t*),48-step machine-precision bisection on dual threshold mu_t*,Sparse capped-Tsallis support suppressing tail noise and cliche monopoly
+5,Fast-Mapping & Aesthetic Chills,"Phi_map(p*_{t-1}, p*_t) via Diverge -> Crystallize","Closed-loop annealing of (lambda_t, tau_max,t) + vocal gain (1 + gamma * Phi_voice)",Simultaneous low-tier pruning and high-tier focus crossover

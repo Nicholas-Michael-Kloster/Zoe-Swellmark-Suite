@@ -1,0 +1,4 @@
+PAT=subj07;SES=week1_day1;TYPE=knee_gait;N=160;M=0.52;G=0.45;VG=0.12;K=0.47
+PAT=subj07;SES=week2_day1;TYPE=knee_gait;N=172;M=0.60;G=0.55;VG=0.17;K=0.54
+PAT=subj07;SES=week3_day2;TYPE=knee_gait;N=184;M=0.68;G=0.64;VG=0.21;K=0.61
+PAT=golden10;SES=vector_v1;TYPE=canonical_check;N=10;M=0.56;G=0.30;VG=0.10;K=0.52

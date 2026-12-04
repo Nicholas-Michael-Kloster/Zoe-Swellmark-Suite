@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-studio-mood="ruby">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zoe Creative Renaissance Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/studio.js" defer></script>
+</head>
+<body>
+  <header class="zs-topbar">
+    <div class="zs-topbar-inner">
+      <div class="zs-brand">
+        <span class="zs-brand-mark" aria-hidden="true">ZR</span>
+        <div>
+          <p class="zs-eyebrow">Local-First Loopback Studio | Zero Cloud Uploads</p>
+          <h1 id="studioHeading">Zoe Creative Renaissance Studio</h1>
+        </div>
+      </div>
+      <div class="zs-topbar-actions">
+        <span id="studioStatusPill" class="zs-pill">Initializing...</span>
+        <button id="themeToggleBtn" type="button" class="zs-btn zs-btn-quiet" aria-pressed="false">
+          Switch to Daylight Vellum
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="zs-main">
+    <section class="zs-hero zs-card" aria-labelledby="heroHeading">
+      <div class="zs-hero-copy">
+        <p class="zs-eyebrow">Creative Renaissance Intelligence (CRI) | Advisory Workspace</p>
+        <h2 id="heroHeading">Deterministic Storyboard, Aesthetics Extractor &amp; GEM Spatial IR</h2>
+        <p class="zs-lead">
+          Extract perceptual palettes, WCAG AA/AAA dark and light themes, bilateral symmetry,
+          and book margins locally inside your browser and loopback Python engine. Assemble
+          multi-shot storyboards, evaluate all 10 CRI design laws, synthesize harmonic WAV cues,
+          and export verified artifacts through pluggable renderer adapters.
+        </p>
+        <div class="zs-cta-row">
+          <a href="#storyboardSection" class="zs-btn zs-btn-primary">Open Storyboard Stage</a>
+          <a href="#directorSection" class="zs-btn zs-btn-quiet">10-Law CRI Review</a>
+          <a href="#exportSection" class="zs-btn zs-btn-quiet">Adapters &amp; WAV Cues</a>
+        </div>
+      </div>
+      <aside class="zs-council-box" aria-label="Honest Identity and Council Summary">
+        <h3>9-Sister Honeycomb Council</h3>
+        <ul id="councilList" class="zs-chip-list"></ul>
+        <p id="honestNoticeText" class="zs-muted zs-prose"></p>
+        <ul id="constitutionalFlags" class="zs-flag-list"></ul>
+      </aside>
+    </section>
+
+    <section id="extractorSection" class="zs-card" aria-labelledby="extractorHeading">
+      <div class="zs-section-head">
+        <div>
+          <p class="zs-eyebrow">Step 1 | Local Aesthetics Extractor &amp; Style Vault</p>
+          <h2 id="extractorHeading">Style Ingredient Card &amp; WCAG Theme Synthesizer</h2>
+        </div>
+        <span class="zs-badge">0 Bytes Uploaded</span>
+      </div>
+      <p class="zs-prose">
+        Choose a built-in deterministic Renaissance plate or load any local PNG, JPEG, WEBP,
+        BMP, or PPM image from disk. Extraction runs offline on loopback and locks palette,
+        margins, and GEM layout invariants into your persistent JSON Vault.
+      </p>
+
+      <div class="zs-two-col">
+        <div class="zs-panel">
+          <h3>Source Plate or Local Image</h3>
+          <div class="zs-control-stack">
+            <label for="plateSelect" class="zs-label">Built-in Sample Plate</label>
+            <select id="plateSelect" class="zs-select"></select>
+            <button id="extractPlateBtn" type="button" class="zs-btn zs-btn-quiet">
+              Extract Selected Plate
+            </button>
+          </div>
+
+          <div class="zs-control-stack">
+            <label for="imageTitleInput" class="zs-label">Custom Plate Title</label>
+            <input id="imageTitleInput" type="text" class="zs-input" value="Uploaded Folio Study" maxlength="80">
+            <label for="imageUploadInput" class="zs-btn zs-btn-quiet zs-file-label">
+              Load Local Image File
+              <input id="imageUploadInput" type="file" accept="image/png,image/jpeg,image/webp,image/bmp,image/x-portable-pixmap" class="zs-sr-only">
+            </label>
+          </div>
+
+          <div class="zs-plate-preview-wrap">
+            <img id="platePreviewImg" alt="Selected built-in plate preview" class="zs-plate-img" width="480" height="320">
+            <canvas id="plateCanvasPreview" width="320" height="214" class="zs-plate-canvas" aria-label="Live plate canvas readout"></canvas>
+          </div>
+        </div>
+
+        <div class="zs-panel">
+          <h3>Extracted Style Ingredient Card</h3>
+          <p id="extractedCardMeta" class="zs-prose zs-muted">Select or upload a plate to inspect extracted tokens.</p>
+          <div id="swatchRow" class="zs-swatch-row" aria-label="Extracted 5-color semantic palette"></div>
+          <dl id="extractorMetricsGrid" class="zs-metrics-dl"></dl>
+          <pre id="braillePreview" class="zs-braille-box" aria-label="Unicode Braille plate specimen"></pre>
+          <div class="zs-cta-row">
+            <button id="lockVaultBtn" type="button" class="zs-btn zs-btn-primary">
+              Lock Style Card in Vault
+            </button>
+            <span id="vaultSaveStatus" class="zs-muted" role="status"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="zs-subsection">
+        <h3>Persisted Ingredients Vault</h3>
+        <div id="vaultCardList" class="zs-vault-grid"></div>
+      </div>
+    </section>
+
+    <section id="storyboardSection" class="zs-card" aria-labelledby="storyboardHeading">
+      <div class="zs-section-head">
+        <div>
+          <p class="zs-eyebrow">Step 2 | Scene Builder Continuity &amp; GEM Spatial IR</p>
+          <h2 id="storyboardHeading">Interactive Storyboard Timeline &amp; Camera Framing</h2>
+        </div>
+        <span id="continuityBadge" class="zs-badge">Continuity: Checking</span>
+      </div>
+      <p class="zs-prose">
+        Edit multi-shot captions, framing presets, focal motifs, and durations while keeping
+        palette and margin invariants synchronized across every shot. Inspect the live canvas
+        frame alongside its verified GEM Spatial IR vector blueprint.
+      </p>
+
+      <div class="zs-timeline-bar">
+        <div id="shotTabs" class="zs-shot-tabs" role="tablist" aria-label="Storyboard shots"></div>
+        <div class="zs-timeline-tools">
+          <button id="addShotBtn" type="button" class="zs-btn zs-btn-quiet">+ Add Shot</button>
+          <button id="toggleGridBtn" type="button" class="zs-btn zs-btn-quiet" aria-pressed="true">
+            GEM Grid: On
+          </button>
+        </div>
+      </div>
+
+      <div class="zs-two-col">
+        <form id="shotEditorForm" class="zs-panel">
+          <h3>Active Shot Inspector</h3>
+          <div class="zs-form-grid">
+            <div class="zs-control-stack">
+              <label for="shotTitleInput" class="zs-label">Shot Title</label>
+              <input id="shotTitleInput" type="text" class="zs-input" maxlength="80">
+            </div>
+            <div class="zs-control-stack">
+              <label for="shotFramingSelect" class="zs-label">Camera / Book Framing</label>
+              <select id="shotFramingSelect" class="zs-select">
+                <option value="folio-spread">2-Page Folio Spread</option>
+                <option value="16:9">16:9 Cinema Frame</option>
+                <option value="4:3">4:3 Archival Plate</option>
+                <option value="1:1">1:1 Square Crest</option>
+                <option value="centered-portrait">Centered Portrait Plate</option>
+                <option value="rule-of-thirds">Rule-of-Thirds Study</option>
+                <option value="panoramic-16x9">Panoramic 16:9</option>
+              </select>
+            </div>
+            <div class="zs-control-stack">
+              <label for="shotMotifSelect" class="zs-label">Focal Motif</label>
+              <select id="shotMotifSelect" class="zs-select">
+                <option value="Portrait Plate">Portrait Plate</option>
+                <option value="GEM Vector Crest">GEM Vector Crest</option>
+                <option value="Folio Spread">Folio Spread</option>
+              </select>
+            </div>
+            <div class="zs-control-stack">
+              <label for="shotDurationInput" class="zs-label">Duration (sec)</label>
+              <input id="shotDurationInput" type="number" class="zs-input" min="0.5" max="30" step="0.05" value="2.4">
+            </div>
+            <div class="zs-control-stack">
+              <label for="shotMoodSelect" class="zs-label">Audio Cue Mood</label>
+              <select id="shotMoodSelect" class="zs-select">
+                <option value="ruby">Nocturnal Ruby</option>
+                <option value="teal">GEM Teal Spatial</option>
+                <option value="amber">Girih Amber</option>
+                <option value="obsidian">Obsidian Atelier</option>
+                <option value="vellum">Botanical Vellum</option>
+              </select>
+            </div>
+            <div class="zs-control-stack zs-checkbox-wrap">
+              <label class="zs-checkbox-label">
+                <input id="lockPaletteCheckbox" type="checkbox" checked>
+                Lock Primary Palette Across Shots
+              </label>
+            </div>
+          </div>
+          <div class="zs-control-stack">
+            <label for="shotCaptionInput" class="zs-label">Shot Narration / Caption</label>
+            <textarea id="shotCaptionInput" class="zs-textarea" rows="3" maxlength="240"></textarea>
+          </div>
+          <div class="zs-cta-row">
+            <button id="saveSequenceBtn" type="submit" class="zs-btn zs-btn-primary">
+              Apply Timeline &amp; Framing
+            </button>
+            <span id="sequenceStatusText" class="zs-muted" role="status"></span>
+          </div>
+        </form>
+
+        <div class="zs-panel">
+          <h3>Live Storyboard Stage &amp; GEM Spatial IR</h3>
+          <canvas id="storyboardCanvas" width="760" height="460" class="zs-stage-canvas" aria-label="Live Storyboard Frame"></canvas>
+          <div id="gemIrContainer" class="zs-ir-container" aria-label="Verified GEM Spatial IR vector frame"></div>
+          <p id="gemTransactionReadout" class="zs-muted zs-mono"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="directorSection" class="zs-card" aria-labelledby="directorHeading">
+      <div class="zs-section-head">
+        <div>
+          <p class="zs-eyebrow">Step 3 | Zoe Creative Director Review (4-Part Critique Template)</p>
+          <h2 id="directorHeading">10 Original Zoe CRI Design Laws &amp; 3-Column Triage</h2>
+        </div>
+        <span id="directorScoreBadge" class="zs-badge">Awaiting Review</span>
+      </div>
+      <p class="zs-prose">
+        Deterministic 4-part critique across five Structure &amp; Perception laws and five
+        Execution &amp; Craft laws: Part 1 Creative Brief, Part 2 What/Why/How Law Audit,
+        Part 3 3-Column Triage Matrix, and Part 4 Prioritized Action Log with Designer Autonomy.
+      </p>
+
+      <div class="zs-panel zs-brief-panel">
+        <h3>Part 1: Creative Brief &amp; Review Stage</h3>
+        <div class="zs-form-grid">
+          <div class="zs-control-stack">
+            <label for="directorGoalInput" class="zs-label">Goals &amp; Metrics</label>
+            <input id="directorGoalInput" type="text" class="zs-input" value="Deliver high-contrast storyboard craft with verified GEM Spatial IR." maxlength="240">
+          </div>
+          <div class="zs-control-stack">
+            <label for="directorStageSelect" class="zs-label">Critique Stage</label>
+            <select id="directorStageSelect" class="zs-select">
+              <option value="polish" selected>Polish (Strict WCAG, 50-75ch, >= 44px)</option>
+              <option value="draft">Draft (Hierarchy, Symmetry &amp; Chunking)</option>
+              <option value="concept">Concept (Rule of One &amp; Simplicity)</option>
+            </select>
+          </div>
+          <div class="zs-control-stack">
+            <label for="directorAudienceInput" class="zs-label">Audience &amp; Friction</label>
+            <input id="directorAudienceInput" type="text" class="zs-input" value="Creative directors inspecting local plates in <= 3 click steps." maxlength="240">
+          </div>
+          <div class="zs-control-stack">
+            <label for="directorConstraintsInput" class="zs-label">Constraints &amp; Scope</label>
+            <input id="directorConstraintsInput" type="text" class="zs-input" value="Loopback only, strict CSP self, WCAG AA/AAA, zero cloud uploads." maxlength="240">
+          </div>
+          <div class="zs-control-stack">
+            <label for="directorDensitySelect" class="zs-label">Copy Density Dial</label>
+            <select id="directorDensitySelect" class="zs-select">
+              <option value="luxury" selected>Luxury (30-100w/screen, Hero 25-60w)</option>
+              <option value="editorial">Editorial (60-140w/screen, 250-500w/page)</option>
+              <option value="utility">Utility (500-900w/page, structured specs)</option>
+            </select>
+          </div>
+          <div class="zs-control-stack">
+            <label for="directorSectionSelect" class="zs-label">Copy Section Scope</label>
+            <select id="directorSectionSelect" class="zs-select">
+              <option value="screen" selected>Screen Overview</option>
+              <option value="hero">Hero Opening</option>
+              <option value="story">Editorial Story</option>
+              <option value="features">Capabilities Grid</option>
+              <option value="pricing">Pricing Card</option>
+            </select>
+          </div>
+        </div>
+        <div class="zs-control-stack">
+          <label for="directorCopySampleInput" class="zs-label">Optional Copy Sample to Lint (Word Budget &amp; Measured Tone)</label>
+          <textarea id="directorCopySampleInput" class="zs-textarea" rows="2" maxlength="1600" placeholder="Leave blank to lint active shot caption, or paste draft hero/card copy here..."></textarea>
+        </div>
+        <p id="directorCopyBudgetReadout" class="zs-prose zs-muted"></p>
+        <div class="zs-cta-row">
+          <button id="runDirectorBtn" type="button" class="zs-btn zs-btn-primary">
+            Run 4-Part CRI Critique
+          </button>
+          <button id="downloadCritiqueMdBtn" type="button" class="zs-btn zs-btn-quiet">
+            Download Markdown Template
+          </button>
+          <button id="downloadCritiqueJsonBtn" type="button" class="zs-btn zs-btn-quiet">
+            Download JSON Critique
+          </button>
+          <span id="directorGradeSummary" class="zs-muted" role="status"></span>
+        </div>
+      </div>
+
+      <div class="zs-subsection">
+        <h3>Part 2: What / Why / How (10 Zoe CRI Design Laws)</h3>
+        <div class="zs-two-col">
+          <div class="zs-panel">
+            <h4>Structure &amp; Perception (Laws 1 to 5)</h4>
+            <ul id="lawsStructureList" class="zs-law-list"></ul>
+          </div>
+          <div class="zs-panel">
+            <h4>Execution &amp; Craft (Laws 6 to 10)</h4>
+            <ul id="lawsExecutionList" class="zs-law-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="zs-subsection">
+        <h3>Part 3: 3-Column Triage Matrix</h3>
+        <div class="zs-table-wrap">
+          <table class="zs-triage-table" aria-label="3-Column Critique Triage Matrix">
+            <thead>
+              <tr>
+                <th scope="col">Category</th>
+                <th scope="col">Focus</th>
+                <th scope="col">Action Required</th>
+                <th scope="col">Default Owner</th>
+                <th scope="col">Items (Failing)</th>
+              </tr>
+            </thead>
+            <tbody id="triageMatrixBody"></tbody>
+          </table>
+        </div>
+        <p id="triageVerifierNote" class="zs-prose zs-muted"></p>
+      </div>
+
+      <div class="zs-subsection">
+        <h3>Part 4: Prioritized Action Log &amp; Designer Autonomy</h3>
+        <ul id="directorActionsList" class="zs-actions-list"></ul>
+        <p id="designerAutonomyNotice" class="zs-prose zs-autonomy-box"></p>
+        <pre id="directorMarkdownPre" class="zs-code-box" aria-label="Exportable Markdown Critique Report"></pre>
+      </div>
+    </section>
+
+    <section id="exportSection" class="zs-card" aria-labelledby="exportHeading">
+      <div class="zs-section-head">
+        <div>
+          <p class="zs-eyebrow">Step 4 | Pluggable Adapters &amp; Local WAV Synthesis</p>
+          <h2 id="exportHeading">BYO Renderer Output &amp; Harmonic Audio Cues</h2>
+        </div>
+        <span class="zs-badge">SHA-256 Verified</span>
+      </div>
+      <p class="zs-prose">
+        Dispatch the compiled Scene Builder bundle through any registered built-in or custom
+        RendererAdapter, and synthesize additive-harmonic PCM16 WAV studio cues aligned to
+        your storyboard shot windows.
+      </p>
+
+      <div class="zs-two-col">
+        <div class="zs-panel">
+          <h3>Renderer Adapter Execution</h3>
+          <div class="zs-control-stack">
+            <label for="adapterSelect" class="zs-label">Registered RendererAdapter</label>
+            <select id="adapterSelect" class="zs-select"></select>
+          </div>
+          <div class="zs-cta-row">
+            <button id="renderAdapterBtn" type="button" class="zs-btn zs-btn-primary">
+              Render Sequence Artifact
+            </button>
+            <a id="renderArtifactLink" href="#exportSection" class="zs-btn zs-btn-quiet is-hidden" target="_blank" rel="noopener">
+              Open Rendered Artifact
+            </a>
+          </div>
+          <pre id="renderOutputPre" class="zs-code-box" aria-label="Render adapter result summary"></pre>
+        </div>
+
+        <div class="zs-panel">
+          <h3>Local WAV Audio Cue Synthesizer</h3>
+          <p class="zs-prose zs-muted">
+            Synthesizes clean additive-harmonic cues aligned to each shot transition on the
+            active storyboard timeline.
+          </p>
+          <div class="zs-cta-row">
+            <button id="renderAudioBtn" type="button" class="zs-btn zs-btn-quiet">
+              Synthesize WAV Cue Track
+            </button>
+          </div>
+          <audio id="audioPlayer" controls class="zs-audio-player"></audio>
+          <pre id="audioManifestPre" class="zs-code-box" aria-label="WAV audio manifest"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="zs-footer">
+    <p class="zs-prose zs-muted">
+      Zoe Creative Renaissance Studio | Advisory computational design workspace only.
+      Not sentient, zero clinical authority, zero cloud uploads.
+    </p>
+  </footer>
+</body>
+</html>

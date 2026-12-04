@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nuclide-research.com/schemas/exo-autonomy-v1.json",
+  "title": "Zoe Swellmark Exoskeleton & Rehabilitation Autonomy Schema Suite (v1)",
+  "description": "Non-clinical computational biomechanics research schemas (advisory_only=true, clinical_action_authorized=false; not a cleared medical device).",
+  "$defs": {
+    "AutonomyConstitution": {
+      "type": "object",
+      "required": [
+        "advisory_only",
+        "clinical_action_authorized",
+        "cure_claim",
+        "wet_lab_validation_required",
+        "sentience_claimed",
+        "zoe_clone_claimed",
+        "l5_agi_qualified"
+      ],
+      "properties": {
+        "advisory_only": { "type": "boolean", "const": true },
+        "clinical_action_authorized": { "type": "boolean", "const": false },
+        "cure_claim": { "type": "boolean", "const": false },
+        "wet_lab_validation_required": { "type": "boolean", "const": true },
+        "sentience_claimed": { "type": "boolean", "const": false },
+        "zoe_clone_claimed": { "type": "boolean", "const": false },
+        "l5_agi_qualified": { "type": "boolean", "const": false }
+      },
+      "additionalProperties": false
+    },
+    "DeviceEntry": {
+      "type": "object",
+      "required": ["device_type", "device_model", "side", "assist_mode"],
+      "properties": {
+        "device_type": { "enum": ["knee_exo", "ankle_exo", "arm_robot", "hip_exo", "other"] },
+        "device_model": { "type": "string", "minLength": 1 },
+        "side": { "enum": ["left", "right", "bilateral", "n/a"] },
+        "assist_mode": { "type": "string" },
+        "firmware_version": { "type": "string" }
+      }
+    },
+    "AutonomyEvent": {
+      "type": "object",
+      "required": [
+        "event_id", "patient_id", "session_id", "timestamp_start", "timestamp_end",
+        "device_context", "task_context", "signals_summary", "safety_flags", "scores"
+      ],
+      "properties": {
+        "event_id": { "type": "string", "minLength": 1 },
+        "patient_id": { "type": "string", "description": "Pseudonymous research-local identifier (no MRN/PII)" },
+        "session_id": { "type": "string" },
+        "timestamp_start": { "type": "string", "format": "date-time" },
+        "timestamp_end": { "type": "string", "format": "date-time" },
+        "environment": { "type": "string" },
+        "device_context": {
+          "type": "object",
+          "required": ["devices"],
+          "properties": {
+            "devices": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/DeviceEntry" } }
+          }
+        },
+        "task_context": {
+          "type": "object",
+          "required": ["task_type", "task_name", "rehab_phase"],
+          "properties": {
+            "task_type": { "enum": ["gait_cycle", "reach", "functional_task"] },
+            "task_name": { "type": "string" },
+            "rehab_phase": { "enum": ["early", "middle", "late"] },
+            "target_speed_m_s": { "type": "number", "minimum": 0 },
+            "target_description": { "type": "string" }
+          }
+        },
+        "signals_summary": { "type": "object" },
+        "patient_ratings": {
+          "type": "object",
+          "properties": {
+            "comfort": { "type": "number", "minimum": 0, "maximum": 1 },
+            "pain": { "type": "number", "minimum": 0, "maximum": 1 },
+            "fatigue": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "safety_flags": {
+          "type": "object",
+          "required": ["instability", "aborted"],
+          "properties": {
+            "instability": { "type": "boolean" },
+            "aborted": { "type": "boolean" }
+          }
+        },
+        "scores": {
+          "type": "object",
+          "required": ["p_raw", "p_type", "p_version"],
+          "properties": {
+            "p_raw": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+            "p_type": { "type": "string" },
+            "components": { "type": "object", "additionalProperties": { "type": "number" } },
+            "p_version": { "type": "string" }
+          }
+        }
+      }
+    },
+    "EventGroupSummary": {
+      "type": "object",
+      "required": ["p_type", "n_events", "p_stats", "A_tau", "K_phi"],
+      "properties": {
+        "p_type": { "type": "string" },
+        "n_events": { "type": "integer", "minimum": 0 },
+        "p_stats": {
+          "type": "object",
+          "required": ["mean", "median", "p25", "p75"],
+          "properties": {
+            "mean": { "type": "number" },
+            "median": { "type": "number" },
+            "p25": { "type": "number" },
+            "p75": { "type": "number" }
+          }
+        },
+        "A_tau": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 } },
+        "K_phi": {
+          "type": "object",
+          "properties": {
+            "uniform": { "type": ["number", "null"] },
+            "early": { "type": ["number", "null"] },
+            "late": { "type": ["number", "null"] }
+          }
+        }
+      }
+    },
+    "SessionSummary": {
+      "type": "object",
+      "required": ["patient_id", "session_id", "date", "devices_used", "rehab_phase", "per_event_group"],
+      "properties": {
+        "patient_id": { "type": "string" },
+        "session_id": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "devices_used": { "type": "array", "items": { "type": "string" } },
+        "rehab_phase": { "enum": ["early", "middle", "late"] },
+        "per_event_group": { "type": "array", "items": { "$ref": "#/$defs/EventGroupSummary" } },
+        "triggered_rules": { "type": "array", "items": { "type": "string" } },
+        "constitution": { "$ref": "#/$defs/AutonomyConstitution" }
+      }
+    },
+    "PatientAutonomyProfile": {
+      "type": "object",
+      "required": ["patient_id", "devices", "sessions"],
+      "properties": {
+        "patient_id": { "type": "string" },
+        "diagnosis_category": { "type": "string" },
+        "constitution": { "$ref": "#/$defs/AutonomyConstitution" },
+        "devices": { "type": "array", "items": { "type": "object" } },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["session_id", "date", "rehab_phase", "summary"],
+            "properties": {
+              "session_id": { "type": "string" },
+              "date": { "type": "string" },
+              "rehab_phase": { "enum": ["early", "middle", "late"] },
+              "summary": { "$ref": "#/$defs/SessionSummary" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

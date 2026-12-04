@@ -1,0 +1,19 @@
+[package]
+name = "poetic-resonance-studio"
+version = "0.2.0"
+description = "Accessible-Volume Poetic Resonance Engine (Rust YIN DSP + Bandpass KKT + WebGPU Logits)"
+authors = ["NuClide Research"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[lib]
+name = "poetic_resonance_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0.5", features = [] }
+
+[dependencies]
+tauri = { version = "2.2.0", features = [] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

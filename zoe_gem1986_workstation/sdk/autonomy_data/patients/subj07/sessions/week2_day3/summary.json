@@ -1,0 +1,83 @@
+{
+  "patient_id": "subj07",
+  "session_id": "week2_day3",
+  "date": "2026-11-27",
+  "devices_used": [
+    "KneeExo_V5",
+    "AnkleExo_A2",
+    "ArmRobot_R1"
+  ],
+  "rehab_phase": "early",
+  "per_event_group": [
+    {
+      "p_type": "knee_gait",
+      "n_events": 60,
+      "p_stats": {
+        "mean": 0.7587,
+        "median": 0.7503,
+        "p25": 0.7312,
+        "p75": 0.79
+      },
+      "A_tau": {
+        "0.50": 1.0,
+        "0.70": 0.9333,
+        "0.85": 0.0167
+      },
+      "K_phi": {
+        "uniform": 0.7587,
+        "early": 0.7829,
+        "late": 0.728
+      }
+    },
+    {
+      "p_type": "ankle_gait",
+      "n_events": 50,
+      "p_stats": {
+        "mean": 0.8349,
+        "median": 0.8346,
+        "p25": 0.8177,
+        "p75": 0.8577
+      },
+      "A_tau": {
+        "0.50": 1.0,
+        "0.70": 1.0,
+        "0.85": 0.32
+      },
+      "K_phi": {
+        "uniform": 0.8349,
+        "early": 0.8539,
+        "late": 0.8104
+      }
+    },
+    {
+      "p_type": "arm_reach",
+      "n_events": 30,
+      "p_stats": {
+        "mean": 0.825,
+        "median": 0.8263,
+        "p25": 0.8109,
+        "p75": 0.8398
+      },
+      "A_tau": {
+        "0.50": 1.0,
+        "0.70": 1.0,
+        "0.85": 0.1333
+      },
+      "K_phi": {
+        "uniform": 0.825,
+        "early": 0.8374,
+        "late": 0.8088
+      }
+    }
+  ],
+  "triggered_rules": [],
+  "constitution": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  }
+}

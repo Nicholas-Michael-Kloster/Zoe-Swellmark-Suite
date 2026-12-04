@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zoe-autonomy-lab"
+version = "0.1.0"
+description = "Zoe Swellmark Autonomy Lab: multi-generation task-reliability benchmark, normalized layer-cake ruler, and non-invasive behavioral tomography scanner."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+gemini = ["google-genai>=1.0"]
+openai = ["openai>=1.0"]
+yaml = ["pyyaml>=6.0"]
+
+[project.scripts]
+zoe-autonomy-lab = "zoe_autonomy_lab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["zoe_autonomy_lab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

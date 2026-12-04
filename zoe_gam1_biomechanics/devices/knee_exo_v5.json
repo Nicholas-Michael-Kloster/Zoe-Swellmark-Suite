@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0.0",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "disclaimer": "Computational biomechanics and assistive-robotics research instrumentation only (not a cleared medical device, clinical diagnosis, or patient treatment recommendation)."
+  },
+  "device_id": "knee_exo_v5",
+  "modality": "knee",
+  "display_name": "Unilateral Powered Knee Exoskeleton (Research Rig v5)",
+  "sample_rate_hz": 100,
+  "normalization": {
+    "mass_kg_ref": 75.0,
+    "height_m_ref": 1.72,
+    "bw_h_denominator_formula": "mass_kg * 9.80665 * height_m",
+    "bw_h_ref_nm": 1265.0578,
+    "moment_scale_fraction_bwh": 0.0355715
+  },
+  "safety_limits": {
+    "M_safe_max": 1.0,
+    "M_safe_max_nm_ref": 45.0,
+    "MTC_safe": 0.018,
+    "torque_saturation_nm": 40.0,
+    "pain_gate_threshold": 0.6
+  },
+  "can_bus": {
+    "bitrate_kbps": 1000,
+    "frames": {
+      "0x100": {
+        "rate_hz": 100,
+        "signals": [
+          "knee_angle_deg",
+          "knee_vel_deg_s",
+          "gait_phase_norm"
+        ],
+        "units": {
+          "knee_angle_deg": "deg",
+          "knee_vel_deg_s": "deg/s",
+          "gait_phase_norm": "ratio_0_1"
+        },
+        "scaling": {
+          "knee_angle_deg": 0.01,
+          "knee_vel_deg_s": 0.1,
+          "gait_phase_norm": 0.0001
+        }
+      },
+      "0x101": {
+        "rate_hz": 100,
+        "signals": [
+          "torque_nm",
+          "normalized_moment",
+          "torque_saturated_flag"
+        ],
+        "units": {
+          "torque_nm": "Nm",
+          "normalized_moment": "M_safe_max_ratio",
+          "torque_saturated_flag": "bool"
+        },
+        "scaling": {
+          "torque_nm": 0.01,
+          "normalized_moment": 0.001,
+          "torque_saturated_flag": 1
+        }
+      },
+      "0x102": {
+        "rate_hz": 100,
+        "signals": [
+          "controller_version_id",
+          "assist_mode",
+          "joint_safety_violation",
+          "stability_intervention"
+        ],
+        "units": {
+          "controller_version_id": "enum",
+          "assist_mode": "enum",
+          "joint_safety_violation": "bool",
+          "stability_intervention": "bool"
+        },
+        "scaling": {
+          "controller_version_id": 1,
+          "assist_mode": 1,
+          "joint_safety_violation": 1,
+          "stability_intervention": 1
+        }
+      },
+      "0x103": {
+        "rate_hz": 100,
+        "signals": [
+          "foot_clearance_m",
+          "step_len_est_m",
+          "emg_envelope_norm",
+          "hr_bpm"
+        ],
+        "units": {
+          "foot_clearance_m": "m",
+          "step_len_est_m": "m",
+          "emg_envelope_norm": "ratio_0_1",
+          "hr_bpm": "bpm"
+        },
+        "scaling": {
+          "foot_clearance_m": 0.0001,
+          "step_len_est_m": 0.001,
+          "emg_envelope_norm": 0.001,
+          "hr_bpm": 0.5
+        }
+      }
+    }
+  },
+  "scoring_profiles": {
+    "early": {
+      "week_range": "1-2",
+      "weights": {
+        "w_perf_speed": 0.12,
+        "w_assist_timing": 0.13,
+        "w_load_safety": 0.18,
+        "w_effort_zone": 0.12,
+        "w_symmetry": 0.17,
+        "w_comfort_pain": 0.28
+      },
+      "tolerances": {
+        "sigma_speed_m_s": 0.18,
+        "target_effort": 0.42,
+        "sigma_effort": 0.22,
+        "sigma_phase_error": 0.12,
+        "sigma_moment_norm": 0.25
+      }
+    },
+    "late": {
+      "week_range": "6+",
+      "weights": {
+        "w_perf_speed": 0.16,
+        "w_assist_timing": 0.08,
+        "w_load_safety": 0.10,
+        "w_effort_zone": 0.22,
+        "w_symmetry": 0.26,
+        "w_comfort_pain": 0.18
+      },
+      "tolerances": {
+        "sigma_speed_m_s": 0.12,
+        "target_effort": 0.62,
+        "sigma_effort": 0.22,
+        "sigma_phase_error": 0.12,
+        "sigma_moment_norm": 0.25
+      }
+    }
+  }
+}

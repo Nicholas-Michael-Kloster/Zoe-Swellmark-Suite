@@ -1,0 +1,55 @@
+{
+  "event_id": "subj07_week2_day3_ankle_0002",
+  "patient_id": "subj07",
+  "session_id": "week2_day3",
+  "timestamp_start": "2026-11-27T09:30:11.000Z",
+  "timestamp_end": "2026-11-27T09:30:11.850Z",
+  "environment": "treadmill",
+  "device_context": {
+    "devices": [
+      {
+        "device_type": "ankle_exo",
+        "device_model": "AnkleExo_A2",
+        "side": "left",
+        "assist_mode": "dorsi_push_v2",
+        "firmware_version": "2.1.0"
+      }
+    ]
+  },
+  "task_context": {
+    "task_type": "gait_cycle",
+    "task_name": "level_walk_clearance",
+    "rehab_phase": "early"
+  },
+  "signals_summary": {
+    "mtc_cm": 2.442,
+    "step_len_paretic_m": 0.54,
+    "step_len_nonparetic_m": 0.582,
+    "peak_ankle_moment_norm": 0.893,
+    "user_effort_proxy": 0.493,
+    "dorsi_phase_error": 0.086,
+    "planta_phase_error": 0.062
+  },
+  "patient_ratings": {
+    "comfort": 0.8,
+    "pain": 0.1,
+    "fatigue": 0.3
+  },
+  "safety_flags": {
+    "instability": false,
+    "aborted": false
+  },
+  "scores": {
+    "p_raw": 0.8289,
+    "p_type": "ankle_gait",
+    "components": {
+      "clearance_score": 1.0,
+      "symmetry_score": 0.6877,
+      "load_safety": 1.0,
+      "effort_score": 0.842,
+      "timing_score": 0.4771,
+      "comfort_pain": 0.85
+    },
+    "p_version": "exo_autonomy_ankle_v1"
+  }
+}

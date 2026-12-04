@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Poetic Resonance Studio — Tauri 2.0 Accessible-Volume &amp; WebGPU Engine</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar">
+      <div>
+        <h1 class="brand-title">Poetic Resonance Studio · Tauri 2.0</h1>
+        <p class="brand-sub">Native Rust YIN Prosody &amp; Bandpass KKT Engine + WebGPU Transformers.js Logits (Linux &amp; Android)</p>
+      </div>
+      <div class="row-wrap">
+        <span id="runtimeBadge" class="pill">Checking Tauri IPC...</span>
+        <span id="gpuBadge" class="pill">Checking WebGPU...</span>
+        <button id="btnSavePoem" type="button" class="btn btn-emerald">Save to Anthology</button>
+      </div>
+    </header>
+
+    <!-- Local WebGPU Model Bar -->
+    <section class="card" style="margin-bottom: 16px;">
+      <div class="row-wrap">
+        <div>
+          <strong style="font-size: 0.84rem;">On-Device Causal LLM Logit Worker</strong>
+          <span id="llmStatusPill" class="pill" style="margin-left: 8px; color: #fde68a;">Heuristic Warmup</span>
+          <div id="llmSubstatus" style="font-size: 0.73rem; color: #94a3b8; margin-top: 4px;">
+            Click Load Neural Model to stream exact BPE subword surprisal S_t and 49,152-vocab logits into the Rust Bandpass KKT solver.
+          </div>
+        </div>
+        <div class="row-wrap">
+          <select id="modelSelect" class="select-ctrl" aria-label="Causal language model">
+            <option value="onnx-community/SmolLM2-135M-ONNX">SmolLM2-135M Base (~118MB)</option>
+            <option value="HuggingFaceTB/SmolLM2-135M-Instruct">SmolLM2-135M Instruct (~118MB)</option>
+            <option value="Xenova/gpt2">GPT-2 Base 124M (~125MB)</option>
+          </select>
+          <select id="deviceSelect" class="select-ctrl" aria-label="Compute backend">
+            <option value="auto">Auto (WebGPU → WASM)</option>
+            <option value="webgpu">WebGPU</option>
+            <option value="wasm">WASM (q8)</option>
+          </select>
+          <button id="btnLoadModel" type="button" class="btn btn-indigo">Load Neural Model</button>
+        </div>
+      </div>
+      <div id="progressRow" style="display: none; margin-top: 10px; font-size: 0.72rem; color: #c7d2fe;">
+        <span id="progressText">Downloading...</span>
+      </div>
+    </section>
+
+    <div class="grid-main">
+      <!-- LEFT COLUMN: Live Poem Stage, Mic YIN Prosody & Custom Editor -->
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <section class="card">
+          <div class="row-wrap" style="padding-bottom: 10px; border-bottom: 1px solid rgba(51,65,85,0.6);">
+            <select id="presetSelect" class="select-ctrl" style="min-width: 240px;">
+              <option value="coined">1. Coined-Word Ballad (Novel Subwords + Fast-Map)</option>
+              <option value="lyric">2. Metered Lyric Stanza (Diverge → Crystallize)</option>
+              <option value="nocturne">3. Internal-Rhyme Nocturne (High Prosodic Lock)</option>
+              <option value="prose">4. Flat Prose Baseline (Control)</option>
+            </select>
+            <div class="row-wrap">
+              <button id="btnPlay" type="button" class="btn btn-primary">Start Pacer</button>
+              <button id="btnTap" type="button" class="btn">Tap Beat [Space]</button>
+              <button id="btnMic" type="button" class="btn" style="border-color: #f43f5e; color: #fda4af;">Live Mic + YIN Pitch</button>
+              <button id="btnReset" type="button" class="btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="row-wrap" style="margin-top: 10px; font-size: 0.75rem; color: #94a3b8;">
+            <span id="poemHeaderTitle" style="font-weight: 600; color: #e2e8f0;">Coined-Word Ballad</span>
+            <span id="wordCounter" class="pill">Word 1 / 22</span>
+          </div>
+
+          <div id="poemStage" class="verse-stage"></div>
+
+          <!-- Active Token Telemetry -->
+          <div style="background: #090d16; border: 1px solid rgba(51,65,85,0.75); border-radius: 12px; padding: 12px;">
+            <div class="row-wrap">
+              <div>
+                <span style="font-size: 0.70rem; color: #94a3b8;">ACTIVE TOKEN:</span>
+                <strong id="activeWordLabel" style="font-size: 1.05rem; margin-left: 6px;">—</strong>
+                <span id="activeSubwords" class="pill" style="margin-left: 6px; color: #e9d5ff;">—</span>
+              </div>
+              <span id="phasePill" class="pill" style="color: #6ee7b7;">Diverge</span>
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-cell"><div class="kpi-label">Prosodic Lock</div><div id="valMeter" class="kpi-val" style="color:#6ee7b7;">0.85</div></div>
+              <div class="kpi-cell"><div class="kpi-label">N400 S_t</div><div id="valSurprisal" class="kpi-val" style="color:#93c5fd;">6.2b</div></div>
+              <div class="kpi-cell"><div class="kpi-label">Fast-Map Φ</div><div id="valFastMap" class="kpi-val" style="color:#d8b4fe;">0.90</div></div>
+              <div class="kpi-cell"><div class="kpi-label">Resonance R_t</div><div id="valResonance" class="kpi-val" style="color:#fde68a;">64.0</div></div>
+            </div>
+            <div id="topPredsLine" style="font-size: 0.73rem; color: #94a3b8;">Top predictions appear once neural logits load.</div>
+          </div>
+        </section>
+
+        <!-- Live YIN Pitch + Acoustic Envelope -->
+        <section class="card">
+          <div class="row-wrap" style="margin-bottom: 8px; font-size: 0.76rem;">
+            <strong>Live Acoustic Waveform &amp; YIN Pitch (F0)</strong>
+            <span id="yinReadout" class="pill">F0: — Hz · H_meter: 0.22b</span>
+          </div>
+          <div class="wave-wrap">
+            <canvas id="waveCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+          </div>
+        </section>
+
+        <!-- Custom Poem Box -->
+        <section class="card">
+          <div class="row-wrap" style="margin-bottom: 8px;">
+            <strong style="font-size: 0.82rem;">Custom Poem / Live Anthology Input</strong>
+            <button id="btnLoadCustom" type="button" class="btn btn-primary">Analyze Stanza</button>
+          </div>
+          <textarea id="customPoemInput" rows="4" class="text-ctrl" style="width: 100%; font-family: Charter, Georgia, serif; font-size: 0.92rem;" placeholder="Paste or write lines of poetry here..."></textarea>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Accessible Volume A_tau(p*) Staircase, Bandpass Controls & Trajectory Chart -->
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <section class="card">
+          <div class="row-wrap" style="margin-bottom: 8px;">
+            <strong style="font-size: 0.84rem;">Accessible Volume A_τ(p*) &amp; Bandpass KKT Policy</strong>
+            <button id="btnSampleNext" type="button" class="btn btn-emerald">Append p* Word</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-cell"><div class="kpi-label">Support A₀(p*)</div><div id="valA0" class="kpi-val" style="color:#6ee7b7;">5</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Band A_τmin</div><div id="valATau" class="kpi-val" style="color:#93c5fd;">5</div></div>
+            <div class="kpi-cell"><div class="kpi-label">Tail Leak</div><div id="valLeak" class="kpi-val" style="color:#fde68a;">0%</div></div>
+            <div class="kpi-cell"><div class="kpi-label">K_band(p*)</div><div id="valKBand" class="kpi-val" style="color:#d8b4fe;">0.78</div></div>
+          </div>
+
+          <svg id="staircaseSvg" viewBox="0 0 420 148" style="width:100%; height:auto; background:#090d16; border:1px solid #1e293b; border-radius:12px;">
+            <line x1="28" y1="20" x2="28" y2="118" stroke="#475569" stroke-width="1.1"/>
+            <line x1="28" y1="118" x2="196" y2="118" stroke="#475569" stroke-width="1.1"/>
+            <line id="tauMaxLine" x1="28" y1="68" x2="196" y2="68" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <g id="barsGroup"></g>
+            <text x="112" y="135" fill="#94a3b8" font-size="9.5" text-anchor="middle">Top states: p*(x) vs Softmax</text>
+
+            <line x1="232" y1="20" x2="232" y2="118" stroke="#475569" stroke-width="1.1"/>
+            <line x1="232" y1="118" x2="406" y2="118" stroke="#475569" stroke-width="1.1"/>
+            <path id="stairSm" d="" fill="none" stroke="#64748b" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <path id="stairArea" d="" fill="#38bdf8" fill-opacity="0.16" stroke="none"/>
+            <path id="stairStar" d="" fill="none" stroke="#38bdf8" stroke-width="2.1"/>
+            <text x="319" y="135" fill="#94a3b8" font-size="9.5" text-anchor="middle">Staircase A_τ(p*) (∫A dτ = 1)</text>
+          </svg>
+
+          <div class="slider-grid">
+            <div>
+              <div class="row-wrap"><span>Tsallis α</span><strong id="lblAlpha">2.00</strong></div>
+              <input id="rngAlpha" type="range" min="1.25" max="3.00" step="0.05" value="2.00" />
+            </div>
+            <div>
+              <div class="row-wrap"><span>Explore λ</span><strong id="lblLambda">0.80</strong></div>
+              <input id="rngLambda" type="range" min="0.20" max="2.00" step="0.05" value="0.80" />
+            </div>
+            <div>
+              <div class="row-wrap"><span>Cap τ_max</span><strong id="lblTauMax">0.25</strong></div>
+              <input id="rngTauMax" type="range" min="0.12" max="1.00" step="0.01" value="0.25" />
+            </div>
+          </div>
+
+          <div class="slider-grid" style="grid-template-columns: repeat(2, 1fr); margin-top: 8px;">
+            <div>
+              <div class="row-wrap"><span>N400 Sweet S*</span><strong id="lblSweet">7.2b</strong></div>
+              <input id="rngSweet" type="range" min="3.5" max="18.0" step="0.1" value="7.2" />
+            </div>
+            <div>
+              <div class="row-wrap"><span>Voice Gain γ</span><strong id="lblGamma">0.50</strong></div>
+              <input id="rngGamma" type="range" min="0.0" max="1.2" step="0.05" value="0.50" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Stanza Resonance Trace -->
+        <section class="card">
+          <div class="row-wrap" style="margin-bottom: 8px; font-size: 0.78rem;">
+            <strong>Stanza Resonance R_t &amp; N400 Surprisal Trace</strong>
+            <span id="chillSummary" class="pill" style="color: #fde68a;">Chills: 0</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="traceChart"></canvas>
+          </div>
+        </section>
+
+        <!-- Saved Anthology List -->
+        <section class="card">
+          <strong style="font-size: 0.80rem;">Saved Native Anthology</strong>
+          <div id="anthologyList" style="margin-top: 8px; font-size: 0.75rem; color: #94a3b8;">
+            No saved readings yet. Click "Save to Anthology" to persist stanza scores locally.
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

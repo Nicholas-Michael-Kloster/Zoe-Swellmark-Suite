@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 960" width="1400" height="960">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fc; }
+      .panel { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; rx: 8; }
+      .title { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 12.5px; fill: #475569; }
+      .ptitle { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #1e3a8a; }
+      .wall { fill: #e2e8f0; stroke: #0f172a; stroke-width: 2; }
+      .cavity { fill: #f8fafc; stroke: #334155; stroke-width: 1.2; }
+      .cutout { fill: #0f172a; stroke: #0284c7; stroke-width: 1.5; }
+      .led-pwr { fill: #10b981; stroke: #064e3b; stroke-width: 1.5; }
+      .led-log { fill: #3b82f6; stroke: #1e3a8a; stroke-width: 1.5; }
+      .led-cart { fill: #f59e0b; stroke: #78350f; stroke-width: 1.5; }
+      .rpi { fill: #dcfce7; stroke: #15803d; stroke-width: 1.6; }
+      .hat { fill: #dbeafe; stroke: #1d4ed8; stroke-width: 1.5; stroke-dasharray: 5 3; }
+      .murata { fill: #fef3c7; stroke: #b45309; stroke-width: 1.6; }
+      .boss { fill: #cbd5e1; stroke: #0f172a; stroke-width: 1.2; }
+      .slot { fill: #475569; stroke: #0f172a; stroke-width: 1.2; }
+      .dim { stroke: #0284c7; stroke-width: 1.1; fill: none; }
+      .lbl { font-family: "DejaVu Sans Mono", monospace; font-size: 11px; fill: #0f172a; }
+      .dimtxt { font-family: "DejaVu Sans Mono", monospace; font-size: 10.5px; fill: #0369a1; font-weight: 700; }
+      .pinbox { fill: #f1f5f9; stroke: #334155; stroke-width: 1.5; }
+      .pin-active { fill: #0284c7; stroke: #0f172a; stroke-width: 1.5; }
+      .pin-gnd { fill: #334155; stroke: #0f172a; stroke-width: 1.5; }
+      .pin-nc { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .note { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 11.5px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1400" height="960" />
+  <text class="title" x="30" y="38">ZOE SWELLMARK AM-1 AUTONOMY MONITOR - REV A MECHANICAL BLUEPRINT (200 x 150 x 60 mm)</text>
+  <text class="subtitle" x="30" y="58">Non-Clinical Computational Research Instrumentation | Receive-Only CAN 2.0A (500 kbps) + Ethernet UDP | advisory_only=True, clinical_action_authorized=False</text>
+
+  <!-- Panel 1: Front Panel Elevation -->
+  <rect class="panel" x="30" y="74" width="650" height="410" />
+  <text class="ptitle" x="50" y="102">1. FRONT PANEL ELEVATION (Y = 0..3 mm, Cutout Centerline Z = 28.0 mm)</text>
+  <rect class="wall" x="90.0" y="130.0" width="520.0" height="156.0" />
+  <line x1="90.0" y1="137.8" x2="610.0" y2="137.8" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3" />
+  <line x1="90.0" y1="213.2" x2="610.0" y2="213.2" stroke="#94a3b8" stroke-width="0.9" stroke-dasharray="6 4" />
+
+  <!-- Front cutouts -->
+  <circle class="cutout" cx="162.8" cy="213.2" r="21.1" />
+  <text class="lbl" x="138.8" y="251.2">POWER</text>
+  <text class="dimtxt" x="138.8" y="265.2">16.2 mm</text>
+
+  <circle class="led-pwr" cx="225.2" cy="213.2" r="6.8" />
+  <circle class="led-log" cx="256.4" cy="213.2" r="6.8" />
+  <circle class="led-cart" cx="287.6" cy="213.2" r="6.8" />
+  <text class="lbl" x="211.2" y="195.2">PWR</text>
+  <text class="lbl" x="245.4" y="195.2">LOG</text>
+  <text class="lbl" x="273.6" y="195.2">CART</text>
+  <text class="dimtxt" x="222.4" y="243.2">3x 5.2 mm LEDs</text>
+
+  <rect class="cutout" x="340.2" y="202.8" width="40.3" height="20.8" />
+  <text class="lbl" x="332.4" y="251.2">CARTRIDGE</text>
+  <text class="dimtxt" x="330.4" y="265.2">15.5x8.0 mm</text>
+
+  <rect class="cutout" x="413.7" y="196.9" width="80.6" height="32.5" />
+  <text class="lbl" x="424.0" y="251.2">EXO CAN DB9</text>
+  <text class="dimtxt" x="420.0" y="265.2">31.0x12.5 mm</text>
+
+  <circle class="cutout" cx="542.4" cy="213.2" r="15.9" />
+  <text class="lbl" x="518.4" y="251.2">12-24V DC</text>
+  <text class="dimtxt" x="520.4" y="265.2">12.2 mm</text>
+
+  <!-- Dimensions Panel 1 -->
+  <line class="dim" x1="90.0" y1="318.0" x2="610.0" y2="318.0" />
+  <text class="dimtxt" x="302.0" y="334.0">OUTER WIDTH: 200.0 mm</text>
+  <text class="dimtxt" x="96.0" y="133.8">LID Z=57..60 mm</text>
+  <text class="note" x="50" y="454">Cutout X centers: 28, 52, 64, 76, 104, 140, 174 mm | Wall: 3.0 mm | Material: PETG / ABS / Anodized Aluminum</text>
+
+  <!-- Panel 2: Top Internal Layout -->
+  <rect class="panel" x="710" y="74" width="660" height="450" />
+  <text class="ptitle" x="730" y="102">2. TOP INTERNAL LAYOUT (200 x 150 mm, RPi 4B + CAN HAT + Murata Buck)</text>
+  <rect class="wall" x="760.0" y="100.0" width="520.0" height="390.0" />
+  <rect class="cavity" x="767.8" y="107.8" width="504.4" height="374.4" />
+
+  <!-- Corner bosses -->
+  <circle class="boss" cx="783.4" cy="466.6" r="11.7" />
+  <circle class="boss" cx="1256.6" cy="466.6" r="11.7" />
+  <circle class="boss" cx="783.4" cy="123.4" r="11.7" />
+  <circle class="boss" cx="1256.6" cy="123.4" r="11.7" />
+
+  <!-- Bottom cart-mount slots -->
+  <rect class="slot" x="851.0" y="365.2" width="52.0" height="15.6" />
+  <rect class="slot" x="1137.0" y="365.2" width="52.0" height="15.6" />
+  <text class="dimtxt" x="845.0" y="394.8">SLOT (45,45)</text>
+  <text class="dimtxt" x="1127.0" y="394.8">SLOT (155,45)</text>
+
+  <!-- RPi 4B 56x85 rotated -->
+  <rect class="rpi" x="871.8" y="115.6" width="145.6" height="221.0" />
+  <rect class="hat" x="871.8" y="167.6" width="145.6" height="169.0" />
+  <circle cx="880.9" cy="327.5" r="7.8" fill="#15803d" />
+  <circle cx="1008.3" cy="327.5" r="7.8" fill="#15803d" />
+  <circle cx="880.9" cy="176.7" r="7.8" fill="#15803d" />
+  <circle cx="1008.3" cy="176.7" r="7.8" fill="#15803d" />
+  <text class="lbl" x="884.8" y="224.8">RPi 4B (56x85)</text>
+  <text class="lbl" x="884.8" y="261.2">CAN HAT Z=21..39</text>
+
+  <!-- Rear RJ45 cutout -->
+  <rect class="cutout" x="968.0" y="100.0" width="44.2" height="7.8" />
+  <text class="dimtxt" x="952.1" y="94.0">REAR RJ45 X=88.5, Z=19.0</text>
+
+  <!-- Murata DC/DC Buck -->
+  <rect class="murata" x="1085.0" y="211.8" width="91.0" height="57.2" />
+  <text class="lbl" x="1090.2" y="243.0">Murata</text>
+  <text class="dimtxt" x="1087.6" y="282.0">35x22 Z=3..24</text>
+
+  <text class="dimtxt" x="773.0" y="506.0">FRONT PANEL (Y = 0..3 mm)</text>
+
+  <!-- Panel 3: Side Profile -->
+  <rect class="panel" x="30" y="510" width="650" height="420" />
+  <text class="ptitle" x="50" y="538">3. SIDE SECTION PROFILE (Y = 0..150 mm, Z = 0..60 mm Stackup)</text>
+  <rect class="wall" x="90.0" y="560.0" width="450.0" height="156.0" />
+  <rect class="cavity" x="99.0" y="567.8" width="432.0" height="140.4" />
+  <!-- Lid lip -->
+  <rect fill="#cbd5e1" stroke="#475569" stroke-width="1" x="100.2" y="567.8" width="6.0" height="7.8" />
+  <rect fill="#cbd5e1" stroke="#475569" stroke-width="1" x="523.8" y="567.8" width="6.0" height="7.8" />
+  <!-- RPi stackup -->
+  <rect fill="#94a3b8" x="277.5" y="692.6" width="18.0" height="15.6" />
+  <rect fill="#94a3b8" x="451.5" y="692.6" width="18.0" height="15.6" />
+  <rect class="rpi" x="267.0" y="687.4" width="255.0" height="5.2" />
+  <rect class="hat" x="267.0" y="614.6" width="195.0" height="46.8" />
+  <rect class="murata" x="345.0" y="653.6" width="66.0" height="54.6" />
+  <!-- Front & Rear cutouts in side view -->
+  <rect class="cutout" x="90.0" y="627.0" width="9.0" height="32.5" />
+  <rect class="cutout" x="531.0" y="647.8" width="9.0" height="37.7" />
+
+  <text class="lbl" x="276.0" y="638.0">CAN HAT (Z=21..39)</text>
+  <text class="dimtxt" x="276.0" y="596.4">Headroom to lip: 15.0 mm (Z=39..54)</text>
+  <text class="lbl" x="114.0" y="679.6">6 mm standoffs (Z=3..9)</text>
+  <text class="dimtxt" x="90.0" y="740.0">Y = 0 (Front)</text>
+  <text class="dimtxt" x="495.0" y="740.0">Y = 150 (Rear RJ45 Z=19)</text>
+  <text class="note" x="50" y="885">Body: Z in [0, 57] | Lid Top: Z in [57, 60] | Notched Lip: Z in [54, 57] | Corner M3 Bosses: (9,9),(191,9),(9,141),(191,141)</text>
+
+  <!-- Panel 4: CiA 303-1 DB9 Pinout -->
+  <rect class="panel" x="710" y="545" width="660" height="385" />
+  <text class="ptitle" x="730" y="575">4. CiA 303-1 DB9 FEMALE CAN PINOUT &amp; HARNESS SPEC</text>
+  <polygon class="pinbox" points="800,610 1280,610 1255,755 825,755" />
+
+  <!-- Top row: Pins 1..5 -->
+  <circle class="pin-nc" cx="860" cy="655" r="20" />
+  <text class="lbl" x="856" y="659">1</text>
+  <text class="note" x="844" y="690">NC</text>
+
+  <circle class="pin-active" cx="950" cy="655" r="20" />
+  <text class="lbl" x="946" y="659" fill="#ffffff">2</text>
+  <text class="dimtxt" x="932" y="690">CAN_L</text>
+
+  <circle class="pin-gnd" cx="1040" cy="655" r="20" />
+  <text class="lbl" x="1036" y="659" fill="#ffffff">3</text>
+  <text class="dimtxt" x="1028" y="690">GND</text>
+
+  <circle class="pin-nc" cx="1130" cy="655" r="20" />
+  <text class="lbl" x="1126" y="659">4</text>
+  <text class="note" x="1116" y="690">NC</text>
+
+  <circle class="pin-nc" cx="1220" cy="655" r="20" />
+  <text class="lbl" x="1216" y="659">5</text>
+  <text class="note" x="1200" y="690">SHLD</text>
+
+  <!-- Bottom row: Pins 6..9 -->
+  <circle class="pin-nc" cx="905" cy="718" r="20" />
+  <text class="lbl" x="901" y="722">6</text>
+
+  <circle class="pin-active" cx="995" cy="718" r="20" />
+  <text class="lbl" x="991" y="722" fill="#ffffff">7</text>
+  <text class="dimtxt" x="977" y="750">CAN_H</text>
+
+  <circle class="pin-nc" cx="1085" cy="718" r="20" />
+  <text class="lbl" x="1081" y="722">8</text>
+
+  <circle class="pin-nc" cx="1175" cy="718" r="20" />
+  <text class="lbl" x="1171" y="722">9</text>
+
+  <text class="note" x="735" y="792">CAN Mode: 500 kbps CAN 2.0A, strictly receive-only (ip link set can0 type can bitrate 500000 listen-only on)</text>
+  <text class="note" x="735" y="814">Termination: 120 Ohm switchable jumper on Waveshare RS485 CAN HAT (enable only at bus end)</text>
+  <text class="note" x="735" y="836">CAN IDs: 0x100 (Angle/Vel), 0x101 (Torque/Current), 0x102 (Gait Phase), 0x103 (Assist Mode), 0x10F (Clock), 0x1FF (Fault/Seq)</text>
+  <text class="note" x="735" y="858">Front Panel GPIO: GPIO17=POWER LED, GPIO27=LOG LED, GPIO22=CART LED, GPIO5=Momentary Pushbutton (330-1k Ohm series R)</text>
+  <text class="note" x="735" y="880">Power: 5.5 x 2.1 mm DC Barrel Jack (12-24V DC / IEC60601-1 19V Medical PSU) -> Murata OKI-78SR-5/3.0 (5V 3A regulated)</text>
+</svg>

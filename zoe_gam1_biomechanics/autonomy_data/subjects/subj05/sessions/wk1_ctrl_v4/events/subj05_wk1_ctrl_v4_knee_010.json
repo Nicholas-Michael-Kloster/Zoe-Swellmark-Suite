@@ -1,0 +1,46 @@
+{
+  "schema_type": "autonomy_event",
+  "schema_version": "1.0.0",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "disclaimer": "Computational biomechanics and assistive-robotics research instrumentation only (not a cleared medical device, clinical diagnosis, or patient treatment recommendation)."
+  },
+  "event_id": "subj05_wk1_ctrl_v4_knee_010",
+  "subject_id": "subj05",
+  "session_id": "wk1_ctrl_v4",
+  "controller_version": "ctrl_v4",
+  "week_of_rehab": 1,
+  "event_group": "knee",
+  "device_id": "knee_exo_v5",
+  "t_start_ms": 9360,
+  "t_end_ms": 10440,
+  "p_score": 0.6863843176296968,
+  "safety_gate": 1.0,
+  "safety_flags": {
+    "joint_safety_violation": false,
+    "stability_intervention": false,
+    "torque_saturated": false,
+    "major_instability": false
+  },
+  "components": {
+    "perf_score": 0.4999,
+    "assist_timing_score": 0.3233,
+    "load_safety_score": 1.0,
+    "effort_score": 0.5367,
+    "symmetry_score": 0.8429,
+    "comfort_pain_score": 0.7024
+  },
+  "metrics": {
+    "speed_m_s": 0.5952,
+    "target_speed_m_s": 0.72,
+    "phase_error_norm": 0.1355,
+    "step_len_paretic_m": 0.3787,
+    "step_len_nonparetic_m": 0.5199
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "zoe_swellmark_gam1_session_v1",
+  "p_type": "arm_reach",
+  "rehab_phase": "early",
+  "patient_id": "SUBJ_0001",
+  "session_id": "S01",
+  "p_values": [
+    0.805,
+    0.7412,
+    0.68,
+    0.9125,
+    0.5,
+    0.7,
+    0.85,
+    0.42,
+    0.61,
+    0.775,
+    0.88,
+    0.645
+  ],
+  "advisory_only": true,
+  "clinical_action_authorized": false,
+  "cure_claim": false,
+  "wet_lab_validation_required": true,
+  "sentience_claimed": false,
+  "zoe_clone_claimed": false,
+  "l5_agi_qualified": false,
+  "actuator_command_issued": false
+}

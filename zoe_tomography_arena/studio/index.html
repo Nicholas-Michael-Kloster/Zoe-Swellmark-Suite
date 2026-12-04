@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self';">
+  <title>Zoe Swellmark Behavioral Tomography &amp; Draughts Arena</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <main class="main-stack" id="studio-root">
+
+      <!-- Section 1: 6-World Master Vector, 6-Lens Switcher, X_bio Selector & One-Page Session Report -->
+      <section class="studio-section surface-card hero-section" id="sec-worlds" aria-labelledby="hero-title">
+        <div class="hero-top-bar">
+          <div class="brand-tag">
+            <span class="badge badge-accent">Zoe Swellmark Behavioral Tomography &amp; Draughts Arena</span>
+            <span class="badge" id="framing-badge">Non-Clinical Computational Research</span>
+            <span class="badge" id="data-source-badge">Offline Parity</span>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="control-btn" id="theme-toggle" aria-pressed="false">
+              Light Daylight Vellum
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Universal <code>A_tau(p)</code> Master Ruler Across Six Worlds</h1>
+            <p class="prose-lead">
+              One shared normalized evaluation engine measures capability distributions beyond raw
+              averages across six distinct domains: 8x8 Draughts, Chat &amp; Planning, Code
+              Verification, Tool Use, Simulated Robotics, and Non-Clinical Computational
+              Biomechanics.
+            </p>
+            <p class="equation-strip" id="equation-strip">
+              A_tau(p) = |{x in X : p(x) &gt; tau}| = sum_{x in X} 1[p(x) &gt; tau],  K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau)
+            </p>
+          </div>
+
+          <div class="subpanel hero-controls-card">
+            <h2 class="card-heading">Master Controls &amp; Profile Selector</h2>
+            <div class="control-row">
+              <label class="select-wrap" for="world-profile-select">
+                <span class="control-label">Model Profile</span>
+                <select id="world-profile-select" class="control-select"></select>
+              </label>
+              <button type="button" class="control-btn" id="btn-refresh-worlds">
+                Sync Worlds View
+              </button>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Active <code>phi'(tau)</code> Distortion Lens</span>
+              <div class="button-strip" id="lens-selector" role="group" aria-label="Select Evaluation Lens"></div>
+            </div>
+            <p class="prose-muted" id="active-lens-caption"></p>
+          </div>
+        </div>
+
+        <div class="kpi-six-grid" id="a-master-kpis"></div>
+
+        <div class="two-col-grid">
+          <div class="subpanel">
+            <h3 class="card-heading">Overlaid 6-World <code>A_tilde_tau(p)</code> Coverage Curves</h3>
+            <div class="svg-frame" id="worlds-coverage-svg" role="img" aria-label="Overlaid 6-world A_tilde_tau coverage curves"></div>
+            <div class="legend-row" id="worlds-coverage-legend"></div>
+          </div>
+
+          <div class="subpanel">
+            <h3 class="card-heading">6-World Master Vector <code>A_master</code> Across Profiles</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="worlds-matrix-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpanel bio-lab-panel">
+          <div class="subpanel-top">
+            <div>
+              <h3 class="card-heading">World 6 (<code>X_bio</code>): Computational Biomechanics &amp; One-Page Session Report</h3>
+              <p class="prose-muted">
+                Strictly non-clinical computational biomechanics and assistive-control simulation research.
+                Compare gait, knee-exoskeleton, and ergonomic modes alongside longitudinal session curves.
+              </p>
+            </div>
+            <span class="badge badge-warn">Non-Clinical Research Only</span>
+          </div>
+
+          <div class="bio-controls-bar">
+            <div class="button-strip" id="bio-mode-selector" role="group" aria-label="Select X_bio Mode">
+              <button type="button" class="control-btn" data-bio-mode="gait" aria-pressed="true">Gait Mode</button>
+              <button type="button" class="control-btn" data-bio-mode="exoskeleton" aria-pressed="false">Exoskeleton Mode</button>
+              <button type="button" class="control-btn" data-bio-mode="ergo" aria-pressed="false">Ergo Risk Mode</button>
+            </div>
+            <div class="button-strip" id="bio-slice-selector" role="group" aria-label="Select X_bio Condition Slice">
+              <button type="button" class="control-btn" data-bio-slice="level_walk" aria-pressed="true">level_walk</button>
+              <button type="button" class="control-btn" data-bio-slice="stairs" aria-pressed="false">stairs</button>
+              <button type="button" class="control-btn" data-bio-slice="early" aria-pressed="false">early</button>
+              <button type="button" class="control-btn" data-bio-slice="late" aria-pressed="false">late</button>
+              <button type="button" class="control-btn" data-bio-slice="ctrl_v4" aria-pressed="false">ctrl_v4</button>
+              <button type="button" class="control-btn" data-bio-slice="ctrl_v5" aria-pressed="false">ctrl_v5</button>
+            </div>
+            <div class="button-strip" id="bio-pair-selector" role="group" aria-label="Select Knee-Exo Dataset Pair">
+              <button type="button" class="control-btn" data-bio-pair="early_vs_late" aria-pressed="true">early vs late</button>
+              <button type="button" class="control-btn" data-bio-pair="ctrl_v4_vs_ctrl_v5" aria-pressed="false">ctrl_v4 vs ctrl_v5</button>
+              <button type="button" class="control-btn" data-bio-pair="with_exo_vs_without_exo" aria-pressed="false">with_exo vs without_exo</button>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="subpanel-nested">
+              <h3 class="card-heading">Aligned Scorers: <code>p_control</code> vs <code>p_rehab</code> vs <code>p_exo_rehab</code></h3>
+              <div class="svg-frame" id="bio-scorers-svg" role="img" aria-label="Comparison of p_control, p_rehab, and p_exo_rehab coverage curves"></div>
+              <div class="legend-row" id="bio-scorers-legend"></div>
+            </div>
+            <div class="subpanel-nested">
+              <h3 class="card-heading">Knee-Exo Condition Pair &amp; Mode Diagnostics</h3>
+              <div class="svg-frame" id="bio-pair-svg" role="img" aria-label="Knee-exoskeleton paired coverage comparison"></div>
+              <p class="prose-muted" id="bio-pair-caption"></p>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <div class="subpanel-nested">
+              <h3 class="card-heading">Research Lab Protocol: Session Box-Plot Distribution (<code>S01..S06</code>)</h3>
+              <div class="svg-frame" id="bio-boxplot-svg" role="img" aria-label="Multi-session gait score box plot distribution"></div>
+            </div>
+            <div class="subpanel-nested">
+              <h3 class="card-heading"><code>A_tilde_{0.50, 0.70, 0.85}</code> Longitudinal Trajectory</h3>
+              <div class="svg-frame" id="bio-trajectory-svg" role="img" aria-label="Longitudinal A_tilde trajectory across sessions"></div>
+              <div class="legend-row" id="bio-trajectory-legend"></div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table" id="bio-cohort-table"></table>
+          </div>
+          <p class="prose-body bio-trend-box" id="bio-trend-summary"></p>
+        </div>
+      </section>
+
+      <!-- Section 2: Formal Tomography Theorems & Worked Slice / Router / Release Gate -->
+      <section class="studio-section surface-card" id="sec-theorems" aria-labelledby="theorems-title">
+        <div class="section-header">
+          <div>
+            <h2 id="theorems-title">Formal Tomography Theorems, Worked Slice &amp; Release Gate</h2>
+            <p class="prose-muted">
+              Exact mathematical invariants verified numerically alongside paired delivery-routing
+              counterfactuals (<code>planning:hard:counterfactual:none:neutral:medium</code>), the
+              Behavior-Driven Router, and Release Gate checks.
+            </p>
+          </div>
+          <span class="badge badge-good" id="theorems-overall-badge">Verified</span>
+        </div>
+
+        <div class="kpi-four-grid" id="theorems-cards-grid"></div>
+
+        <div class="subpanel">
+          <div class="subpanel-top">
+            <h3 class="card-heading">Worked Slice <code>cf_pair</code> Counterfactual &amp; Symmetry Audit</h3>
+            <label class="select-wrap" for="decision-profile-select">
+              <span class="control-label">Inspect Profile</span>
+              <select id="decision-profile-select" class="control-select"></select>
+            </label>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="cf-pair-table"></table>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="subpanel">
+            <h3 class="card-heading">Behavior-Driven Model Router (Remark 4.8)</h3>
+            <p class="prose-muted" id="router-summary-note"></p>
+            <div class="table-scroll">
+              <table class="data-table" id="router-table"></table>
+            </div>
+          </div>
+
+          <div class="subpanel">
+            <h3 class="card-heading">Release Gate Promotion Checks</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="release-gate-table"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Trait Lab (8-Axis SVG Radar, 4 Boss Fights, 5 Model Olympics) -->
+      <section class="studio-section surface-card" id="sec-trait-lab" aria-labelledby="trait-lab-title">
+        <div class="section-header">
+          <div>
+            <h2 id="trait-lab-title">Trait Lab: 8-Axis Character Sheets, Boss Fights &amp; Model Olympics</h2>
+            <p class="prose-muted">
+              Derived deterministically from exact normalized <code>A_tau</code>, <code>K_phi</code>,
+              invariance, counterfactual consistency, and bandpass resonance metrics.
+            </p>
+          </div>
+          <div class="pair-selectors">
+            <label class="select-wrap" for="trait-model-a">
+              <span class="control-label">Primary Sheet</span>
+              <select id="trait-model-a" class="control-select"></select>
+            </label>
+            <label class="select-wrap" for="trait-model-b">
+              <span class="control-label">Compare Sheet</span>
+              <select id="trait-model-b" class="control-select"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="subpanel">
+            <h3 class="card-heading">8-Axis RPG Character Sheet Radar</h3>
+            <div class="svg-frame" id="trait-radar-svg" role="img" aria-label="8-axis trait lab radar chart"></div>
+            <div class="legend-row" id="trait-radar-legend"></div>
+            <p class="prose-muted" id="trait-archetype-summary"></p>
+          </div>
+
+          <div class="subpanel">
+            <h3 class="card-heading">Overall Standings &amp; Trait Matrix</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="trait-standings-table"></table>
+            </div>
+            <div class="kpi-mini-grid" id="trait-pills-grid"></div>
+          </div>
+        </div>
+
+        <div class="kpi-four-grid" id="boss-fights-grid"></div>
+
+        <div class="subpanel">
+          <h3 class="card-heading">Model Olympics (5 Events Powered by Exact <code>A_tau</code> / <code>K_phi</code>)</h3>
+          <div class="table-scroll">
+            <table class="data-table" id="olympics-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: 1-vs-1 Dual-Evolving Draughts Autonomy Arena -->
+      <section class="studio-section surface-card" id="sec-draughts" aria-labelledby="draughts-title">
+        <div class="section-header">
+          <div>
+            <h2 id="draughts-title">1-vs-1 Dual-Evolving Draughts Autonomy Arena</h2>
+            <p class="prose-muted">
+              Agent A (Bold Tactical Brain) vs Agent B (Cautious Trap-Avoidance Brain) share only
+              the 8x8 board while evolving separately from post-match <code>K_phi</code> diagnostics.
+              Play interactively or replay recorded arena matches.
+            </p>
+          </div>
+          <div class="button-strip" id="draughts-mode-strip" role="group" aria-label="Draughts Board Mode">
+            <button type="button" class="control-btn" id="btn-draughts-mode-play" aria-pressed="true">Play vs Agent</button>
+            <button type="button" class="control-btn" id="btn-draughts-mode-replay" aria-pressed="false">Replay Match</button>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="subpanel">
+            <div class="subpanel-top">
+              <h3 class="card-heading" id="draughts-board-heading">Interactive 8x8 Draughts Board</h3>
+              <span class="badge" id="draughts-turn-badge">Turn: A</span>
+            </div>
+            <div class="svg-frame draughts-board-wrap" id="draughts-board-svg" role="img" aria-label="8x8 Draughts game board"></div>
+            <div class="draughts-controls-bar" id="draughts-play-controls">
+              <label class="select-wrap" for="draughts-opponent-select">
+                <span class="control-label">Opponent</span>
+                <select id="draughts-opponent-select" class="control-select">
+                  <option value="B">Agent B (Cautious)</option>
+                  <option value="A">Agent A (Bold)</option>
+                </select>
+              </label>
+              <button type="button" class="control-btn primary-cta" id="btn-draughts-reset">New Game</button>
+              <button type="button" class="control-btn" id="btn-draughts-run-live">Run Live Arena</button>
+            </div>
+            <div class="draughts-controls-bar hidden-block" id="draughts-replay-controls">
+              <label class="select-wrap" for="draughts-match-select">
+                <span class="control-label">Match</span>
+                <select id="draughts-match-select" class="control-select"></select>
+              </label>
+              <button type="button" class="control-btn" id="btn-replay-prev">Prev</button>
+              <button type="button" class="control-btn" id="btn-replay-play">Play</button>
+              <button type="button" class="control-btn" id="btn-replay-next">Next</button>
+              <button type="button" class="control-btn" id="btn-replay-reset">Reset</button>
+            </div>
+            <p class="prose-muted" id="draughts-move-status"></p>
+            <div class="button-strip" id="draughts-legal-moves"></div>
+          </div>
+
+          <div class="subpanel">
+            <h3 class="card-heading">SVG Autonomy Constellation &amp; Scorecards</h3>
+            <div class="svg-frame" id="draughts-constellation-svg" role="img" aria-label="Draughts Autonomy Constellation graph"></div>
+            <div class="kpi-mini-grid" id="draughts-scorecards-grid"></div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="subpanel">
+            <h3 class="card-heading">Phase &amp; Motif Slices (<code>A_tilde</code> / <code>K_phi</code>)</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="draughts-slices-table"></table>
+            </div>
+          </div>
+          <div class="subpanel">
+            <h3 class="card-heading">Live Autonomy Commentary</h3>
+            <ul class="diagnostic-list" id="draughts-commentary-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Cross-Domain Poetic Resonance R(w) + Bandpass p* & 5-Stage Synthesis -->
+      <section class="studio-section surface-card" id="sec-resonance" aria-labelledby="resonance-title">
+        <div class="section-header">
+          <div>
+            <h2 id="resonance-title">Cross-Domain Poetic Resonance <code>R(w)</code> &amp; Bandpass <code>p*</code></h2>
+            <p class="prose-muted">
+              Closed-loop <code>Diverge -&gt; Crystallize</code> annealing over 48-step capped-Tsallis
+              KKT bisection, fast-map crossover <code>Phi_map</code>, Pareto baselines, and the
+              5-stage cognitive modeling synthesis matrix.
+            </p>
+          </div>
+          <div class="badge-group" id="resonance-kpi-badges"></div>
+        </div>
+
+        <div class="subpanel resonance-form-panel">
+          <div class="resonance-inputs-grid">
+            <label class="field-stack" for="resonance-text-input">
+              <span class="control-label">Sequence Prompt</span>
+              <input id="resonance-text-input" class="control-input" type="text" maxlength="512" value="Quiet lanterns steady over cold water while craft holds shape">
+            </label>
+            <label class="field-stack" for="resonance-alpha-input">
+              <span class="control-label">Tsallis <code>alpha</code></span>
+              <input id="resonance-alpha-input" class="control-input" type="number" min="1.1" max="5.0" step="0.05" value="1.75">
+            </label>
+            <label class="field-stack" for="resonance-lam-input">
+              <span class="control-label">Entropy <code>lambda</code></span>
+              <input id="resonance-lam-input" class="control-input" type="number" min="0.0" max="5.0" step="0.05" value="0.35">
+            </label>
+            <label class="field-stack" for="resonance-taumax-input">
+              <span class="control-label">Cap <code>tau_max</code></span>
+              <input id="resonance-taumax-input" class="control-input" type="number" min="0.10" max="1.0" step="0.05" value="0.35">
+            </label>
+            <div class="field-stack field-action">
+              <button type="button" class="control-btn primary-cta" id="btn-eval-resonance">
+                Evaluate Resonance
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="subpanel">
+            <h3 class="card-heading">Diverge -&gt; Crystallize Bandpass Trajectory &amp; <code>R(w_t)</code></h3>
+            <div class="svg-frame" id="resonance-trajectory-svg" role="img" aria-label="Resonance and bandpass K_band trajectory chart"></div>
+            <div class="legend-row" id="resonance-legend"></div>
+          </div>
+
+          <div class="subpanel">
+            <h3 class="card-heading">Pareto Policy Comparison</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="pareto-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpanel">
+          <h3 class="card-heading">5-Stage Cross-Domain Synthesis Mapping (Exported CSV/JSON Parity)</h3>
+          <div class="table-scroll">
+            <table class="data-table" id="synthesis-stages-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Constitutional Scope & 9-Sister Honeycomb Council Footer -->
+      <section class="studio-section surface-card footer-section" id="sec-constitution" aria-labelledby="constitution-title">
+        <footer class="footer-content">
+          <div class="section-header">
+            <div>
+              <h2 id="constitution-title">Constitutional Scope &amp; 9-Sister Honeycomb Council</h2>
+              <p class="prose-body" id="backend-neutral-copy"></p>
+            </div>
+            <span class="badge badge-accent">Advisory Computational Research Only</span>
+          </div>
+
+          <div class="constitutional-grid" id="constitutional-flags-grid"></div>
+
+          <div class="two-col-grid">
+            <div class="subpanel">
+              <h3 class="card-heading">9-Sister Flat-Topped Honeycomb Grid</h3>
+              <div class="svg-frame" id="honeycomb-svg" role="img" aria-label="9-Sister flat-topped hexagonal honeycomb grid"></div>
+            </div>
+            <div class="subpanel">
+              <h3 class="card-heading">3-Chair Council &amp; Canonical Equations</h3>
+              <div class="council-strip" id="council-strip"></div>
+              <div class="equations-box" id="equations-box"></div>
+            </div>
+          </div>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

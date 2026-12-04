@@ -1,0 +1,43 @@
+{
+  "schema_type": "autonomy_event",
+  "schema_version": "1.0.0",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "disclaimer": "Computational biomechanics and assistive-robotics research instrumentation only (not a cleared medical device, clinical diagnosis, or patient treatment recommendation)."
+  },
+  "event_id": "subj05_wk2_ctrl_v4_hip_007",
+  "subject_id": "subj05",
+  "session_id": "wk2_ctrl_v4",
+  "controller_version": "ctrl_v4",
+  "week_of_rehab": 2,
+  "event_group": "hip",
+  "device_id": "hip_exo_h1",
+  "t_start_ms": 6240,
+  "t_end_ms": 7320,
+  "p_score": 0.47415221009149316,
+  "safety_gate": 0.8,
+  "safety_flags": {
+    "joint_safety_violation": false,
+    "stability_intervention": false,
+    "torque_saturated": true,
+    "major_instability": false
+  },
+  "components": {
+    "hip_tracking_score": 0.376,
+    "load_safety_score": 1.0,
+    "pelvic_symmetry_score": 0.3749,
+    "effort_score": 0.4045,
+    "comfort_pain_score": 0.7295
+  },
+  "metrics": {
+    "hip_flexion_deg": 25.872,
+    "step_height_m": 0.0919,
+    "pelvic_obliquity_deg": 3.924
+  }
+}

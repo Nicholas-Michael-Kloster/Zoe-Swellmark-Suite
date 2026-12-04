@@ -1,0 +1,56 @@
+{
+  "event_id": "subj07_week2_day1_knee_0002",
+  "patient_id": "subj07",
+  "session_id": "week2_day1",
+  "timestamp_start": "2026-11-24T09:15:21.000Z",
+  "timestamp_end": "2026-11-24T09:15:21.850Z",
+  "environment": "treadmill",
+  "device_context": {
+    "devices": [
+      {
+        "device_type": "knee_exo",
+        "device_model": "KneeExo_V5",
+        "side": "left",
+        "assist_mode": "adaptive_v5",
+        "firmware_version": "1.2.3"
+      }
+    ]
+  },
+  "task_context": {
+    "task_type": "gait_cycle",
+    "task_name": "level_walk",
+    "rehab_phase": "early",
+    "target_speed_m_s": 0.6
+  },
+  "signals_summary": {
+    "speed_m_s": 0.455,
+    "target_speed_m_s": 0.6,
+    "step_len_paretic_m": 0.54,
+    "step_len_nonparetic_m": 0.662,
+    "peak_knee_moment_norm": 0.805,
+    "user_effort_proxy": 0.42,
+    "phase_error": 0.059
+  },
+  "patient_ratings": {
+    "comfort": 0.62,
+    "pain": 0.25,
+    "fatigue": 0.3
+  },
+  "safety_flags": {
+    "instability": false,
+    "aborted": false
+  },
+  "scores": {
+    "p_raw": 0.6449,
+    "p_type": "knee_gait",
+    "components": {
+      "perf_score": 0.3803,
+      "symmetry_score": 0.3624,
+      "load_safety": 1.0,
+      "effort_score": 0.8869,
+      "assist_timing_score": 0.5543,
+      "comfort_pain": 0.685
+    },
+    "p_version": "exo_autonomy_knee_v1"
+  }
+}

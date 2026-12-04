@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="zoeGemTitle">
+  <title id="zoeGemTitle">Ablation x Zoe Ruby-Sprout Emblem</title>
+  <defs>
+    <linearGradient id="crownTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF6B85"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+    <linearGradient id="tableUpperLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD1DC"/>
+      <stop offset="100%" stop-color="#FB859C"/>
+    </linearGradient>
+    <linearGradient id="tableUpperRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDA4AF"/>
+      <stop offset="100%" stop-color="#F45A76"/>
+    </linearGradient>
+    <linearGradient id="pavInnerLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDB3C0"/>
+      <stop offset="100%" stop-color="#E11D48"/>
+    </linearGradient>
+    <linearGradient id="pavInnerRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9758E"/>
+      <stop offset="100%" stop-color="#BE123C"/>
+    </linearGradient>
+    <linearGradient id="pavOuterLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EC2D56"/>
+      <stop offset="100%" stop-color="#B91038"/>
+    </linearGradient>
+    <linearGradient id="pavOuterRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D91B45"/>
+      <stop offset="100%" stop-color="#9F0E2E"/>
+    </linearGradient>
+    <linearGradient id="sproutLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86F2B4"/>
+      <stop offset="100%" stop-color="#5BD68F"/>
+    </linearGradient>
+    <linearGradient id="sproutRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A7F7CA"/>
+      <stop offset="100%" stop-color="#76E6A7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Ruby Diamond Facets -->
+  <polygon points="34,20 94,20 120,49 64,114 8,49" fill="#C81034" stroke="#B50D2D" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Crown Outer Facets -->
+  <polygon points="34,20 94,20 86,31 42,31" fill="url(#crownTop)"/>
+  <polygon points="34,20 42,31 28,49 8,49" fill="#F2385A"/>
+  <polygon points="94,20 120,49 100,49 86,31" fill="#D8163E"/>
+  <!-- Pavilion Outer Facets -->
+  <polygon points="8,49 28,49 64,96 64,114" fill="url(#pavOuterLeft)"/>
+  <polygon points="100,49 120,49 64,114 64,96" fill="url(#pavOuterRight)"/>
+
+  <!-- Inner Table & Pavilion Facets -->
+  <polygon points="42,31 86,31 64,49" fill="#FFBAC8"/>
+  <polygon points="42,31 64,49 28,49" fill="url(#tableUpperLeft)"/>
+  <polygon points="86,31 100,49 64,49" fill="url(#tableUpperRight)"/>
+  <polygon points="28,49 64,49 64,96" fill="url(#pavInnerLeft)"/>
+  <polygon points="64,49 100,49 64,96" fill="url(#pavInnerRight)"/>
+
+  <!-- Crisp Facet Hairlines -->
+  <g fill="none" stroke="#FFE4EA" stroke-width="1.4" stroke-linejoin="round" stroke-opacity="0.92">
+    <polygon points="34,20 94,20 120,49 64,114 8,49"/>
+    <polygon points="42,31 86,31 100,49 64,96 28,49"/>
+    <line x1="34" y1="20" x2="42" y2="31"/>
+    <line x1="94" y1="20" x2="86" y2="31"/>
+    <line x1="8" y1="49" x2="120" y2="49"/>
+    <line x1="42" y1="31" x2="64" y2="49"/>
+    <line x1="86" y1="31" x2="64" y2="49"/>
+    <line x1="64" y1="49" x2="64" y2="114"/>
+  </g>
+
+  <!-- Gentle Closed Happy Eyes & Smile -->
+  <g fill="none" stroke="#3A222B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 49 44 Q 53 38 57 44"/>
+    <path d="M 71 44 Q 75 38 79 44"/>
+    <path d="M 60 46.5 Q 64 50.5 68 46.5"/>
+  </g>
+
+  <!-- Two-Leaf Mint-Green Sprout -->
+  <g>
+    <path d="M 64 93 L 64 77" fill="none" stroke="#6EE7A2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 64 79 C 56 79 52 74 54 68 C 56 64 62 65 64 72 Z" fill="url(#sproutLeftGrad)"/>
+    <path d="M 64 79 C 72 78 76 72 74 66 C 72 62 66 64 64 72 Z" fill="url(#sproutRightGrad)"/>
+  </g>
+</svg>

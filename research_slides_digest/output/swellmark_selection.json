@@ -1,0 +1,6230 @@
+{
+  "contract": "nuclide-swellmark-selection/v1",
+  "generated_at": "2026-12-04T18:45:00Z",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "cloud_tokens_used": 0,
+    "epistemic_firewall": "measurement != evidence != belief update != action"
+  },
+  "stage1_taxonomy_grouping": {
+    "selected_granularity": "G_8",
+    "tau_min": 0.06,
+    "tau_max": 0.22,
+    "alpha": 1.75,
+    "lam": 0.35,
+    "evaluations": [
+      {
+        "granularity": "G_4",
+        "partition_count": 4,
+        "labels": [
+          "Zoe/OS",
+          "Cryptanalysis/Verification",
+          "Medical/Perception",
+          "CAD/Creative"
+        ],
+        "q_vector": [
+          0.944,
+          0.96275,
+          0.93975,
+          0.93675
+        ],
+        "solve_tau_max": 0.25,
+        "probs": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "k_band": 0.64,
+        "tail_leak": 0.0,
+        "a_tau_min": 4,
+        "max_prob": 0.25,
+        "cliche_capped_count": 4,
+        "working_memory_penalty": 0.35,
+        "monopoly_penalty": 0.5,
+        "net_bandpass_score": -0.21,
+        "kkt_max_residual": 0.0,
+        "sum_error": 0.0,
+        "monopoly_infeasible_at_0_22": true
+      },
+      {
+        "granularity": "G_8",
+        "partition_count": 8,
+        "labels": [
+          "algorithms-info-theory",
+          "machine-intelligence-calibration",
+          "systems-os-infrastructure",
+          "formal-verification-safety",
+          "computational-biology-proteomics",
+          "spatial-geometry-biomechanics",
+          "optics-audio-multimodal",
+          "human-ai-creative-design"
+        ],
+        "q_vector": [
+          0.958,
+          0.977,
+          0.911,
+          0.9675,
+          0.9415,
+          0.937,
+          0.938,
+          0.9365
+        ],
+        "solve_tau_max": 0.22,
+        "probs": [
+          0.13660005,
+          0.15577694,
+          0.0920686,
+          0.14610981,
+          0.12047335,
+          0.11616449,
+          0.11711861,
+          0.11568815
+        ],
+        "k_band": 0.52,
+        "tail_leak": 0.0,
+        "a_tau_min": 8,
+        "max_prob": 0.15577694,
+        "cliche_capped_count": 0,
+        "working_memory_penalty": 0.0,
+        "monopoly_penalty": 0.0,
+        "net_bandpass_score": 0.52,
+        "kkt_max_residual": 1.1102230246251565e-16,
+        "sum_error": 0.0,
+        "monopoly_infeasible_at_0_22": false
+      },
+      {
+        "granularity": "G_16",
+        "partition_count": 16,
+        "labels": [
+          "algorithms-info-theory-core",
+          "algorithms-info-theory-aux",
+          "machine-intelligence-calibration-core",
+          "machine-intelligence-calibration-aux",
+          "systems-os-infrastructure-core",
+          "systems-os-infrastructure-aux",
+          "formal-verification-safety-core",
+          "formal-verification-safety-aux",
+          "computational-biology-proteomics-core",
+          "computational-biology-proteomics-aux",
+          "spatial-geometry-biomechanics-core",
+          "spatial-geometry-biomechanics-aux",
+          "optics-audio-multimodal-core",
+          "optics-audio-multimodal-aux",
+          "human-ai-creative-design-core",
+          "human-ai-creative-design-aux"
+        ],
+        "q_vector": [
+          1.0,
+          0.818,
+          1.0,
+          0.837,
+          0.971,
+          0.771,
+          1.0,
+          0.8275,
+          1.0,
+          0.8015,
+          0.997,
+          0.797,
+          0.998,
+          0.798,
+          0.9965,
+          0.7965
+        ],
+        "solve_tau_max": 0.22,
+        "probs": [
+          0.12891869,
+          0.0,
+          0.12891869,
+          0.00388326,
+          0.10135916,
+          0.0,
+          0.12891869,
+          0.00061878,
+          0.12891869,
+          0.0,
+          0.12599217,
+          0.0,
+          0.12696581,
+          0.0,
+          0.12550605,
+          0.0
+        ],
+        "k_band": 0.51549796,
+        "tail_leak": 0.00450204,
+        "a_tau_min": 8,
+        "max_prob": 0.12891869,
+        "cliche_capped_count": 0,
+        "working_memory_penalty": 0.9,
+        "monopoly_penalty": 0.0,
+        "net_bandpass_score": -0.38900408,
+        "kkt_max_residual": 1.3877787807814457e-16,
+        "sum_error": 6.661338147750939e-16,
+        "monopoly_infeasible_at_0_22": false
+      }
+    ],
+    "priority_ranking": [
+      {
+        "rank": 1,
+        "area_id": "machine-intelligence-calibration",
+        "public_title": "Machine Intelligence & Calibration",
+        "sister_lead": "zoe",
+        "q_area": 0.977,
+        "p_star": 0.15577694
+      },
+      {
+        "rank": 2,
+        "area_id": "formal-verification-safety",
+        "public_title": "Formal Verification, Binary Analysis & Safety",
+        "sister_lead": "mono",
+        "q_area": 0.9675,
+        "p_star": 0.14610981
+      },
+      {
+        "rank": 3,
+        "area_id": "algorithms-info-theory",
+        "public_title": "Algorithms & Information Theory",
+        "sister_lead": "sage",
+        "q_area": 0.958,
+        "p_star": 0.13660005
+      },
+      {
+        "rank": 4,
+        "area_id": "computational-biology-proteomics",
+        "public_title": "Computational Biology & Structural Proteomics",
+        "sister_lead": "flora",
+        "q_area": 0.9415,
+        "p_star": 0.12047335
+      },
+      {
+        "rank": 5,
+        "area_id": "optics-audio-multimodal",
+        "public_title": "Optics, Audio & Multimodal Perception",
+        "sister_lead": "lumen",
+        "q_area": 0.938,
+        "p_star": 0.11711861
+      },
+      {
+        "rank": 6,
+        "area_id": "spatial-geometry-biomechanics",
+        "public_title": "Spatial Geometry & Biomechanics",
+        "sister_lead": "tetra",
+        "q_area": 0.937,
+        "p_star": 0.11616449
+      },
+      {
+        "rank": 7,
+        "area_id": "human-ai-creative-design",
+        "public_title": "Human-AI Creative Design & Editorial Craft",
+        "sister_lead": "gemma",
+        "q_area": 0.9365,
+        "p_star": 0.11568815
+      },
+      {
+        "rank": 8,
+        "area_id": "systems-os-infrastructure",
+        "public_title": "Systems & OS Infrastructure",
+        "sister_lead": "tosi",
+        "q_area": 0.911,
+        "p_star": 0.0920686
+      }
+    ]
+  },
+  "stage2_deck_hierarchy": {
+    "selected_hierarchy": "master_plus_8_areas",
+    "deck_count": 9,
+    "total_slides": 60,
+    "evaluations": [
+      {
+        "hierarchy": "single_master",
+        "deck_count": 1,
+        "total_slides": 12,
+        "max_slides_per_deck": 12,
+        "k_band": 0.3486003,
+        "tail_leak": 0.1113997,
+        "depth_coverage_penalty": 0.45,
+        "fragmentation_penalty": 0.0,
+        "net_score": -0.21279939
+      },
+      {
+        "hierarchy": "master_plus_8_areas",
+        "deck_count": 9,
+        "total_slides": 60,
+        "max_slides_per_deck": 12,
+        "k_band": 0.46,
+        "tail_leak": 0.0,
+        "a_tau_min": 9,
+        "deck_probs": [
+          0.14015666,
+          0.11862219,
+          0.13716782,
+          0.07588019,
+          0.12781087,
+          0.10308213,
+          0.09894033,
+          0.09985705,
+          0.09848276
+        ],
+        "depth_coverage_penalty": 0.0,
+        "fragmentation_penalty": 0.0,
+        "net_score": 0.46
+      },
+      {
+        "hierarchy": "per_artifact_24",
+        "deck_count": 24,
+        "total_slides": 96,
+        "max_slides_per_deck": 4,
+        "k_band": 0.37817412,
+        "tail_leak": 0.14182588,
+        "depth_coverage_penalty": 0.0,
+        "fragmentation_penalty": 0.7,
+        "net_score": -0.46365175
+      }
+    ],
+    "master_slide_count": 12,
+    "area_slide_count": 6
+  },
+  "stage3_trajectories": {
+    "00-master-overview": {
+      "t_bridge": 6,
+      "t_horizon": 11,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 8,
+          "a_craft": 8,
+          "policy": {
+            "probs": [
+              0.25,
+              0.20569320165909866,
+              0.16724674896255046,
+              0.13167494902285742,
+              0.09919293631643647,
+              0.07007718811069223,
+              0.044702589366444424,
+              0.023622203499633686,
+              0.007790183062286929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.44214313790034465,
+            "nu": 0.33060467636188307,
+            "expected_q": 0.7628695336933452,
+            "objective_value": 1.1368043709556093,
+            "kkt_max_residual": 8.326672684688674e-17,
+            "sum_error": 2.220446049250313e-16,
+            "support_size": 9,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 8,
+            "tau_min": 0.02,
+            "recommendation": "8 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 1,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 8,
+          "a_craft": 8,
+          "policy": {
+            "probs": [
+              0.25,
+              0.20569320165909866,
+              0.16724674896255046,
+              0.13167494902285742,
+              0.09919293631643647,
+              0.07007718811069223,
+              0.044702589366444424,
+              0.023622203499633686,
+              0.007790183062286929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.44214313790034465,
+            "nu": 0.33060467636188307,
+            "expected_q": 0.7628695336933452,
+            "objective_value": 1.1368043709556093,
+            "kkt_max_residual": 8.326672684688674e-17,
+            "sum_error": 2.220446049250313e-16,
+            "support_size": 9,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 8,
+            "tau_min": 0.02,
+            "recommendation": "8 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 2,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 8,
+          "a_craft": 8,
+          "policy": {
+            "probs": [
+              0.25,
+              0.20569320165909866,
+              0.16724674896255046,
+              0.13167494902285742,
+              0.09919293631643647,
+              0.07007718811069223,
+              0.044702589366444424,
+              0.023622203499633686,
+              0.007790183062286929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.44214313790034465,
+            "nu": 0.33060467636188307,
+            "expected_q": 0.7628695336933452,
+            "objective_value": 1.1368043709556093,
+            "kkt_max_residual": 8.326672684688674e-17,
+            "sum_error": 2.220446049250313e-16,
+            "support_size": 9,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 8,
+            "tau_min": 0.02,
+            "recommendation": "8 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 3,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 8,
+          "a_craft": 8,
+          "policy": {
+            "probs": [
+              0.25,
+              0.20569320165909866,
+              0.16724674896255046,
+              0.13167494902285742,
+              0.09919293631643647,
+              0.07007718811069223,
+              0.044702589366444424,
+              0.023622203499633686,
+              0.007790183062286929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.44214313790034465,
+            "nu": 0.33060467636188307,
+            "expected_q": 0.7628695336933452,
+            "objective_value": 1.1368043709556093,
+            "kkt_max_residual": 8.326672684688674e-17,
+            "sum_error": 2.220446049250313e-16,
+            "support_size": 9,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 8,
+            "tau_min": 0.02,
+            "recommendation": "8 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 4,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 8,
+          "a_craft": 8,
+          "policy": {
+            "probs": [
+              0.25,
+              0.20569320165909866,
+              0.16724674896255046,
+              0.13167494902285742,
+              0.09919293631643647,
+              0.07007718811069223,
+              0.044702589366444424,
+              0.023622203499633686,
+              0.007790183062286929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.44214313790034465,
+            "nu": 0.33060467636188307,
+            "expected_q": 0.7628695336933452,
+            "objective_value": 1.1368043709556093,
+            "kkt_max_residual": 8.326672684688674e-17,
+            "sum_error": 2.220446049250313e-16,
+            "support_size": 9,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 8,
+            "tau_min": 0.02,
+            "recommendation": "8 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 5,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 8,
+          "a_craft": 8,
+          "policy": {
+            "probs": [
+              0.25,
+              0.20569320165909866,
+              0.16724674896255046,
+              0.13167494902285742,
+              0.09919293631643647,
+              0.07007718811069223,
+              0.044702589366444424,
+              0.023622203499633686,
+              0.007790183062286929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.44214313790034465,
+            "nu": 0.33060467636188307,
+            "expected_q": 0.7628695336933452,
+            "objective_value": 1.1368043709556093,
+            "kkt_max_residual": 8.326672684688674e-17,
+            "sum_error": 2.220446049250313e-16,
+            "support_size": 9,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 8,
+            "tau_min": 0.02,
+            "recommendation": "8 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 6,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 8,
+          "a_craft": 8,
+          "policy": {
+            "probs": [
+              0.25,
+              0.20569320165909866,
+              0.16724674896255046,
+              0.13167494902285742,
+              0.09919293631643647,
+              0.07007718811069223,
+              0.044702589366444424,
+              0.023622203499633686,
+              0.007790183062286929,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.44214313790034465,
+            "nu": 0.33060467636188307,
+            "expected_q": 0.7628695336933452,
+            "objective_value": 1.1368043709556093,
+            "kkt_max_residual": 8.326672684688674e-17,
+            "sum_error": 2.220446049250313e-16,
+            "support_size": 9,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 8,
+            "tau_min": 0.02,
+            "recommendation": "8 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 7,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.72,
+          "lam_t": 0.27999999999999997,
+          "tau_min_t": 0.032,
+          "tau_max_t": 0.4,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 8,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.4,
+              0.21275864479191436,
+              0.16089381617320572,
+              0.11336231766552449,
+              0.07089998958433055,
+              0.03471324307851121,
+              0.007371988706514054,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.5405008833262633,
+            "nu": 0.20938977221515204,
+            "expected_q": 0.8249587465558459,
+            "objective_value": 1.074904555223814,
+            "kkt_max_residual": 1.3183898417423734e-16,
+            "sum_error": 4.440892098500626e-16,
+            "support_size": 7,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.032,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.032."
+          }
+        },
+        {
+          "step": 8,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.79,
+          "lam_t": 0.21,
+          "tau_min_t": 0.044000000000000004,
+          "tau_max_t": 0.55,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 4,
+          "policy": {
+            "probs": [
+              0.55,
+              0.21489882136949204,
+              0.1409824986495184,
+              0.07460359041432275,
+              0.019515089566666647,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.6187754755662984,
+            "nu": 0.09459826037642502,
+            "expected_q": 0.8780506020728733,
+            "objective_value": 1.0249951865589984,
+            "kkt_max_residual": 1.1796119636642288e-16,
+            "sum_error": 1.1102230246251565e-16,
+            "support_size": 5,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 4,
+            "tau_min": 0.044000000000000004,
+            "recommendation": "4 candidate(s) cleared craft floor tau_min=0.044."
+          }
+        },
+        {
+          "step": 9,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.8599999999999999,
+          "lam_t": 0.13999999999999999,
+          "tau_min_t": 0.055999999999999994,
+          "tau_max_t": 0.7,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 4,
+          "a_craft": 3,
+          "policy": {
+            "probs": [
+              0.7,
+              0.20863838095406637,
+              0.09136161904593393,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.6813277548918308,
+            "nu": -0.01588154743375056,
+            "expected_q": 0.9243455352381629,
+            "objective_value": 0.9925602141874006,
+            "kkt_max_residual": 5.551115123125783e-17,
+            "sum_error": 2.220446049250313e-16,
+            "support_size": 3,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 3,
+            "tau_min": 0.055999999999999994,
+            "recommendation": "3 candidate(s) cleared craft floor tau_min=0.056."
+          }
+        },
+        {
+          "step": 10,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.93,
+          "lam_t": 0.06999999999999998,
+          "tau_min_t": 0.068,
+          "tau_max_t": 0.8500000000000001,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 3,
+          "a_craft": 2,
+          "policy": {
+            "probs": [
+              0.8500000000000001,
+              0.15,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.7351150214123736,
+            "nu": -0.11961616138332534,
+            "expected_q": 0.9640000000000001,
+            "objective_value": 0.9823308345068318,
+            "kkt_max_residual": 1.0408340855860843e-17,
+            "sum_error": 0.0,
+            "support_size": 2,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 2,
+            "tau_min": 0.068,
+            "recommendation": "2 candidate(s) cleared craft floor tau_min=0.068."
+          }
+        },
+        {
+          "step": 11,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 2.0,
+          "lam_t": 0.0,
+          "tau_min_t": 0.08,
+          "tau_max_t": 1.0,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 2,
+          "a_craft": 1,
+          "policy": {
+            "probs": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 1.0,
+            "nu": 0.0,
+            "expected_q": 1.0,
+            "objective_value": 1.0,
+            "kkt_max_residual": 0.0,
+            "sum_error": 0.0,
+            "support_size": 1,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 1,
+            "tau_min": 0.08,
+            "recommendation": "1 candidate(s) cleared craft floor tau_min=0.08."
+          }
+        }
+      ],
+      "final_stage": "polish",
+      "final_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_expected_q": 1.0,
+      "abstained": false
+    },
+    "01-algorithms-info-theory": {
+      "t_bridge": 3,
+      "t_horizon": 5,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 1,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 2,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 3,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 4,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.825,
+          "lam_t": 0.175,
+          "tau_min_t": 0.05,
+          "tau_max_t": 0.625,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 3,
+          "policy": {
+            "probs": [
+              0.625,
+              0.28009169422956703,
+              0.0949083057704335,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.6245217247334093,
+            "nu": 0.011642936854621283,
+            "expected_q": 0.9024073355383657,
+            "objective_value": 1.000887660917435,
+            "kkt_max_residual": 1.3877787807814457e-16,
+            "sum_error": 4.440892098500626e-16,
+            "support_size": 3,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 3,
+            "tau_min": 0.05,
+            "recommendation": "3 candidate(s) cleared craft floor tau_min=0.05."
+          }
+        },
+        {
+          "step": 5,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 2.0,
+          "lam_t": 0.0,
+          "tau_min_t": 0.08,
+          "tau_max_t": 1.0,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 3,
+          "a_craft": 1,
+          "policy": {
+            "probs": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 1.0,
+            "nu": 0.0,
+            "expected_q": 1.0,
+            "objective_value": 1.0,
+            "kkt_max_residual": 0.0,
+            "sum_error": 0.0,
+            "support_size": 1,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 1,
+            "tau_min": 0.08,
+            "recommendation": "1 candidate(s) cleared craft floor tau_min=0.08."
+          }
+        }
+      ],
+      "final_stage": "polish",
+      "final_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_expected_q": 1.0,
+      "abstained": false
+    },
+    "02-machine-intelligence-calibration": {
+      "t_bridge": 3,
+      "t_horizon": 5,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 1,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 2,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 3,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 4,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.825,
+          "lam_t": 0.175,
+          "tau_min_t": 0.05,
+          "tau_max_t": 0.625,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 3,
+          "policy": {
+            "probs": [
+              0.625,
+              0.28009169422956703,
+              0.0949083057704335,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.6245217247334093,
+            "nu": 0.011642936854621283,
+            "expected_q": 0.9024073355383657,
+            "objective_value": 1.000887660917435,
+            "kkt_max_residual": 1.3877787807814457e-16,
+            "sum_error": 4.440892098500626e-16,
+            "support_size": 3,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 3,
+            "tau_min": 0.05,
+            "recommendation": "3 candidate(s) cleared craft floor tau_min=0.05."
+          }
+        },
+        {
+          "step": 5,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 2.0,
+          "lam_t": 0.0,
+          "tau_min_t": 0.08,
+          "tau_max_t": 1.0,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 3,
+          "a_craft": 1,
+          "policy": {
+            "probs": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 1.0,
+            "nu": 0.0,
+            "expected_q": 1.0,
+            "objective_value": 1.0,
+            "kkt_max_residual": 0.0,
+            "sum_error": 0.0,
+            "support_size": 1,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 1,
+            "tau_min": 0.08,
+            "recommendation": "1 candidate(s) cleared craft floor tau_min=0.08."
+          }
+        }
+      ],
+      "final_stage": "polish",
+      "final_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_expected_q": 1.0,
+      "abstained": false
+    },
+    "03-systems-os-infrastructure": {
+      "t_bridge": 3,
+      "t_horizon": 5,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 1,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 2,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 3,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 4,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.825,
+          "lam_t": 0.175,
+          "tau_min_t": 0.05,
+          "tau_max_t": 0.625,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 3,
+          "policy": {
+            "probs": [
+              0.625,
+              0.28009169422956703,
+              0.0949083057704335,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.6245217247334093,
+            "nu": 0.011642936854621283,
+            "expected_q": 0.9024073355383657,
+            "objective_value": 1.000887660917435,
+            "kkt_max_residual": 1.3877787807814457e-16,
+            "sum_error": 4.440892098500626e-16,
+            "support_size": 3,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 3,
+            "tau_min": 0.05,
+            "recommendation": "3 candidate(s) cleared craft floor tau_min=0.05."
+          }
+        },
+        {
+          "step": 5,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 2.0,
+          "lam_t": 0.0,
+          "tau_min_t": 0.08,
+          "tau_max_t": 1.0,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 3,
+          "a_craft": 1,
+          "policy": {
+            "probs": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 1.0,
+            "nu": 0.0,
+            "expected_q": 1.0,
+            "objective_value": 1.0,
+            "kkt_max_residual": 0.0,
+            "sum_error": 0.0,
+            "support_size": 1,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 1,
+            "tau_min": 0.08,
+            "recommendation": "1 candidate(s) cleared craft floor tau_min=0.08."
+          }
+        }
+      ],
+      "final_stage": "polish",
+      "final_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_expected_q": 1.0,
+      "abstained": false
+    },
+    "04-formal-verification-safety": {
+      "t_bridge": 3,
+      "t_horizon": 5,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 1,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 2,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 3,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 4,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.825,
+          "lam_t": 0.175,
+          "tau_min_t": 0.05,
+          "tau_max_t": 0.625,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 3,
+          "policy": {
+            "probs": [
+              0.625,
+              0.28009169422956703,
+              0.0949083057704335,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.6245217247334093,
+            "nu": 0.011642936854621283,
+            "expected_q": 0.9024073355383657,
+            "objective_value": 1.000887660917435,
+            "kkt_max_residual": 1.3877787807814457e-16,
+            "sum_error": 4.440892098500626e-16,
+            "support_size": 3,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 3,
+            "tau_min": 0.05,
+            "recommendation": "3 candidate(s) cleared craft floor tau_min=0.05."
+          }
+        },
+        {
+          "step": 5,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 2.0,
+          "lam_t": 0.0,
+          "tau_min_t": 0.08,
+          "tau_max_t": 1.0,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 3,
+          "a_craft": 1,
+          "policy": {
+            "probs": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 1.0,
+            "nu": 0.0,
+            "expected_q": 1.0,
+            "objective_value": 1.0,
+            "kkt_max_residual": 0.0,
+            "sum_error": 0.0,
+            "support_size": 1,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 1,
+            "tau_min": 0.08,
+            "recommendation": "1 candidate(s) cleared craft floor tau_min=0.08."
+          }
+        }
+      ],
+      "final_stage": "polish",
+      "final_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_expected_q": 1.0,
+      "abstained": false
+    },
+    "05-computational-biology-proteomics": {
+      "t_bridge": 3,
+      "t_horizon": 5,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 1,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 2,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 3,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 4,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.825,
+          "lam_t": 0.175,
+          "tau_min_t": 0.05,
+          "tau_max_t": 0.625,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 3,
+          "policy": {
+            "probs": [
+              0.625,
+              0.28009169422956703,
+              0.0949083057704335,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.6245217247334093,
+            "nu": 0.011642936854621283,
+            "expected_q": 0.9024073355383657,
+            "objective_value": 1.000887660917435,
+            "kkt_max_residual": 1.3877787807814457e-16,
+            "sum_error": 4.440892098500626e-16,
+            "support_size": 3,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 3,
+            "tau_min": 0.05,
+            "recommendation": "3 candidate(s) cleared craft floor tau_min=0.05."
+          }
+        },
+        {
+          "step": 5,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 2.0,
+          "lam_t": 0.0,
+          "tau_min_t": 0.08,
+          "tau_max_t": 1.0,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 3,
+          "a_craft": 1,
+          "policy": {
+            "probs": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 1.0,
+            "nu": 0.0,
+            "expected_q": 1.0,
+            "objective_value": 1.0,
+            "kkt_max_residual": 0.0,
+            "sum_error": 0.0,
+            "support_size": 1,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 1,
+            "tau_min": 0.08,
+            "recommendation": "1 candidate(s) cleared craft floor tau_min=0.08."
+          }
+        }
+      ],
+      "final_stage": "polish",
+      "final_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_expected_q": 1.0,
+      "abstained": false
+    },
+    "06-spatial-geometry-biomechanics": {
+      "t_bridge": 3,
+      "t_horizon": 5,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 1,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 2,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 3,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 4,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.825,
+          "lam_t": 0.175,
+          "tau_min_t": 0.05,
+          "tau_max_t": 0.625,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 3,
+          "policy": {
+            "probs": [
+              0.625,
+              0.28009169422956703,
+              0.0949083057704335,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.6245217247334093,
+            "nu": 0.011642936854621283,
+            "expected_q": 0.9024073355383657,
+            "objective_value": 1.000887660917435,
+            "kkt_max_residual": 1.3877787807814457e-16,
+            "sum_error": 4.440892098500626e-16,
+            "support_size": 3,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 3,
+            "tau_min": 0.05,
+            "recommendation": "3 candidate(s) cleared craft floor tau_min=0.05."
+          }
+        },
+        {
+          "step": 5,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 2.0,
+          "lam_t": 0.0,
+          "tau_min_t": 0.08,
+          "tau_max_t": 1.0,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 3,
+          "a_craft": 1,
+          "policy": {
+            "probs": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 1.0,
+            "nu": 0.0,
+            "expected_q": 1.0,
+            "objective_value": 1.0,
+            "kkt_max_residual": 0.0,
+            "sum_error": 0.0,
+            "support_size": 1,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 1,
+            "tau_min": 0.08,
+            "recommendation": "1 candidate(s) cleared craft floor tau_min=0.08."
+          }
+        }
+      ],
+      "final_stage": "polish",
+      "final_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_expected_q": 1.0,
+      "abstained": false
+    },
+    "07-optics-audio-multimodal": {
+      "t_bridge": 3,
+      "t_horizon": 5,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 1,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 2,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 3,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 4,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.825,
+          "lam_t": 0.175,
+          "tau_min_t": 0.05,
+          "tau_max_t": 0.625,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 3,
+          "policy": {
+            "probs": [
+              0.625,
+              0.28009169422956703,
+              0.0949083057704335,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.6245217247334093,
+            "nu": 0.011642936854621283,
+            "expected_q": 0.9024073355383657,
+            "objective_value": 1.000887660917435,
+            "kkt_max_residual": 1.3877787807814457e-16,
+            "sum_error": 4.440892098500626e-16,
+            "support_size": 3,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 3,
+            "tau_min": 0.05,
+            "recommendation": "3 candidate(s) cleared craft floor tau_min=0.05."
+          }
+        },
+        {
+          "step": 5,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 2.0,
+          "lam_t": 0.0,
+          "tau_min_t": 0.08,
+          "tau_max_t": 1.0,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 3,
+          "a_craft": 1,
+          "policy": {
+            "probs": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 1.0,
+            "nu": 0.0,
+            "expected_q": 1.0,
+            "objective_value": 1.0,
+            "kkt_max_residual": 0.0,
+            "sum_error": 0.0,
+            "support_size": 1,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 1,
+            "tau_min": 0.08,
+            "recommendation": "1 candidate(s) cleared craft floor tau_min=0.08."
+          }
+        }
+      ],
+      "final_stage": "polish",
+      "final_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_expected_q": 1.0,
+      "abstained": false
+    },
+    "08-human-ai-creative-design": {
+      "t_bridge": 3,
+      "t_horizon": 5,
+      "steps": [
+        {
+          "step": 0,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 1,
+          "stage": "diverge",
+          "sub_stage": "concept",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 2,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 3,
+          "stage": "diverge",
+          "sub_stage": "draft",
+          "alpha_t": 1.65,
+          "lam_t": 0.35,
+          "tau_min_t": 0.02,
+          "tau_max_t": 0.25,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 6,
+          "policy": {
+            "probs": [
+              0.25,
+              0.25,
+              0.22826875436090832,
+              0.1511047385566383,
+              0.08584568670536581,
+              0.03478082037708765
+            ],
+            "mu": 0.3398826107797477,
+            "nu": 0.22834414924128615,
+            "expected_q": 0.7458289141521095,
+            "objective_value": 1.0925926573508187,
+            "kkt_max_residual": 1.1102230246251565e-16,
+            "sum_error": 0.0,
+            "support_size": 6,
+            "cliche_capped_count": 2
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 6,
+            "tau_min": 0.02,
+            "recommendation": "6 candidate(s) cleared craft floor tau_min=0.02."
+          }
+        },
+        {
+          "step": 4,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 1.825,
+          "lam_t": 0.175,
+          "tau_min_t": 0.05,
+          "tau_max_t": 0.625,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 6,
+          "a_craft": 3,
+          "policy": {
+            "probs": [
+              0.625,
+              0.28009169422956703,
+              0.0949083057704335,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 0.6245217247334093,
+            "nu": 0.011642936854621283,
+            "expected_q": 0.9024073355383657,
+            "objective_value": 1.000887660917435,
+            "kkt_max_residual": 1.3877787807814457e-16,
+            "sum_error": 4.440892098500626e-16,
+            "support_size": 3,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 3,
+            "tau_min": 0.05,
+            "recommendation": "3 candidate(s) cleared craft floor tau_min=0.05."
+          }
+        },
+        {
+          "step": 5,
+          "stage": "crystallize",
+          "sub_stage": "polish",
+          "alpha_t": 2.0,
+          "lam_t": 0.0,
+          "tau_min_t": 0.08,
+          "tau_max_t": 1.0,
+          "evidence_gap": 0.24,
+          "deliberation_required": false,
+          "a_floor": 3,
+          "a_craft": 1,
+          "policy": {
+            "probs": [
+              1.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mu": 1.0,
+            "nu": 0.0,
+            "expected_q": 1.0,
+            "objective_value": 1.0,
+            "kkt_max_residual": 0.0,
+            "sum_error": 0.0,
+            "support_size": 1,
+            "cliche_capped_count": 1
+          },
+          "abstain_gate": {
+            "abstain": false,
+            "action": "PROCEED",
+            "a_tau_min": 1,
+            "tau_min": 0.08,
+            "recommendation": "1 candidate(s) cleared craft floor tau_min=0.08."
+          }
+        }
+      ],
+      "final_stage": "polish",
+      "final_probs": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "final_expected_q": 1.0,
+      "abstained": false
+    }
+  },
+  "stage4_title_selections": [
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 1,
+      "slide_id": "master-01-architecture",
+      "selected_title": "Eight Domains Anchored by a Strict Epistemic Firewall",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Overview of Eight Research Areas",
+          "char_count": 37,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.149324,
+          "r_mean_100": 28.988,
+          "r_tau_total": 13.417979,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 12.766179
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Eight Research Domains Under One Epistemic Roof",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.320745,
+          "r_mean_100": 45.3792,
+          "r_tau_total": 16.677451,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 23.484331
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Eight Domains Anchored by a Strict Epistemic Firewall",
+          "char_count": 53,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 26.2147,
+          "r_mean_100": 33.2336,
+          "r_tau_total": 20.511771,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 25.496811
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 2,
+      "slide_id": "master-02-bandpass-selection",
+      "selected_title": "Mesoscopic Bandpass Locks Eight Domains Without Overload",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Way Eight Areas Were Chosen",
+          "char_count": 34,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 16.521899,
+          "r_mean_100": 27.9275,
+          "r_tau_total": 16.130492,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 15.319617
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Balanced Domain Allocation Between Floor and Ceiling",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.328202,
+          "r_mean_100": 39.5946,
+          "r_tau_total": 14.742441,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.681631
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Mesoscopic Bandpass Locks Eight Domains Without Overload",
+          "char_count": 56,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.402441,
+          "r_mean_100": 45.4976,
+          "r_tau_total": 18.6734,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 25.49804
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 3,
+      "slide_id": "master-03-algorithms",
+      "selected_title": "Sixteen Theorems Anchor Threshold Spectral Geometry",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Math Theorems and Entropy Tests",
+          "char_count": 36,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 16.913082,
+          "r_mean_100": 28.5887,
+          "r_tau_total": 10.720514,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 10.008819
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Sixteen Symbolic Theorems and Spectral Norms",
+          "char_count": 44,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 24.292483,
+          "r_mean_100": 41.0623,
+          "r_tau_total": 17.508728,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 23.668073
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Sixteen Theorems Anchor Threshold Spectral Geometry",
+          "char_count": 51,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 29.679267,
+          "r_mean_100": 50.1678,
+          "r_tau_total": 17.726566,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 25.251736
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 4,
+      "slide_id": "master-04-machine-intelligence",
+      "selected_title": "Blind Six-Baseline Calibration Across 142,456+ Samples",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Better Calibration Results on Real Data",
+          "char_count": 39,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 16.730688,
+          "r_mean_100": 28.2804,
+          "r_tau_total": 13.090043,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 12.332103
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Blind Six-Baseline Calibration Across 142,456+ Samples",
+          "char_count": 54,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 32.741244,
+          "r_mean_100": 41.5077,
+          "r_tau_total": 18.751134,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 24.977289
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Spectral Calibration Separates Signal from Hallucination",
+          "char_count": 56,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 22.195476,
+          "r_mean_100": 37.5177,
+          "r_tau_total": 15.389885,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 21.01754
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 5,
+      "slide_id": "master-05-systems-os",
+      "selected_title": "Deterministic Spatial IR and Forty-Unit OS Discipline",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Operating System Units and Disk Build",
+          "char_count": 44,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 21.076586,
+          "r_mean_100": 30.5369,
+          "r_tau_total": 15.392615,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 14.97315
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Forty Unified OS Units Across Six Kernel Suites",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 36.422886,
+          "r_mean_100": 46.1751,
+          "r_tau_total": 18.04535,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 24.971615
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Deterministic Spatial IR and Forty-Unit OS Discipline",
+          "char_count": 53,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 30.065295,
+          "r_mean_100": 38.1152,
+          "r_tau_total": 20.806863,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 26.524143
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 6,
+      "slide_id": "master-06-formal-verification",
+      "selected_title": "Zero-False-Alarm Stopping and Thirty-Eight Cipher Bounds",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Great Security and Code Quality Results",
+          "char_count": 39,
+          "fits_header": true,
+          "cliche_hits": 2,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 10.47854,
+          "r_mean_100": 17.7122,
+          "r_tau_total": 13.774365,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 6.431195
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Cryptanalysis, Anytime Stopping, and Firewall Audits",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 23.188312,
+          "r_mean_100": 39.1959,
+          "r_tau_total": 13.632814,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 19.512199
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Zero-False-Alarm Stopping and Thirty-Eight Cipher Bounds",
+          "char_count": 56,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 37.47918,
+          "r_mean_100": 42.2348,
+          "r_tau_total": 16.895166,
+          "fast_map_crossovers": [
+            8
+          ],
+          "composite_score": 23.230386
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 7,
+      "slide_id": "master-07-honeycomb-council",
+      "selected_title": "Nine-Sister Hexagonal Council Across Eight Domains",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Nice Hexagonal Map of the Nine Sisters",
+          "char_count": 38,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 15.763006,
+          "r_mean_100": 22.8383,
+          "r_tau_total": 12.61273,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 11.038475
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Nine-Sister Hexagonal Council Across Eight Domains",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.418274,
+          "r_mean_100": 45.5205,
+          "r_tau_total": 17.72242,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 24.550495
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Flat-Topped Hexagonal Routing Binds Craft to Verification",
+          "char_count": 57,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 29.564615,
+          "r_mean_100": 37.4805,
+          "r_tau_total": 18.910697,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 24.532772
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 8,
+      "slide_id": "master-08-computational-biology",
+      "selected_title": "Non-Clinical Medchem Screening and Lattice Packing",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Medicine and Molecule Scoring Results",
+          "char_count": 42,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.405626,
+          "r_mean_100": 29.4213,
+          "r_tau_total": 13.393615,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 12.80681
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Non-Clinical Medchem Screening and Lattice Packing",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 28.441308,
+          "r_mean_100": 41.2073,
+          "r_tau_total": 17.094446,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 23.275541
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Three-Dimensional Compactness Guards Non-Clinical Screening",
+          "char_count": 59,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 30.374263,
+          "r_mean_100": 44.0079,
+          "r_tau_total": 14.450396,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 21.051581
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 9,
+      "slide_id": "master-09-spatial-biomechanics",
+      "selected_title": "Three-Hundred-Thousand Triangles Meet Analytical PDEs",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good 3D Brain Models and Physics Checks",
+          "char_count": 39,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 21.080772,
+          "r_mean_100": 30.543,
+          "r_tau_total": 12.966322,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 12.547772
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Volumetric Brain Meshes and Analytical Continuum Benchmarks",
+          "char_count": 59,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 26.559193,
+          "r_mean_100": 38.4804,
+          "r_tau_total": 13.838202,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 19.610262
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Three-Hundred-Thousand Triangles Meet Analytical PDEs",
+          "char_count": 53,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 32.261437,
+          "r_mean_100": 46.7422,
+          "r_tau_total": 13.988621,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.999951
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 10,
+      "slide_id": "master-10-optics-audio",
+      "selected_title": "Optical Filtration, Native Voice, and Polyrhythm Locks",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Better Sound, Vision, and Rhythm Tests",
+          "char_count": 38,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.36991,
+          "r_mean_100": 29.3609,
+          "r_tau_total": 15.862358,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 15.266493
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Optical Filtration, Native Voice, and Polyrhythm Locks",
+          "char_count": 54,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.290235,
+          "r_mean_100": 39.5396,
+          "r_tau_total": 18.390842,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 24.321782
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Parseval Optics, Forty-Four Phonemes, and Polyrhythm Locks",
+          "char_count": 58,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 33.280991,
+          "r_mean_100": 42.1919,
+          "r_tau_total": 16.446478,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 22.775263
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 11,
+      "slide_id": "master-11-creative-design",
+      "selected_title": "Ten Design Laws Shape Measured Editorial Precision",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Design Rules and Slide Anthology",
+          "char_count": 39,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.214844,
+          "r_mean_100": 29.0988,
+          "r_tau_total": 9.87912,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 9.24394
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Ten Design Laws and Resonance Selection",
+          "char_count": 39,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 21.067808,
+          "r_mean_100": 35.6116,
+          "r_tau_total": 9.316243,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 14.657983
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Ten Design Laws Shape Measured Editorial Precision",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 29.621339,
+          "r_mean_100": 42.917,
+          "r_tau_total": 11.694424,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 18.131974
+        }
+      ]
+    },
+    {
+      "deck_slug": "00-master-overview",
+      "slide_index": 12,
+      "slide_id": "master-12-reproducibility",
+      "selected_title": "Verified Parity Across OpenXML Decks and Static Web",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Verification Checks and Safety Rules",
+          "char_count": 41,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 15.255214,
+          "r_mean_100": 25.7864,
+          "r_tau_total": 14.874399,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 13.742359
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Reproducibility Commands and Constitutional Boundaries",
+          "char_count": 54,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 14.897012,
+          "r_mean_100": 30.2171,
+          "r_tau_total": 9.059989,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 13.592554
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Verified Parity Across OpenXML Decks and Static Web",
+          "char_count": 51,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 32.342609,
+          "r_mean_100": 41.0023,
+          "r_tau_total": 16.705196,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 22.855541
+        }
+      ]
+    },
+    {
+      "deck_slug": "01-algorithms-info-theory",
+      "slide_index": 1,
+      "slide_id": "algorithms-info-theory-01-question",
+      "selected_title": "From Threshold Counts to Exact Spectral Integrals",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Question on Threshold Cardinality",
+          "char_count": 40,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.61937,
+          "r_mean_100": 25.5971,
+          "r_tau_total": 9.638489,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 8.478054
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "From Threshold Counts to Exact Spectral Integrals",
+          "char_count": 49,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 22.816628,
+          "r_mean_100": 33.058,
+          "r_tau_total": 16.356387,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 21.315087
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Layer-Cake Threshold Counts Unify Spectral Geometry",
+          "char_count": 51,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.999603,
+          "r_mean_100": 46.3628,
+          "r_tau_total": 14.170245,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 21.124665
+        }
+      ]
+    },
+    {
+      "deck_slug": "01-algorithms-info-theory",
+      "slide_index": 2,
+      "slide_id": "algorithms-info-theory-02-pipeline",
+      "selected_title": "Symbolic Proofs Flow Into Cross-Model Audits",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Verification Pipeline for Theorems",
+          "char_count": 39,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 11.345609,
+          "r_mean_100": 23.0134,
+          "r_tau_total": 10.216471,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 8.668481
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Three-Stage Symbolic and Empirical Proof Flow",
+          "char_count": 45,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 25.597509,
+          "r_mean_100": 37.0871,
+          "r_tau_total": 11.81702,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 17.380085
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Symbolic Proofs Flow Into Cross-Model Audits",
+          "char_count": 44,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 26.447162,
+          "r_mean_100": 38.3181,
+          "r_tau_total": 14.62061,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.368325
+        }
+      ]
+    },
+    {
+      "deck_slug": "01-algorithms-info-theory",
+      "slide_index": 3,
+      "slide_id": "algorithms-info-theory-03-benchmarks",
+      "selected_title": "Exact Knot-Lebesgue Recovery and Transport Precision",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Better Numbers Across 16 Language Models",
+          "char_count": 40,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 22.161507,
+          "r_mean_100": 37.4603,
+          "r_tau_total": 11.233579,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 11.852624
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Exact Knot-Lebesgue Recovery and Transport Precision",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 26.836135,
+          "r_mean_100": 38.8817,
+          "r_tau_total": 18.546585,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 24.37884
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Machine-Precision Quadrature Across Sixteen Models",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 28.553262,
+          "r_mean_100": 48.2645,
+          "r_tau_total": 12.706395,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 19.94607
+        }
+      ]
+    },
+    {
+      "deck_slug": "01-algorithms-info-theory",
+      "slide_index": 4,
+      "slide_id": "algorithms-info-theory-04-negative-controls",
+      "selected_title": "Permuted Invariance and Naive Divergence Limits",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Negative Controls and Limits Preserved",
+          "char_count": 38,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 18.298468,
+          "r_mean_100": 37.1166,
+          "r_tau_total": 11.974884,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 17.542374
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Permuted Invariance and Naive Divergence Limits",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 22.06705,
+          "r_mean_100": 37.3006,
+          "r_tau_total": 16.790935,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 22.386025
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Null Controls Separate True Structure from Permutations",
+          "char_count": 55,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.734132,
+          "r_mean_100": 40.1827,
+          "r_tau_total": 15.888031,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 21.915436
+        }
+      ]
+    },
+    {
+      "deck_slug": "01-algorithms-info-theory",
+      "slide_index": 5,
+      "slide_id": "algorithms-info-theory-05-trajectory",
+      "selected_title": "Diverge-to-Crystallize Trajectory Locks Proof Depth",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Steps in Diverge and Polish",
+          "char_count": 34,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.259763,
+          "r_mean_100": 20.7231,
+          "r_tau_total": 13.506044,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 11.614509
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Closed-Loop Diverge to Crystallize Trajectory",
+          "char_count": 45,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 21.920505,
+          "r_mean_100": 37.0529,
+          "r_tau_total": 8.725296,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 14.283231
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Diverge-to-Crystallize Trajectory Locks Proof Depth",
+          "char_count": 51,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 25.699658,
+          "r_mean_100": 37.2351,
+          "r_tau_total": 13.063953,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 18.649218
+        }
+      ]
+    },
+    {
+      "deck_slug": "01-algorithms-info-theory",
+      "slide_index": 6,
+      "slide_id": "algorithms-info-theory-06-reproducibility",
+      "selected_title": "Zero-Cloud Symbolic Verification Ready for Audit",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Summary and Verification Command",
+          "char_count": 37,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 11.826525,
+          "r_mean_100": 23.9889,
+          "r_tau_total": 12.670278,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 11.268613
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Reproducibility Contract and Constitutional Scope",
+          "char_count": 49,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 14.135306,
+          "r_mean_100": 28.672,
+          "r_tau_total": 5.816101,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.116901
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Zero-Cloud Symbolic Verification Ready for Audit",
+          "char_count": 48,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 26.101088,
+          "r_mean_100": 37.8167,
+          "r_tau_total": 11.16442,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 16.836925
+        }
+      ]
+    },
+    {
+      "deck_slug": "02-machine-intelligence-calibration",
+      "slide_index": 1,
+      "slide_id": "machine-intelligence-calibration-01-question",
+      "selected_title": "Measuring Calibration Across Scale and Modality",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Question on Model Uncertainty",
+          "char_count": 36,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.604462,
+          "r_mean_100": 25.5669,
+          "r_tau_total": 7.812094,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 6.647129
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Measuring Calibration Across Scale and Modality",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 22.365977,
+          "r_mean_100": 37.8059,
+          "r_tau_total": 16.071213,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 21.742098
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Spectral Calibration Exposes Hallucination and Traps",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 21.495913,
+          "r_mean_100": 36.3352,
+          "r_tau_total": 12.624953,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 18.075233
+        }
+      ]
+    },
+    {
+      "deck_slug": "02-machine-intelligence-calibration",
+      "slide_index": 2,
+      "slide_id": "machine-intelligence-calibration-02-pipeline",
+      "selected_title": "Four Verification Pillars Guard Calibration Claims",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Pipeline for Blind Benchmarks",
+          "char_count": 34,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 11.559248,
+          "r_mean_100": 23.4468,
+          "r_tau_total": 13.602755,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 12.119775
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Four-Pillar Calibration and Consensus Pipeline",
+          "char_count": 46,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 21.810398,
+          "r_mean_100": 36.8668,
+          "r_tau_total": 11.79272,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 17.32274
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Four Verification Pillars Guard Calibration Claims",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 24.344208,
+          "r_mean_100": 41.1498,
+          "r_tau_total": 13.645524,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 19.817994
+        }
+      ]
+    },
+    {
+      "deck_slug": "02-machine-intelligence-calibration",
+      "slide_index": 3,
+      "slide_id": "machine-intelligence-calibration-03-benchmarks",
+      "selected_title": "Blind Six-Baseline Shootout and Causal Ablation",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Better Calibration Scores Across Real Data",
+          "char_count": 42,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 21.234066,
+          "r_mean_100": 35.8926,
+          "r_tau_total": 10.721371,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 11.105261
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Blind Six-Baseline Shootout and Causal Ablation",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 26.724846,
+          "r_mean_100": 38.7204,
+          "r_tau_total": 18.549689,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 24.357749
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Spectral Norms Cut Error Across 142,456+ Samples",
+          "char_count": 48,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 34.57346,
+          "r_mean_100": 43.8305,
+          "r_tau_total": 17.384881,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 23.959456
+        }
+      ]
+    },
+    {
+      "deck_slug": "02-machine-intelligence-calibration",
+      "slide_index": 4,
+      "slide_id": "machine-intelligence-calibration-04-negative-controls",
+      "selected_title": "Honest Losses and Echo-Chamber Limits Stay Visible",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Honest Failures and AGI Boundary Preserved",
+          "char_count": 42,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 22.300012,
+          "r_mean_100": 37.6944,
+          "r_tau_total": 9.534446,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 15.188606
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Preserved Losses, Fixed-Cut Collapse, and Echo Chambers",
+          "char_count": 55,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 32.492847,
+          "r_mean_100": 41.1928,
+          "r_tau_total": 14.670761,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 20.849681
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Honest Losses and Echo-Chamber Limits Stay Visible",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 33.49782,
+          "r_mean_100": 42.4668,
+          "r_tau_total": 14.544887,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 20.914907
+        }
+      ]
+    },
+    {
+      "deck_slug": "02-machine-intelligence-calibration",
+      "slide_index": 5,
+      "slide_id": "machine-intelligence-calibration-05-trajectory",
+      "selected_title": "Diverge to Crystallize Calibration Schedule",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Trajectory for Calibration Slides",
+          "char_count": 40,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 11.477613,
+          "r_mean_100": 23.2812,
+          "r_tau_total": 12.505964,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.998144
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Diverge to Crystallize Calibration Schedule",
+          "char_count": 43,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.834379,
+          "r_mean_100": 36.1752,
+          "r_tau_total": 11.941292,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 17.367572
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Trajectory Control Balances Baselines Before Verdict",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 28.204288,
+          "r_mean_100": 47.6746,
+          "r_tau_total": 7.436482,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 14.587672
+        }
+      ]
+    },
+    {
+      "deck_slug": "02-machine-intelligence-calibration",
+      "slide_index": 6,
+      "slide_id": "machine-intelligence-calibration-06-reproducibility",
+      "selected_title": "L3/L5 Audit Scope and Reproducibility Contract",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Summary of Calibration Verification",
+          "char_count": 40,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.834427,
+          "r_mean_100": 26.0333,
+          "r_tau_total": 11.7242,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.629195
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "L3/L5 Audit Scope and Reproducibility Contract",
+          "char_count": 46,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 22.797913,
+          "r_mean_100": 33.0309,
+          "r_tau_total": 15.675983,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.630618
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Verified Calibration With Zero Sentience Claims",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 22.455832,
+          "r_mean_100": 37.9578,
+          "r_tau_total": 11.59928,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 17.29295
+        }
+      ]
+    },
+    {
+      "deck_slug": "03-systems-os-infrastructure",
+      "slide_index": 1,
+      "slide_id": "systems-os-infrastructure-01-question",
+      "selected_title": "Forty Unified OS Units Eliminate Runtime Fragmentation",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Question on OS Unification",
+          "char_count": 33,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 10.889937,
+          "r_mean_100": 22.0891,
+          "r_tau_total": 9.259829,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 7.573194
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Unifying Kernel Suites and Deterministic Spatial IR",
+          "char_count": 51,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.221152,
+          "r_mean_100": 39.4395,
+          "r_tau_total": 16.194079,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 22.110004
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Forty Unified OS Units Eliminate Runtime Fragmentation",
+          "char_count": 54,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.06779,
+          "r_mean_100": 45.0127,
+          "r_tau_total": 16.188613,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 22.940518
+        }
+      ]
+    },
+    {
+      "deck_slug": "03-systems-os-infrastructure",
+      "slide_index": 2,
+      "slide_id": "systems-os-infrastructure-02-pipeline",
+      "selected_title": "OS Unification and Ecosystem Ablation Flow",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Pipeline for OS and Ablation",
+          "char_count": 33,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 11.13845,
+          "r_mean_100": 18.8277,
+          "r_tau_total": 14.996157,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 12.820312
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "OS Unification and Ecosystem Ablation Flow",
+          "char_count": 42,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 19.793139,
+          "r_mean_100": 33.457,
+          "r_tau_total": 12.883529,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 17.902079
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Unification Manifest Flows Into Nineteen Ablations",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 22.311416,
+          "r_mean_100": 37.7137,
+          "r_tau_total": 11.739299,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 17.396354
+        }
+      ]
+    },
+    {
+      "deck_slug": "03-systems-os-infrastructure",
+      "slide_index": 3,
+      "slide_id": "systems-os-infrastructure-03-benchmarks",
+      "selected_title": "Nineteen Ablations Confirm Zero-Cloud OS Integrity",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Better Numbers for Unified OS Suites",
+          "char_count": 36,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 16.784663,
+          "r_mean_100": 28.3716,
+          "r_tau_total": 11.032342,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 10.288082
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Unified Unit Counts, .D64 Forge, and 19/19 Ablation",
+          "char_count": 51,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 32.59046,
+          "r_mean_100": 36.7258,
+          "r_tau_total": 13.416127,
+          "fast_map_crossovers": [
+            8
+          ],
+          "composite_score": 18.924997
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Nineteen Ablations Confirm Zero-Cloud OS Integrity",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.176001,
+          "r_mean_100": 45.1695,
+          "r_tau_total": 15.968771,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 22.744196
+        }
+      ]
+    },
+    {
+      "deck_slug": "03-systems-os-infrastructure",
+      "slide_index": 4,
+      "slide_id": "systems-os-infrastructure-04-negative-controls",
+      "selected_title": "Unguarded OFF Baselines and Folded Legacy Scope",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Negative Controls and Folded Modules",
+          "char_count": 36,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.986032,
+          "r_mean_100": 36.4828,
+          "r_tau_total": 11.956185,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 17.428605
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Unguarded OFF Baselines and Folded Legacy Scope",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 25.769021,
+          "r_mean_100": 37.3356,
+          "r_tau_total": 17.830673,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 23.431013
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "OFF-Baseline Controls Expose Unscoped Cache Leaks",
+          "char_count": 49,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 30.979683,
+          "r_mean_100": 44.8851,
+          "r_tau_total": 16.59909,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 23.331855
+        }
+      ]
+    },
+    {
+      "deck_slug": "03-systems-os-infrastructure",
+      "slide_index": 5,
+      "slide_id": "systems-os-infrastructure-05-trajectory",
+      "selected_title": "Trajectory Moves From Partitioning to ON/OFF Proof",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Steps in OS Trajectory",
+          "char_count": 29,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 10.379667,
+          "r_mean_100": 21.0541,
+          "r_tau_total": 12.21055,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.368665
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Diverge to Crystallize Systems Progression",
+          "char_count": 42,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 18.194219,
+          "r_mean_100": 36.9051,
+          "r_tau_total": 12.06303,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 17.598795
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Trajectory Moves From Partitioning to ON/OFF Proof",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 21.094523,
+          "r_mean_100": 26.7425,
+          "r_tau_total": 15.952622,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 19.963997
+        }
+      ]
+    },
+    {
+      "deck_slug": "03-systems-os-infrastructure",
+      "slide_index": 6,
+      "slide_id": "systems-os-infrastructure-06-reproducibility",
+      "selected_title": "Zero-Cloud Kernel Architecture Verified End-to-End",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Summary of Systems Verification",
+          "char_count": 36,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.995003,
+          "r_mean_100": 26.359,
+          "r_tau_total": 11.855532,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.809382
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Offline OS Contract and Reproducibility Scripts",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 19.602148,
+          "r_mean_100": 33.1341,
+          "r_tau_total": 11.265899,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 16.236014
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Zero-Cloud Kernel Architecture Verified End-to-End",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 30.479579,
+          "r_mean_100": 38.6404,
+          "r_tau_total": 16.299276,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 22.095336
+        }
+      ]
+    },
+    {
+      "deck_slug": "04-formal-verification-safety",
+      "slide_index": 1,
+      "slide_id": "formal-verification-safety-01-question",
+      "selected_title": "Boundary Refusal and Formal Stopping Anchor Safety",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Question on Formal Safety",
+          "char_count": 32,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 13.459851,
+          "r_mean_100": 27.3019,
+          "r_tau_total": 11.154559,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.249844
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Cryptanalysis, Anytime Stopping, and AST Boundaries",
+          "char_count": 51,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 21.195495,
+          "r_mean_100": 35.8274,
+          "r_tau_total": 11.460811,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 16.834921
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Boundary Refusal and Formal Stopping Anchor Safety",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 29.384936,
+          "r_mean_100": 42.5745,
+          "r_tau_total": 14.670639,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 21.056814
+        }
+      ]
+    },
+    {
+      "deck_slug": "04-formal-verification-safety",
+      "slide_index": 2,
+      "slide_id": "formal-verification-safety-02-pipeline",
+      "selected_title": "Observatory, Stopping, AST, and Firewall Gates",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Verification Flow for Safety",
+          "char_count": 33,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 10.139754,
+          "r_mean_100": 20.5675,
+          "r_tau_total": 10.146535,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 8.23166
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Four-Gate Formal Verification Pipeline",
+          "char_count": 38,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 19.076126,
+          "r_mean_100": 38.694,
+          "r_tau_total": 7.085826,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 12.889926
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Observatory, Stopping, AST, and Firewall Gates",
+          "char_count": 46,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 20.912557,
+          "r_mean_100": 35.3491,
+          "r_tau_total": 13.682416,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 18.984781
+        }
+      ]
+    },
+    {
+      "deck_slug": "04-formal-verification-safety",
+      "slide_index": 3,
+      "slide_id": "formal-verification-safety-03-benchmarks",
+      "selected_title": "38 Families, 153,179 SLOC, and 1,433 Firewall Probes",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Better Numbers Across Safety Audits",
+          "char_count": 35,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.850983,
+          "r_mean_100": 36.2089,
+          "r_tau_total": 11.171565,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 11.6029
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "38 Families, 153,179 SLOC, and 1,433 Firewall Probes",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 35.654927,
+          "r_mean_100": 36.1612,
+          "r_tau_total": 24.528264,
+          "fast_map_crossovers": [
+            9
+          ],
+          "composite_score": 29.952444
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Zero Grade-C Modules and Zero Null False Alarms",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 34.899482,
+          "r_mean_100": 39.3278,
+          "r_tau_total": 21.905675,
+          "fast_map_crossovers": [
+            8
+          ],
+          "composite_score": 27.804845
+        }
+      ]
+    },
+    {
+      "deck_slug": "04-formal-verification-safety",
+      "slide_index": 4,
+      "slide_id": "formal-verification-safety-04-negative-controls",
+      "selected_title": "Ten Impossible Ciphers Refused With Zero False Alarms",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Negative Controls and Refusal Gates",
+          "char_count": 35,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 18.076554,
+          "r_mean_100": 36.6664,
+          "r_tau_total": 9.615972,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 15.115932
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Impossible Ciphers, Null Streams, and Hostile AST Probes",
+          "char_count": 56,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 30.795158,
+          "r_mean_100": 39.0405,
+          "r_tau_total": 16.504905,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 22.36098
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Ten Impossible Ciphers Refused With Zero False Alarms",
+          "char_count": 53,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.312719,
+          "r_mean_100": 39.6967,
+          "r_tau_total": 19.41881,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 25.373315
+        }
+      ]
+    },
+    {
+      "deck_slug": "04-formal-verification-safety",
+      "slide_index": 5,
+      "slide_id": "formal-verification-safety-05-trajectory",
+      "selected_title": "Trajectory Anneals Onto Bit-Exact Safety Gates",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Steps in Safety Trajectory",
+          "char_count": 33,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 11.308334,
+          "r_mean_100": 22.9378,
+          "r_tau_total": 12.2562,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.69687
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Diverge to Crystallize Safety Trajectory",
+          "char_count": 40,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.886887,
+          "r_mean_100": 36.2817,
+          "r_tau_total": 11.490626,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 16.932881
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Trajectory Anneals Onto Bit-Exact Safety Gates",
+          "char_count": 46,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 30.566323,
+          "r_mean_100": 44.2862,
+          "r_tau_total": 11.908168,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 18.551098
+        }
+      ]
+    },
+    {
+      "deck_slug": "04-formal-verification-safety",
+      "slide_index": 6,
+      "slide_id": "formal-verification-safety-06-reproducibility",
+      "selected_title": "Formal Verification Gates Reproducible Offline",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Summary of Formal Safety",
+          "char_count": 29,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 13.308538,
+          "r_mean_100": 26.995,
+          "r_tau_total": 13.211905,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 12.261155
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Audit Commands and Constitutional Firewall",
+          "char_count": 42,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 16.037068,
+          "r_mean_100": 32.5295,
+          "r_tau_total": 12.335923,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 17.215348
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Formal Verification Gates Reproducible Offline",
+          "char_count": 46,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 19.709128,
+          "r_mean_100": 39.9779,
+          "r_tau_total": 11.289462,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 17.286147
+        }
+      ]
+    },
+    {
+      "deck_slug": "05-computational-biology-proteomics",
+      "slide_index": 1,
+      "slide_id": "computational-biology-proteomics-01-question",
+      "selected_title": "Preclinical Screening Bounded by Zero-PHI Guardrails",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Question on Preclinical Screening",
+          "char_count": 40,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.117014,
+          "r_mean_100": 24.5781,
+          "r_tau_total": 10.920715,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 9.60743
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Non-Clinical Botanical Medchem and 3D Compactness",
+          "char_count": 49,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 24.937448,
+          "r_mean_100": 36.1308,
+          "r_tau_total": 13.773945,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 19.193565
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Preclinical Screening Bounded by Zero-PHI Guardrails",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.302894,
+          "r_mean_100": 39.5579,
+          "r_tau_total": 14.97973,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.913415
+        }
+      ]
+    },
+    {
+      "deck_slug": "05-computational-biology-proteomics",
+      "slide_index": 2,
+      "slide_id": "computational-biology-proteomics-02-pipeline",
+      "selected_title": "Medchem Filters, 3D Compactness, and Lattice Packing",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Pipeline for Medchem Filters",
+          "char_count": 33,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.370269,
+          "r_mean_100": 25.0918,
+          "r_tau_total": 13.492189,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 12.255959
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "C27, C28, and Neuro-Suite Verification Flow",
+          "char_count": 43,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 23.118162,
+          "r_mean_100": 33.4949,
+          "r_tau_total": 15.615723,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.639958
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Medchem Filters, 3D Compactness, and Lattice Packing",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.038634,
+          "r_mean_100": 39.1751,
+          "r_tau_total": 18.994623,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 24.870888
+        }
+      ]
+    },
+    {
+      "deck_slug": "05-computational-biology-proteomics",
+      "slide_index": 3,
+      "slide_id": "computational-biology-proteomics-03-benchmarks",
+      "selected_title": "36 Molecules, 5.171 A Compactness, and 386/386 Tests",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Better Numbers in Medchem Screening",
+          "char_count": 35,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 13.147929,
+          "r_mean_100": 26.6692,
+          "r_tau_total": 11.456838,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.457218
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "36 Molecules, 5.171 A Compactness, and 386/386 Tests",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 30.050365,
+          "r_mean_100": 30.477,
+          "r_tau_total": 21.720826,
+          "fast_map_crossovers": [
+            9
+          ],
+          "composite_score": 26.292376
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Eight Clean Candidates and 386 Passing Tests",
+          "char_count": 44,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 24.572348,
+          "r_mean_100": 35.6018,
+          "r_tau_total": 18.230694,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 23.570964
+        }
+      ]
+    },
+    {
+      "deck_slug": "05-computational-biology-proteomics",
+      "slide_index": 4,
+      "slide_id": "computational-biology-proteomics-04-negative-controls",
+      "selected_title": "PAINS Rejection, Toxin Abstention, and Zero Cure Claims",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Negative Controls and Medical Guardrails",
+          "char_count": 40,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.975826,
+          "r_mean_100": 36.4621,
+          "r_tau_total": 12.23368,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 17.702995
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "PAINS Rejection, Toxin Abstention, and Zero Cure Claims",
+          "char_count": 55,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.179358,
+          "r_mean_100": 39.5276,
+          "r_tau_total": 21.807624,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 27.736764
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Traps, Toxin Abstention, and Zero-PHI Guards Hold",
+          "char_count": 49,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 30.416497,
+          "r_mean_100": 38.5605,
+          "r_tau_total": 14.709024,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 20.493099
+        }
+      ]
+    },
+    {
+      "deck_slug": "05-computational-biology-proteomics",
+      "slide_index": 5,
+      "slide_id": "computational-biology-proteomics-05-trajectory",
+      "selected_title": "Trajectory Narrows Compounds While Locking Guardrails",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Steps in Biology Trajectory",
+          "char_count": 34,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 11.519896,
+          "r_mean_100": 23.3669,
+          "r_tau_total": 9.938852,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 8.443887
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Diverge to Crystallize Preclinical Trajectory",
+          "char_count": 45,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.526901,
+          "r_mean_100": 35.5515,
+          "r_tau_total": 11.359665,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 16.69239
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Trajectory Narrows Compounds While Locking Guardrails",
+          "char_count": 53,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 28.382207,
+          "r_mean_100": 47.9753,
+          "r_tau_total": 13.132033,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 20.328328
+        }
+      ]
+    },
+    {
+      "deck_slug": "05-computational-biology-proteomics",
+      "slide_index": 6,
+      "slide_id": "computational-biology-proteomics-06-reproducibility",
+      "selected_title": "Zero-PHI Preclinical Suite Verified Offline",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Summary of Biology Verification",
+          "char_count": 36,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 13.339593,
+          "r_mean_100": 27.058,
+          "r_tau_total": 9.470331,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 8.529031
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Preclinical Reproducibility and Wet-Lab Mandate",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.408882,
+          "r_mean_100": 29.4268,
+          "r_tau_total": 12.686624,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 17.100644
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Zero-PHI Preclinical Suite Verified Offline",
+          "char_count": 43,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 25.227463,
+          "r_mean_100": 42.6428,
+          "r_tau_total": 12.386352,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 18.782772
+        }
+      ]
+    },
+    {
+      "deck_slug": "06-spatial-geometry-biomechanics",
+      "slide_index": 1,
+      "slide_id": "spatial-geometry-biomechanics-01-question",
+      "selected_title": "Anatomical Meshes Paired With Exact Continuum Physics",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Question on Brain Geometry",
+          "char_count": 33,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.140046,
+          "r_mean_100": 24.6248,
+          "r_tau_total": 10.703481,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 9.397201
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "3D Allen CCFv3 Meshes and Analytical CNS Mechanics",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 29.637662,
+          "r_mean_100": 37.5731,
+          "r_tau_total": 16.263628,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 21.899593
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Anatomical Meshes Paired With Exact Continuum Physics",
+          "char_count": 53,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 26.613747,
+          "r_mean_100": 38.5595,
+          "r_tau_total": 16.266843,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 22.050768
+        }
+      ]
+    },
+    {
+      "deck_slug": "06-spatial-geometry-biomechanics",
+      "slide_index": 2,
+      "slide_id": "spatial-geometry-biomechanics-02-pipeline",
+      "selected_title": "Volumetric Tomography, Orbit Seal, and PDE Checks",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Pipeline for 3D Geometry",
+          "char_count": 29,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 10.361698,
+          "r_mean_100": 21.0176,
+          "r_tau_total": 12.292216,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.444856
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Mesh Observatory, Orbit Seal, and PDE Flow",
+          "char_count": 42,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 24.32389,
+          "r_mean_100": 35.2418,
+          "r_tau_total": 16.453799,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 21.740069
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Volumetric Tomography, Orbit Seal, and PDE Checks",
+          "char_count": 49,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 24.150105,
+          "r_mean_100": 34.99,
+          "r_tau_total": 17.461976,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 22.710476
+        }
+      ]
+    },
+    {
+      "deck_slug": "06-spatial-geometry-biomechanics",
+      "slide_index": 3,
+      "slide_id": "spatial-geometry-biomechanics-03-benchmarks",
+      "selected_title": "Exact Hydrostatic Match and 47/47 SHA-256 Seals",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Better Numbers in 3D Brain Mechanics",
+          "char_count": 36,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 15.985943,
+          "r_mean_100": 27.0215,
+          "r_tau_total": 12.491395,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 11.54462
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "315,932 Triangles, 47/47 Orbit Checks, and 0.0 Error",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 39.968299,
+          "r_mean_100": 36.8507,
+          "r_tau_total": 20.91517,
+          "fast_map_crossovers": [
+            10
+          ],
+          "composite_score": 26.442775
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Exact Hydrostatic Match and 47/47 SHA-256 Seals",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.193909,
+          "r_mean_100": 35.152,
+          "r_tau_total": 22.738625,
+          "fast_map_crossovers": [
+            8
+          ],
+          "composite_score": 28.011425
+        }
+      ]
+    },
+    {
+      "deck_slug": "06-spatial-geometry-biomechanics",
+      "slide_index": 4,
+      "slide_id": "spatial-geometry-biomechanics-04-negative-controls",
+      "selected_title": "Spike Rejection and Null Surrogates Guard Geometry",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Negative Controls in Brain Geometry",
+          "char_count": 35,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.40927,
+          "r_mean_100": 35.3129,
+          "r_tau_total": 11.837516,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 17.134451
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Single-Vertex Spikes and Surrogate Null Controls",
+          "char_count": 48,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.629472,
+          "r_mean_100": 40.0311,
+          "r_tau_total": 17.517685,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 23.52235
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Spike Rejection and Null Surrogates Guard Geometry",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 25.065101,
+          "r_mean_100": 36.3157,
+          "r_tau_total": 18.458749,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 23.906104
+        }
+      ]
+    },
+    {
+      "deck_slug": "06-spatial-geometry-biomechanics",
+      "slide_index": 5,
+      "slide_id": "spatial-geometry-biomechanics-05-trajectory",
+      "selected_title": "Trajectory Bridges Mesh Scale to Sealed Verification",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Steps in Geometry Trajectory",
+          "char_count": 35,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 11.608373,
+          "r_mean_100": 23.5464,
+          "r_tau_total": 12.270058,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.802018
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Diverge to Crystallize Spatial Verification",
+          "char_count": 43,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.396963,
+          "r_mean_100": 35.288,
+          "r_tau_total": 10.707785,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 16.000985
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Trajectory Bridges Mesh Scale to Sealed Verification",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 25.916637,
+          "r_mean_100": 37.5495,
+          "r_tau_total": 12.814326,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 18.446751
+        }
+      ]
+    },
+    {
+      "deck_slug": "06-spatial-geometry-biomechanics",
+      "slide_index": 6,
+      "slide_id": "spatial-geometry-biomechanics-06-reproducibility",
+      "selected_title": "Sealed 3D Observatory and Analytical Physics Ready",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Summary of Spatial Verification",
+          "char_count": 36,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.714096,
+          "r_mean_100": 25.7892,
+          "r_tau_total": 11.713699,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.582079
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Observatory Integrity and Open-Hardware Scope",
+          "char_count": 45,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 21.135345,
+          "r_mean_100": 35.7257,
+          "r_tau_total": 12.677883,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 18.036738
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Sealed 3D Observatory and Analytical Physics Ready",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 24.38548,
+          "r_mean_100": 35.331,
+          "r_tau_total": 13.680827,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 18.980477
+        }
+      ]
+    },
+    {
+      "deck_slug": "07-optics-audio-multimodal",
+      "slide_index": 1,
+      "slide_id": "optics-audio-multimodal-01-question",
+      "selected_title": "Spatial Optics, Native Speech, and Polyrhythm Timing",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Question on Optics and Sound",
+          "char_count": 35,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.63884,
+          "r_mean_100": 21.3638,
+          "r_tau_total": 11.036529,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 9.241099
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Spatial Optics, Native Speech, and Polyrhythm Timing",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.769743,
+          "r_mean_100": 40.2343,
+          "r_tau_total": 19.528438,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 25.563583
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Spectral Optics Unifies Vision, Voice, and Rhythm",
+          "char_count": 49,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.752059,
+          "r_mean_100": 40.2087,
+          "r_tau_total": 14.898306,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.929611
+        }
+      ]
+    },
+    {
+      "deck_slug": "07-optics-audio-multimodal",
+      "slide_index": 2,
+      "slide_id": "optics-audio-multimodal-02-pipeline",
+      "selected_title": "Four-Stream Optics, Voice, Perception, and Groove Flow",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Pipeline for Multimodal Tests",
+          "char_count": 34,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 11.338906,
+          "r_mean_100": 22.9998,
+          "r_tau_total": 12.007051,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.457021
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Four-Stream Optics, Voice, Perception, and Groove Flow",
+          "char_count": 54,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.117259,
+          "r_mean_100": 39.4489,
+          "r_tau_total": 17.095605,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 23.01294
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Optics, Voice, Active Perception, and Groove Pipeline",
+          "char_count": 53,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 26.078552,
+          "r_mean_100": 37.7841,
+          "r_tau_total": 13.743661,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 19.411276
+        }
+      ]
+    },
+    {
+      "deck_slug": "07-optics-audio-multimodal",
+      "slide_index": 3,
+      "slide_id": "optics-audio-multimodal-03-benchmarks",
+      "selected_title": "Sub-Machine Optical Error and Phase-Locked Polyrhythm",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Better Numbers Across Multimodal Tests",
+          "char_count": 38,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.240542,
+          "r_mean_100": 34.9707,
+          "r_tau_total": 10.148309,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.393914
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Parseval Optics, 44 Phonemes, and 0.99949 PLV",
+          "char_count": 45,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.944736,
+          "r_mean_100": 35.4269,
+          "r_tau_total": 16.088665,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 21.4027
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Sub-Machine Optical Error and Phase-Locked Polyrhythm",
+          "char_count": 53,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.405891,
+          "r_mean_100": 39.8148,
+          "r_tau_total": 19.286063,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 25.258283
+        }
+      ]
+    },
+    {
+      "deck_slug": "07-optics-audio-multimodal",
+      "slide_index": 4,
+      "slide_id": "optics-audio-multimodal-04-negative-controls",
+      "selected_title": "Poisson Nulls Separate Structure From Random Jitter",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Negative Controls in Optics and Audio",
+          "char_count": 37,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.887442,
+          "r_mean_100": 30.2357,
+          "r_tau_total": 12.508306,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 17.043661
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "CSR Point Nulls and Poisson Rhythm Controls",
+          "char_count": 43,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.282112,
+          "r_mean_100": 39.5278,
+          "r_tau_total": 12.319426,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 18.248596
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Poisson Nulls Separate Structure From Random Jitter",
+          "char_count": 51,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 29.38448,
+          "r_mean_100": 42.5739,
+          "r_tau_total": 20.008174,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 26.394259
+        }
+      ]
+    },
+    {
+      "deck_slug": "07-optics-audio-multimodal",
+      "slide_index": 5,
+      "slide_id": "optics-audio-multimodal-05-trajectory",
+      "selected_title": "Trajectory Aligns Optical Theory With Timing Proof",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Steps in Multimodal Trajectory",
+          "char_count": 37,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 10.874384,
+          "r_mean_100": 22.0576,
+          "r_tau_total": 11.990146,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.298786
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Diverge to Crystallize Multimodal Progression",
+          "char_count": 45,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.562468,
+          "r_mean_100": 35.6237,
+          "r_tau_total": 11.964007,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 17.307562
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Trajectory Aligns Optical Theory With Timing Proof",
+          "char_count": 50,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.791334,
+          "r_mean_100": 40.2656,
+          "r_tau_total": 14.240557,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.280397
+        }
+      ]
+    },
+    {
+      "deck_slug": "07-optics-audio-multimodal",
+      "slide_index": 6,
+      "slide_id": "optics-audio-multimodal-06-reproducibility",
+      "selected_title": "Offline Multimodal Verification With Zero Cloud Cost",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Summary of Multimodal Verification",
+          "char_count": 39,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.96819,
+          "r_mean_100": 26.3046,
+          "r_tau_total": 11.780118,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.725808
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Multimodal Audit Scripts and Scope",
+          "char_count": 34,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 15.660559,
+          "r_mean_100": 31.7658,
+          "r_tau_total": 11.175404,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 15.940274
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Offline Multimodal Verification With Zero Cloud Cost",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 25.407466,
+          "r_mean_100": 36.8117,
+          "r_tau_total": 15.342837,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.864592
+        }
+      ]
+    },
+    {
+      "deck_slug": "08-human-ai-creative-design",
+      "slide_index": 1,
+      "slide_id": "human-ai-creative-design-01-question",
+      "selected_title": "Design Laws and Bandpass Math Govern Editorial Craft",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Question on Design Craft",
+          "char_count": 31,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.180241,
+          "r_mean_100": 24.7064,
+          "r_tau_total": 8.578565,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 7.284525
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Design Laws, Studio Atelier, and Bandpass Selection",
+          "char_count": 51,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 28.221668,
+          "r_mean_100": 40.8891,
+          "r_tau_total": 14.548541,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.681906
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Design Laws and Bandpass Math Govern Editorial Craft",
+          "char_count": 52,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.801398,
+          "r_mean_100": 40.3162,
+          "r_tau_total": 16.338603,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 22.386033
+        }
+      ]
+    },
+    {
+      "deck_slug": "08-human-ai-creative-design",
+      "slide_index": 2,
+      "slide_id": "human-ai-creative-design-02-pipeline",
+      "selected_title": "Bandpass Selection and Design-Law Critique Flow",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Pipeline for Editorial Craft",
+          "char_count": 33,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 11.232896,
+          "r_mean_100": 22.7848,
+          "r_tau_total": 10.165952,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 8.583672
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Bandpass Selection and Design-Law Critique Flow",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 27.471404,
+          "r_mean_100": 39.8021,
+          "r_tau_total": 14.604216,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 20.574531
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Bandpass Policy Feeds Resonance and Law Audits",
+          "char_count": 46,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 26.470611,
+          "r_mean_100": 38.3521,
+          "r_tau_total": 12.421672,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 18.174487
+        }
+      ]
+    },
+    {
+      "deck_slug": "08-human-ai-creative-design",
+      "slide_index": 3,
+      "slide_id": "human-ai-creative-design-03-benchmarks",
+      "selected_title": "19 Decks, 9 Studios, and Goldilocks Peak S* = 6.8",
+      "selected_kind": "balanced_craft",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Better Numbers Across Design Craft",
+          "char_count": 34,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 17.772296,
+          "r_mean_100": 36.0493,
+          "r_tau_total": 8.524527,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 8.931922
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "19 Decks, 9 Studios, and Goldilocks Peak S* = 6.8",
+          "char_count": 49,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 35.506672,
+          "r_mean_100": 36.0108,
+          "r_tau_total": 20.422987,
+          "fast_map_crossovers": [
+            9
+          ],
+          "composite_score": 25.824607
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Ten Design Laws Govern 178 Cataloged Slides",
+          "char_count": 43,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 29.196696,
+          "r_mean_100": 42.3018,
+          "r_tau_total": 12.45649,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 18.80176
+        }
+      ]
+    },
+    {
+      "deck_slug": "08-human-ai-creative-design",
+      "slide_index": 4,
+      "slide_id": "human-ai-creative-design-04-negative-controls",
+      "selected_title": "Abstain Gate Halts When Craft Floor Clears Zero",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Negative Controls and Safety Abstain Gate",
+          "char_count": 41,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 23.362241,
+          "r_mean_100": 39.4899,
+          "r_tau_total": 11.217888,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 17.141373
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Hype Linter, Cliche Caps, and Safety Abstain Gate",
+          "char_count": 49,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 31.462064,
+          "r_mean_100": 39.886,
+          "r_tau_total": 16.939764,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 22.922664
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Abstain Gate Halts When Craft Floor Clears Zero",
+          "char_count": 47,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 36.50922,
+          "r_mean_100": 46.2845,
+          "r_tau_total": 20.176772,
+          "fast_map_crossovers": [
+            7
+          ],
+          "composite_score": 27.119447
+        }
+      ]
+    },
+    {
+      "deck_slug": "08-human-ai-creative-design",
+      "slide_index": 5,
+      "slide_id": "human-ai-creative-design-05-trajectory",
+      "selected_title": "Diverge Explores Broadly Before Polish Crystallizes",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Simple Steps in Creative Trajectory",
+          "char_count": 35,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.107772,
+          "r_mean_100": 24.5594,
+          "r_tau_total": 12.457717,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 11.141627
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Diverge to Crystallize Creative Control",
+          "char_count": 39,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 19.05158,
+          "r_mean_100": 38.6442,
+          "r_tau_total": 13.289491,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 19.086121
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Diverge Explores Broadly Before Polish Crystallizes",
+          "char_count": 51,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 28.356762,
+          "r_mean_100": 47.9323,
+          "r_tau_total": 12.251904,
+          "fast_map_crossovers": [
+            5
+          ],
+          "composite_score": 19.441749
+        }
+      ]
+    },
+    {
+      "deck_slug": "08-human-ai-creative-design",
+      "slide_index": 6,
+      "slide_id": "human-ai-creative-design-06-reproducibility",
+      "selected_title": "Auditable Fine-Press Craft With Zero Hype",
+      "selected_kind": "resonant_synthesis",
+      "candidates": [
+        {
+          "kind": "literal_cliche",
+          "title": "Good Summary of Creative Verification",
+          "char_count": 37,
+          "fits_header": true,
+          "cliche_hits": 1,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 12.983731,
+          "r_mean_100": 26.3362,
+          "r_tau_total": 11.714188,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 10.664618
+        },
+        {
+          "kind": "balanced_craft",
+          "title": "Editorial Reproducibility and Design Autonomy",
+          "char_count": 45,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 15.212379,
+          "r_mean_100": 30.8568,
+          "r_tau_total": 11.360619,
+          "fast_map_crossovers": [
+            4
+          ],
+          "composite_score": 15.989139
+        },
+        {
+          "kind": "resonant_synthesis",
+          "title": "Auditable Fine-Press Craft With Zero Hype",
+          "char_count": 41,
+          "fits_header": true,
+          "cliche_hits": 0,
+          "hygiene_issues": [],
+          "compliant": true,
+          "r_total": 24.776138,
+          "r_mean_100": 35.897,
+          "r_tau_total": 16.604791,
+          "fast_map_crossovers": [
+            6
+          ],
+          "composite_score": 21.989341
+        }
+      ]
+    }
+  ]
+}

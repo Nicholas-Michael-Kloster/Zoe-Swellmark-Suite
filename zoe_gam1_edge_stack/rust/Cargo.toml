@@ -1,0 +1,16 @@
+[package]
+name = "zoe_edge"
+version = "0.1.0"
+edition = "2021"
+description = "Zoe Swellmark GAM-1 Production Autonomy Edge Stack (non-clinical computational research crate)"
+license = "MIT"
+
+[lib]
+name = "zoe_edge"
+path = "src/lib.rs"
+
+[[bin]]
+name = "zoe_edge_cli"
+path = "src/bin/zoe_edge_cli.rs"
+
+[dependencies]

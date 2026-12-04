@@ -1,0 +1,56 @@
+{
+  "event_id": "subj07_week2_day1_arm_0001",
+  "patient_id": "subj07",
+  "session_id": "week2_day1",
+  "timestamp_start": "2026-11-24T10:05:10.000Z",
+  "timestamp_end": "2026-11-24T10:05:12.400Z",
+  "environment": "clinic-floor",
+  "device_context": {
+    "devices": [
+      {
+        "device_type": "arm_robot",
+        "device_model": "ArmRobot_R1",
+        "side": "right",
+        "assist_mode": "assist_as_needed",
+        "firmware_version": "3.0.0"
+      }
+    ]
+  },
+  "task_context": {
+    "task_type": "reach",
+    "task_name": "forward_reach",
+    "rehab_phase": "early",
+    "target_description": "Reach forward to target at shoulder height"
+  },
+  "signals_summary": {
+    "task_success": true,
+    "movement_duration_s": 2.06,
+    "endpoint_error_cm": 2.286,
+    "movement_smoothness": 0.725,
+    "user_force_share": 0.558,
+    "compensation_score": 0.378,
+    "max_assist_torque_norm": 0.307
+  },
+  "patient_ratings": {
+    "comfort": 0.82,
+    "pain": 0.08,
+    "fatigue": 0.35
+  },
+  "safety_flags": {
+    "instability": false,
+    "aborted": false
+  },
+  "scores": {
+    "p_raw": 0.7561,
+    "p_type": "arm_reach",
+    "components": {
+      "task_score": 0.6594,
+      "smoothness_score": 0.725,
+      "effort_balance_score": 0.7683,
+      "compensation_control": 0.622,
+      "load_safety": 1.0,
+      "comfort_pain": 0.87
+    },
+    "p_version": "exo_autonomy_arm_v1"
+  }
+}

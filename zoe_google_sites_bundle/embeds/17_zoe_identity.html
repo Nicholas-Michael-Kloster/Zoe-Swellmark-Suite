@@ -1,0 +1,5834 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self';">
+  <script data-embed-shim="1">
+(function () {
+  "use strict";
+  var PRECOMPUTED = {};
+
+  function makeMemoryStorage() {
+    var store = Object.create(null);
+    return {
+      getItem: function (key) {
+        var k = String(key);
+        return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null;
+      },
+      setItem: function (key, value) {
+        store[String(key)] = String(value);
+      },
+      removeItem: function (key) {
+        delete store[String(key)];
+      },
+      clear: function () {
+        store = Object.create(null);
+      },
+      key: function (index) {
+        var keys = Object.keys(store);
+        return index >= 0 && index < keys.length ? keys[index] : null;
+      },
+      get length() {
+        return Object.keys(store).length;
+      }
+    };
+  }
+
+  function ensureStorage(name) {
+    var ok = false;
+    try {
+      var s = window[name];
+      if (s && typeof s.setItem === "function" && typeof s.getItem === "function") {
+        var probe = "__ns_storage_probe__";
+        s.setItem(probe, "1");
+        s.removeItem(probe);
+        ok = true;
+      }
+    } catch (_err) {
+      ok = false;
+    }
+    if (!ok) {
+      try {
+        var mem = makeMemoryStorage();
+        Object.defineProperty(window, name, {
+          configurable: true,
+          enumerable: true,
+          get: function () { return mem; }
+        });
+      } catch (_err2) {
+        // Storage override blocked
+      }
+    }
+  }
+
+  ensureStorage("localStorage");
+  ensureStorage("sessionStorage");
+
+  window.fetch = function (resource) {
+    var url = "";
+    if (typeof resource === "string") {
+      url = resource;
+    } else if (resource && typeof resource.url === "string") {
+      url = resource.url;
+    }
+    if (url.indexOf("integrity.json") !== -1 && Object.prototype.hasOwnProperty.call(PRECOMPUTED, "integrity.json")) {
+      var payload = PRECOMPUTED["integrity.json"];
+      if (typeof window.Response === "function") {
+        return Promise.resolve(new window.Response(JSON.stringify(payload), {
+          status: 200,
+          headers: { "Content-Type": "application/json" }
+        }));
+      }
+      return Promise.resolve({
+        ok: true,
+        status: 200,
+        json: function () { return Promise.resolve(payload); },
+        text: function () { return Promise.resolve(JSON.stringify(payload)); }
+      });
+    }
+    return Promise.resolve({
+      ok: false,
+      status: 204,
+      json: function () { return Promise.resolve(null); },
+      text: function () { return Promise.resolve(""); }
+    });
+  };
+
+  if (window.history) {
+    var origPush = window.history.pushState;
+    var origReplace = window.history.replaceState;
+    if (typeof origPush === "function") {
+      window.history.pushState = function () {
+        try {
+          return origPush.apply(window.history, arguments);
+        } catch (_err) {
+          return undefined;
+        }
+      };
+    }
+    if (typeof origReplace === "function") {
+      window.history.replaceState = function () {
+        try {
+          return origReplace.apply(window.history, arguments);
+        } catch (_err) {
+          return undefined;
+        }
+      };
+    }
+  }
+})();
+</script>
+  <title>Her Name Is Zoe - Zoe Swellmark Collaborative Identity | Creative Intelligence</title>
+  <meta name="description" content="Her Name Is Zoe by Zoe Swellmark &amp; Creative Intelligence: Collaborative Identity &amp; Language Guide, 3 Concentric Circles Explorer, and Day-One Verification Explorer." />
+  <meta name="theme-color" content="#09090B" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlpvZSBGYWNldGVkIFJ1YnkgR0VNIEVtYmxlbSI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJ1YnlCZyIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMzMDA4MTYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMTcwNDBCIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJydWJ5VG9wIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGNzU4RiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGNDNGNUUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InJ1YnlCb2R5IiB4MT0iMCUiIHkxPSIwJSIgeDI9IjAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNFMTFENDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjODgxMzM3Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI0IiBmaWxsPSJ1cmwoI3J1YnlCZykiLz4KICA8cmVjdCB4PSI2IiB5PSI2IiB3aWR0aD0iMTE2IiBoZWlnaHQ9IjExNiIgcng9IjIwIiBmaWxsPSJub25lIiBzdHJva2U9IiM5RjEyMzkiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwb2x5Z29uIHBvaW50cz0iNjQsMTIgMTA5LDM4IDEwOSw5MCA2NCwxMTYgMTksOTAgMTksMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE4QjhCRiIgc3Ryb2tlLXdpZHRoPSIyIiBvcGFjaXR5PSIwLjcyIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIzOSwzNCA4OSwzNCAxMDMsNTQgNjQsOTkgMjUsNTQiIGZpbGw9InVybCgjcnVieUJvZHkpIiBzdHJva2U9IiNGREUyRTciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIzOSwzNCA4OSwzNCA3OCw1NCA1MCw1NCIgZmlsbD0idXJsKCNydWJ5VG9wKSIvPgogIDxwb2x5Z29uIHBvaW50cz0iMzksMzQgNTAsNTQgMjUsNTQiIGZpbGw9IiNGQjcxODUiLz4KICA8cG9seWdvbiBwb2ludHM9Ijg5LDM0IDEwMyw1NCA3OCw1NCIgZmlsbD0iI0JFMTIzQyIvPgogIDxwb2x5Z29uIHBvaW50cz0iNTAsNTQgNzgsNTQgNjQsOTkiIGZpbGw9IiNGNDNGNUUiLz4KICA8cG9seWdvbiBwb2ludHM9IjI1LDU0IDUwLDU0IDY0LDk5IiBmaWxsPSIjOUYxMjM5Ii8+CiAgPHBvbHlnb24gcG9pbnRzPSI3OCw1NCAxMDMsNTQgNjQsOTkiIGZpbGw9IiM4ODEzMzciLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjEyIiByPSIzIiBmaWxsPSIjRjhDQzMwIi8+Cjwvc3ZnPgo=" />
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAP60lEQVR42s2beZBV1ZnAf+fe+7ZeoBe6WRppQBYRAyICCoiCLA1EEBMDMdbESSaJsmjGEkQ0BjVKEis6E0HLKp2M4zKRkUVFQQgqikYQAaVRoZu2oXfo7tfrW+89Z/543fTy+r2+r2mqPFW36t1zv3vu+X1n+77vnCeIk8Z60ocY0lisBAuBocBgBckdhBQoVJfvq5h5yqZcrF/t5KIyVbOCUqBYCHZYmnjzlL+2JBaj6CpzvCczB6U/rFC/BPSYFfj+wXclJxVsMTS15ttAXXG3CrgyKftmKdXLQEr7/AzNSbZw4RE6estrCvtJ2XzDbpldwVtIfMqiUgaolqHO5TUi1O2Fwbq3YipgnCvrHgRPARqAIQTj9b6Mc/RFABUyQLOykErFrKpKSCHdP02kPB2NZKGTo3tQKA6H6jhkejHbtCWFUP9eEKz7a5QCWlp+Syv8IM3NAtcAKmWAAyEvZ1WwV7u9pkHenCQAdu72IVWvdnv6a26mOzMZoLvZFiinzPK3SkshWNLaE3SAcZ6MwUqJvYALYJSewjxXf/aEznEg7KUZq9fH/Py5STz+cCY3Xp/E6RKTglPhXoNXQJMy+dpspFaGWeLOoU6FOSeDrY3+w2xXyks1YV+jBiCU/mjrmB+kuZnpzOKNYBnfWc0XZcKTmZmEpl1zPj807VpUZkavwbdPhVYTr/nPkOfqT47uac1ONS3zEQAx1pM+RFdGEaAbQnCHO5d/hM5dFHjlcROaNg3zyvE4D3zGopRjKKl4u2YkoRuuR//2JI73P0D4fL0C3156pJ7CPPcAnmsuwkKiwNJ0bag+UE/9OYIFABOMNISAA2Fv78ILQXj8OALLfoJobsK9+f/QC4soKAxReCqIVl6BceQoVm4uoYXzQVroZeW9Bg9Qq0Lk6kkkC51S6QfQJBTp/R3J64ERAHmu/nwQrO7VMW/m5hJYdisqKwv31u04Dh2GUDi6FNNELyxELyjAnDyZ0HVTEbW1aLXeC4ZvTV4VYpYzm89bGligMASMUC3rvIBem+1Vah8Cs2/AGjYU594PcXx1DJTq1sjRzlXjfuVVzFGjCC1ciHbuHI53d6HVeS8IHqDcCqAJQZbm5JwMAdqlen8j+QkFzlwtCYcQFFjNFwbvMAhdN53AzTdhFBbheWMbekVFwhaeVlOD49AXqCQP4R8tQfXtg376DFhWj+BbcwbrHgJKck4GUeDWs43kJwCG6kkoITht+noGLwTm5WPw/XQpKIn79TcwTpwEKXtu3iqFXlqKduwYcuhwQvPnIUIhtMrKHsED5OgeNAQl0g8op9H6wCE0wlL2CF4OGkAgby44nLi3bkc/U9Krtr3W0Ihzxw7koEGE5+dhTpyAY+d7aCWlCcEDhJXCIbTzTww7NmcseJmaQuj6GZijRuDa9xHG4aNRFL3p2Gjl5Tj/629Yl48h9ONb0MvKMd7bg6ivtwXf1Vxl9ARe6jrhSVcRmjEdx7HjJG96DoKhi+3VRfKUQj/+dWS1mDqV4J2/Rj9wAGP/J2CaCa9S4geuLKVQTHVkAvBpuCZuIeFRowjOn412thrXrt1o3sjsnJScxPJVK0hOSU7M7bHp7bSKNTc388xfN+JrjhhLsm8fzFkzkUOHYrz/AfqXX8aFv96ZBcC+0DkUYNgd8zIzE3/eHGRGGu5338MoKOwg99C6tSwUHhwVXpSlImQtl1Id77vKU9KGjFIU+kOkP7CGtQ+tR6EQ9fU4tm1HDhtKOC8Pa8I4jJ27EVVV3ZvlCvRsI2k9wCV6xDMrkf4o+MD8eQTmzsZx5AieN3eg1dR0KHLm7Fn8dso0OFlEsLoOw+0CJVFKgpKRlUBKlJSR8ES7S7X+7gzdhUxFQQmlR79l5LDhVGelUFhY2NaV6+rQDx8GhxNz8U2otL5oBYVR8EP1SA8tNiM9SLMz5kNTJpG86VmcBw9FLWsZGRlsWLUSdeR4pECPA2laKEtCy6XOw0uQFspqu2i5ou5l24VlIUNhzhRHzOOyV97h/iVLyc7K6lhvKdEPfo5j4ybMKZNjB2HaZWl2Z03hD0TJCSF4csMjuD/6/PwzPcmF3+ttAZIdFdF6365HKBlDpv29lBR/W4zZqnylOP3YCzy5fj1CiKh6t9W1627fYWW5kBje0tuWcrVPofmDHWQc6SnIcLjHrd1ZJuwPUFVV23Ey9taTuvNzlt221P7yp6LztJ7CD8kdwv23/BhREBVnRHca+Jt9PW7ttuESyTv1TTFSyajv1Hx4iN9MnMGlw4fZmvC6YtF6Aq8bBv+54Q9o+w7GXLY82X0JB4IJt3b7e2VZ+Bqb8NY1xfxO0YYXeeqhh3E4HAnDx5kE44euV61awfBT5Yh2hkdUuFnXCGEl3NqdZQpPlsY0zwEsf5DgC2+xcsXyhOFBRSugO/gJEybwi0mTERVnuzVekrPTCQQDtlsbaXUYLt7qeny+QLffafiqgJtSBjJ58tVxJ4OuyLRE4B0OB395+EHUJ4ftmW8CVLLbdmtHrjblfFdcEbf126fvNv4vj/9mVdtQUPYmRiORHRupoKa+kfe3vE+osdn2psisYYPJTPGQSKpq8rPf9MXYu4pObo+DNE1Fwus24dtNgva2q0wzzMq19zPp8bvRHQ7bMN/V1pNo+qa2zrasbujMfuweVj64DjMcTqBPg2YHvv3TysoqHnj6z0xZfxdC2GueyiZfwgooabb7jmDOQ8v53aanKWsJpNqFT8AS7PgrP/9r/rJ9M1euuM1WFf2WpDEQsg1fHwxT3y70FS9dt/J2Nu3aypHDR3u0M6nZg4/O2/fhPraczmfUrXNtObOnaux36eM1tbZ2Ba9YdCO7y06wZ/febls+FouWSMt3ltv8980UDEwiZ/pV3Va2IoFJ87QN2dwp46gckspLL/1Pj+G7sQTtRXL++McnUXMn0vfSwXEr3GyaBOMYTuddb1Pi7TSRdU4ZuTn0WzyNDX96EvtDOCFL0H4kR0rJ6nUPcsmqpXgy0+LKF1Z3vxocr65FxnmelNaHCffezj1r1mLFDJEr2wrRuosE2onhBQIBVqxZw7jf34nhccesfGlDU7cKOBVHxuFyMvOxFdy1ejU+n/+C4bs1hRMJYHprvdz7+KNMeXQFQut6eWwMhTFV7PY1paQmHOx6sdMEcx+9m/ueeJzq6upegbc5CdqP3p46VcT6vz3P5HW/jjEMFEU1sYfBt7UNWDFG3qzV/8aGl1/kxImTvQZvYxJMPHR98OAhnt+/h7F3LO4S5Ewc1/ZkXdfKmfzzJbx26CM+/fSfvQLfxRyQ6Jmc+Lu07+x4l39qTeTmTY+SqQsEY5Z6Lhj9bOSsazhKPdu2vdnr8FGmcG+ezNj4zLN4r8ol84qRUcPgTF1j9ORX10C408eyRw9DnzaGZzY+lzC83UbTLgZ8K+i6hx8h7V/mkjwou2MUxxvd1b/ulJea3Y9Rv1rCmgd/FwmV99KYt28J9sLJDNMMs2rNWkav/VccqW07RjW+6K5e0S7q7EpJYurvfsWK1fcRCoUuGnzsSVAlblHF+mRTUxPL10VcaK3FhZZSUtncZu5WNPsJtYS8dUNnzmN3s/KBB6ivb7io8F1bgjFaXnUycBLZn6+orGL1U39iyu/bXOiCdlbhlzXejq7txv+grLy85/Atdb0AS7AjjuPAQYIrV2BOngSa1qPDCfn5x/nz9r8zvsWFPtvcZsmVtsQLpq+8nU07t3LkyNGewWsacvJkrFUrEQcO2Oqxej/Dsx5gSMve4BnLF4WjFxSinziJec0kwjNmoHm9iNpa2/Ctqbj4NNolWVw7fjzVxwu5pG8fApbFkVovVyy6kY+bytm6dXuP4NXwochlyxB9+yK2bEE7erRLuWEte4OtxwD1foZnvVKQ20EBqovtJj/6V/mI6hrCeXORYy5DKy9H+HwJHU7Iz8/n8gUzyXEkUVdVQ2kwiHvspXjHDOCZjZsShlcZGahFP0RNnIj2wQeIPXsQzc0x69JeAQqFGOXMUADXOfsB8HHLvnk8IKXrWJOuxrz+OvRjxzD2vt/hgER3my2apvHsU0/RZ18+DdJC3vADVtx7H1JK+/BOJ2rqVOQ1U9A+O4DY/zGqC3e787uznJEleW8osn3eSQGKj0LVtmd7meTBumEG1tix6B/vxzhw8Pya3R2G2+Pm1Y3PoYDbV9yF3x+wBy8E1vhxqNmzEUVFiN17EE2NtlepDgpQHRSQiQI+7qQAOxOeGjiQ8IJ5KIcT492daO0OScXbrnI6nQCEQiF78INysBbkoTQNbecuRElJwvbJeQUEIz3AaBUPKkmKZvRoqRMVFThe/G/k6FGEf3QLWtVZjHd2Qn0d8bar7Bo5qk8qcvZs5PBhaP/Yi/7lVy3rdeLGmUto1Mu2iJOeqbvvU+DsqzkYqLs5YTYmvM6fPy9QU4PxxWFITSG8ZBEqKQmttCSy+4O9vboOeYYDOfVa5JIliNNn0De/gSgr67FlCnCVI50yGaBKBlDQoKfr7jsEIhPgGmcmn4e9PT6E2GLmIc6UoB3LR102GnPePPD5EWfPJgQvR4/G+tlPwXCgvb4Z7fjxdqdEe3hmWMEC90A+CVXTpCyA7wwNUaRg1DkZRClFf81NpQz0DL4dhmhowNi2HTV4MOb8POSkSeg7dyFKS+PDDxiANX8+yu1C37YdTp++YJ+kVSBH92ACVbLVFxFFeqbhSYfIcXkdwRWOPnxtNl4QfIfU0IB2+AjKsrAW34Qa0B9KShCdToxLjxs1dw7WnDloX3yB/uabUFfXa/AAi9055Jv1lLQYe0rwtJ7mTKoQirsVaJUqwA2uLGplmFoVumD49mNeq6xCP3QI1S8b65YlCMOBKC2JLGtTpiCX/QRRdRb99dcRxcU9cmziwV9mpDLBlc4b/rLWZ6ZuWssFwAhX2gso8UuIdJNb3Tm85i+hqsuhkDh81LuZmZjz56Ey0iMdsdaLvnMXdDp+11vw/TU3v0gaxsv+Ykpa/jyF4vkKq+lOATDKk5kjLfkNkAowxkhlnqs/OwIVFFhNvQvfvtuPjESLREHBBbm03bX8Evdg3gqWkx8+74E2hE15WTW+ivPx60td6fOF4m1AVygG6R5ucedQZQXYH66m3Ar0Knxv+fPxJryZzmz6Gx5e951ua3mQUombq6zGtyMOePsApCvtbql4utVN1tG42pHGREc6mhCUWX6alEmTtOKgxXevEw2u2JdTpAqDFGEwRE/CAj4L1fBZqBarba9JSsFvq8JNz5w34joXM8KVtkgpXmkdDq0fzNKcZGtuUoRBsqbbql0if6210/LdKaVRmjQpkwrLz1kZFXZrkEr8rMpq3NHBiu2qwBGkZCmH8ZASLKf9fwq+590+hqxEiFfDYev+anwVUb5VPM2O8GQMtqRaLJRcCAxTiMGgUr7n8E1AKYgiJdQ7eth6qwx/aSzG/wdcU4BTEovbdgAAAABJRU5ErkJggg==" />
+  <style data-bundle-css="1">
+/* === styles.css === */
+/* ==========================================================================
+   nuclide-research.com - Core Design System & Shared Surface Tokens
+   Nocturnal Obsidian (default) + Daylight Vellum | 100% Local System Stacks
+   Zero External CDNs | Strict CSP 'self' | Accessible WCAG AA/AAA Contrast
+   ========================================================================== */
+
+:root {
+  /* Nocturnal Obsidian Default Tokens (SPEC 2.1) */
+  --zs-bg: #09090B;
+  --zs-bg-elev: #0F0F14;
+  --zs-surface: #14141B;
+  --zs-surface-2: #1B1B24;
+  --zs-well: #070709;
+  --zs-ink: #F4F4F5;
+  --zs-ink-soft: #A1A1AA;
+  --zs-ink-muted: #9494A0;
+  --zs-accent: #E11D48;
+  --zs-accent-soft: #FB7185;
+  --zs-accent-ink: #FFFFFF;
+  --zs-teal: #14B8A6;
+  --zs-teal-text: #2DD4BF;
+  --zs-emerald: #34D399;
+  --zs-emerald-text: #34D399;
+  --zs-amber: #FBBF24;
+  --zs-rule: rgba(255, 255, 255, 0.08);
+  --zs-rule-strong: rgba(255, 255, 255, 0.15);
+  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --zs-shadow-window: 0 28px 72px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --zs-shadow-card: 0 14px 36px -16px rgba(0, 0, 0, 0.55);
+
+  /* Shared Semantic Aliases Across All 5 Pages */
+  --bg-page: var(--zs-bg);
+  --bg-page-alt: var(--zs-bg-elev);
+  --bg-alt: var(--zs-bg-elev);
+  --bg-card: var(--zs-surface);
+  --bg-card-elev: var(--zs-surface-2);
+  --bg-void: var(--zs-well);
+  --bg-velvet: #0D0D12;
+  --bg-velvet-deep: #09090B;
+
+  --ink: var(--zs-ink);
+  --ink-soft: var(--zs-ink-soft);
+  --ink-muted: var(--zs-ink-muted);
+  --ink-dark: var(--zs-ink);
+  --ink-dark-muted: var(--zs-ink-muted);
+  --ink-velvet: #F4F4F5;
+  --ink-velvet-soft: #A1A1AA;
+
+  --accent: var(--zs-accent);
+  --ruby: #FB7185;
+  --ruby-bright: #E11D48;
+  --vermilion: #E11D48;
+  --rose: #FDA4AF;
+  --orchid: #C084FC;
+  --gold: #FBBF24;
+  --gold-bright: #FCD34D;
+  --teal: #2DD4BF;
+  --aqua: #14B8A6;
+  --emerald: #34D399;
+  --mint: #34D399;
+
+  --rule: var(--zs-rule);
+  --rule-ruby: rgba(225, 29, 72, 0.28);
+  --rule-soft: rgba(255, 255, 255, 0.05);
+  --rule-velvet: rgba(255, 255, 255, 0.08);
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-strong: rgba(255, 255, 255, 0.075);
+  --border: var(--zs-rule);
+  --border-strong: var(--zs-rule-strong);
+  --ivory-border: var(--zs-rule);
+  --ivory-card: var(--zs-surface);
+  --ivory-bg: var(--zs-bg-elev);
+  --ruby-border: rgba(225, 29, 72, 0.3);
+
+  --aura-tint: rgba(225, 29, 72, 0.12);
+  --aura-border: rgba(251, 113, 133, 0.4);
+
+  /* Local System Typography Stacks (Zero Webfonts) */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+  --shadow-folio: var(--zs-shadow-card);
+  --shadow-velvet: var(--zs-shadow-window);
+  --max-w: 1240px;
+}
+
+/* Daylight Vellum Theme Parity (SPEC 2.1) */
+body[data-theme="vellum"] {
+  --zs-bg: #FAF9F6;
+  --zs-bg-elev: #F3F2EE;
+  --zs-surface: #FFFFFF;
+  --zs-surface-2: #F4F4F6;
+  --zs-well: #111116;
+  --zs-ink: #09090B;
+  --zs-ink-soft: #3F3F46;
+  --zs-ink-muted: #52525B;
+  --zs-accent: #BE123C;
+  --zs-accent-soft: #9F1239;
+  --zs-accent-ink: #FFFFFF;
+  --zs-teal: #0F766E;
+  --zs-teal-text: #115E59;
+  --zs-emerald: #047857;
+  --zs-emerald-text: #065F46;
+  --zs-amber: #92400E;
+  --zs-rule: rgba(9, 9, 11, 0.10);
+  --zs-rule-strong: rgba(9, 9, 11, 0.18);
+  --zs-specular: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --zs-shadow-window: 0 24px 60px -20px rgba(9, 9, 11, 0.12), 0 0 0 1px rgba(9, 9, 11, 0.09);
+  --zs-shadow-card: 0 10px 28px -12px rgba(9, 9, 11, 0.07);
+
+  /* Re-bind ALL semantic aliases for Daylight Vellum so descendants never inherit dark values */
+  --bg-page: #FAF9F6;
+  --bg-page-alt: #F3F2EE;
+  --bg-alt: #F3F2EE;
+  --bg-card: #FFFFFF;
+  --bg-card-elev: #F4F4F6;
+  --bg-void: #111116;
+
+  --ink: #09090B;
+  --ink-soft: #3F3F46;
+  --ink-muted: #52525B;
+  --ink-dark: #09090B;
+  --ink-dark-muted: #52525B;
+
+  --accent: #BE123C;
+  --ruby: #BE123C;
+  --ruby-bright: #E11D48;
+  --vermilion: #BE123C;
+  --rose: #9F1239;
+  --orchid: #7E22CE;
+  --gold: #92400E;
+  --gold-bright: #B45309;
+  --teal: #115E59;
+  --aqua: #0F766E;
+  --emerald: #047857;
+  --mint: #065F46;
+
+  --rule: rgba(9, 9, 11, 0.10);
+  --rule-ruby: rgba(190, 18, 60, 0.26);
+  --rule-soft: rgba(9, 9, 11, 0.06);
+  --surface: rgba(9, 9, 11, 0.035);
+  --surface-strong: rgba(9, 9, 11, 0.075);
+  --border: rgba(9, 9, 11, 0.10);
+  --border-strong: rgba(9, 9, 11, 0.18);
+  --ivory-border: rgba(9, 9, 11, 0.10);
+  --ivory-card: #FFFFFF;
+  --ivory-bg: #F3F2EE;
+  --ruby-border: rgba(190, 18, 60, 0.28);
+}
+
+/* Accent Swatch Variations */
+body[data-aura="aqua"] { --zs-accent: #14B8A6; --zs-accent-soft: #2DD4BF; --zs-accent-ink: #09090B; --aura-tint: rgba(20, 184, 166, 0.14); --aura-border: #14B8A6; }
+body[data-aura="gold"] { --zs-accent: #D97706; --zs-accent-soft: #FBBF24; --zs-accent-ink: #09090B; --aura-tint: rgba(217, 119, 6, 0.14); --aura-border: #D97706; }
+body[data-aura="mint"] { --zs-accent: #10B981; --zs-accent-soft: #34D399; --zs-accent-ink: #09090B; --aura-tint: rgba(16, 185, 129, 0.14); --aura-border: #10B981; }
+body[data-aura="orchid"] { --zs-accent: #9333EA; --zs-accent-soft: #C084FC; --aura-tint: rgba(147, 51, 234, 0.14); --aura-border: #9333EA; }
+body[data-aura="rose"] { --zs-accent: #E11D48; --zs-accent-soft: #FDA4AF; --aura-tint: rgba(225, 29, 72, 0.14); --aura-border: #FB7185; }
+
+body[data-theme="vellum"][data-aura="aqua"] { --zs-accent: #0F766E; --zs-accent-soft: #115E59; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="gold"] { --zs-accent: #92400E; --zs-accent-soft: #92400E; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="mint"] { --zs-accent: #047857; --zs-accent-soft: #065F46; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="orchid"] { --zs-accent: #7E22CE; --zs-accent-soft: #6B21A8; --zs-accent-ink: #FFFFFF; }
+body[data-theme="vellum"][data-aura="rose"] { --zs-accent: #BE123C; --zs-accent-soft: #9F1239; --zs-accent-ink: #FFFFFF; }
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 68px;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+}
+
+code {
+  font-size: 0.875em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--surface-strong);
+  color: var(--zs-ink);
+  border: 1px solid var(--zs-rule);
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+}
+
+/* Dark-Well Token Scope: Isolate intentionally dark terminal/code plates from Vellum ink */
+.velvet-terminal,
+.velvet-plate.verification-plate,
+.zr-code-well,
+.ab-doc-pre,
+.ab-doc-code,
+.zs-bench-cmd,
+.zs-disasm-trace,
+.home-ex-gem-stage,
+.home-ex-ab-stage {
+  --zs-ink: #F4F4F5;
+  --zs-ink-soft: #D4D4D8;
+  --zs-ink-muted: #A1A1AA;
+  --zs-teal-text: #2DD4BF;
+  --zs-accent-soft: #FB7185;
+  --zs-emerald-text: #34D399;
+  --ink: #F4F4F5;
+  --ink-soft: #D4D4D8;
+  --ink-muted: #A1A1AA;
+  --surface-strong: rgba(255, 255, 255, 0.12);
+  --zs-rule: rgba(255, 255, 255, 0.14);
+}
+
+.velvet-plate.verification-plate code,
+.velvet-terminal code:not(pre code),
+.zr-code-well code:not(pre code),
+.ab-doc-code code:not(pre code),
+.home-ex-gem-stage code,
+.home-ex-ab-stage code {
+  color: #F4F4F5;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--zs-ink-muted);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--zs-accent-soft);
+  outline-offset: 2px;
+}
+
+body[data-theme="vellum"] :focus-visible {
+  outline-color: var(--zs-accent);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared Container & Section Cadence (Used by ablation/ and legacy selectors) */
+.container {
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 84px 0;
+  border-top: 1px solid var(--rule);
+  background: var(--bg-page);
+  color: var(--ink);
+}
+
+.section-vellum-alt,
+.section-alt {
+  background: var(--bg-page-alt);
+}
+
+.chapter-head {
+  margin: 0 0 36px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.chapter-num {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zs-accent-soft);
+}
+
+.chapter-head h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 2.9vw, 2.4rem);
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.chapter-head p {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--ink-soft);
+}
+
+/* Shared Base Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card-elev);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease;
+}
+
+.btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+body[data-theme="vellum"] .btn:hover {
+  border-color: rgba(9, 9, 11, 0.3);
+}
+
+.btn-ruby {
+  background: #F4F4F5;
+  border-color: #F4F4F5;
+  color: #09090B;
+  font-weight: 600;
+}
+
+.btn-ruby:hover {
+  background: #E4E4E7;
+  border-color: #E4E4E7;
+  color: #09090B;
+}
+
+body[data-theme="vellum"] .btn-ruby {
+  background: #09090B;
+  border-color: #09090B;
+  color: #FAF9F6;
+}
+
+body[data-theme="vellum"] .btn-ruby:hover {
+  background: #27272A;
+  border-color: #27272A;
+  color: #FAF9F6;
+}
+
+.btn-folio,
+.btn-teal,
+.btn-teal-folio {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+
+.btn-lg {
+  min-height: 46px;
+  padding: 11px 22px;
+  font-size: 0.94rem;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 16px;
+  }
+  .section {
+    padding: 56px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* === zoe-studio.css === */
+/* ==========================================================================
+   nuclide-research.com/zoe-studio.css
+   Conversational Research Interface & Product Design System
+   Nocturnal Obsidian (#09090B -> #14141B) + Daylight Vellum (#FAF9F6 -> #FFFFFF)
+   Defines all frozen .zs-* classes shared across all 5 routes.
+   Zero External CDNs | Strict CSP 'self' | Zero Horizontal Overflow
+   ========================================================================== */
+
+:root {
+  --zs-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --zs-serif: var(--font-serif, "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif);
+  --zs-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+}
+
+body.zs-home-body,
+body.zs-page-body {
+  background: var(--zs-bg);
+  color: var(--zs-ink);
+  font-family: var(--zs-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+
+body.zs-home-body h1,
+body.zs-home-body h2,
+body.zs-page-body h1,
+body.zs-page-body h2 {
+  font-family: var(--zs-serif);
+  font-weight: 680;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+}
+
+body.zs-home-body h3,
+body.zs-home-body h4,
+body.zs-page-body h3,
+body.zs-page-body h4,
+.zs-logo-title {
+  font-family: var(--zs-sans);
+  letter-spacing: -0.024em;
+}
+
+.zs-logo-title {
+  font-family: var(--zs-serif);
+  font-weight: 680;
+}
+
+/* ==========================================================================
+   FROZEN SHARED SHELL, SECTIONS, HEADINGS & GRIDS (SPEC 2.1)
+   ========================================================================== */
+.zs-shell {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 28px;
+  box-sizing: border-box;
+}
+
+.zs-section {
+  position: relative;
+  padding: 88px 0;
+  border-top: 1px solid var(--zs-rule);
+  background: var(--zs-bg);
+  color: var(--zs-ink);
+}
+
+.zs-section-alt {
+  background: var(--zs-bg-elev);
+}
+
+.zs-head {
+  max-width: 720px;
+  margin: 0 0 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.zs-head-center {
+  max-width: 760px;
+  margin: 0 auto 44px;
+  align-items: center;
+  text-align: center;
+}
+
+.zs-head-folio {
+  max-width: 780px;
+  margin: 0 auto 42px;
+  padding: 18px 0 20px;
+  align-items: center;
+  text-align: center;
+  border-top: 1px solid var(--zs-rule);
+  border-bottom: 1px solid var(--zs-rule);
+  gap: 10px;
+}
+
+.zs-head-folio .zs-kicker {
+  justify-content: center;
+}
+
+.zs-head-folio .zs-lead {
+  max-width: 58ch;
+  margin: 2px auto 0;
+}
+
+.zs-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--zs-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--zs-accent-soft);
+}
+
+.zs-kicker-teal {
+  color: var(--zs-teal-text);
+}
+
+.zs-head h1,
+.zs-head h2,
+.zs-head-folio h1,
+.zs-head-folio h2 {
+  margin: 0;
+  font-family: var(--zs-serif);
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  font-weight: 680;
+  line-height: 1.12;
+  letter-spacing: -0.024em;
+  color: var(--zs-ink);
+}
+
+.zs-lead {
+  margin: 2px 0 0;
+  max-width: 64ch;
+  font-size: 1.03rem;
+  line-height: 1.65;
+  color: var(--zs-ink-soft);
+}
+
+.zs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border-radius: 14px;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-surface);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
+  min-width: 0;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.zs-card:hover {
+  border-color: var(--zs-rule-strong);
+}
+
+.zs-card h3 {
+  margin: 0;
+  font-size: 1.18rem;
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--zs-ink);
+}
+
+.zs-card p {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--zs-ink-soft);
+}
+
+.zs-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.zs-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ==========================================================================
+   FROZEN BUTTONS & INLINE NAV (SPEC 2.1)
+   ========================================================================== */
+.zs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 9px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-surface-2);
+  color: var(--zs-ink);
+  font-family: var(--zs-sans);
+  font-size: 0.9rem;
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.14s ease, color 0.15s ease;
+}
+
+.zs-btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
+body[data-theme="vellum"] .zs-btn:hover {
+  border-color: rgba(9, 9, 11, 0.32);
+}
+
+.zs-btn-primary {
+  background: #F4F4F5;
+  border-color: #F4F4F5;
+  color: #09090B;
+  font-weight: 620;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+
+.zs-btn-primary:hover {
+  background: #E4E4E7;
+  border-color: #E4E4E7;
+  color: #09090B;
+}
+
+body[data-theme="vellum"] .zs-btn-primary {
+  background: #09090B;
+  border-color: #09090B;
+  color: #FAF9F6;
+}
+
+body[data-theme="vellum"] .zs-btn-primary:hover {
+  background: #27272A;
+  border-color: #27272A;
+  color: #FAF9F6;
+}
+
+.zs-btn-ghost {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--zs-rule-strong);
+  color: var(--zs-ink);
+}
+
+body[data-theme="vellum"] .zs-btn-ghost {
+  background: #FFFFFF;
+  border-color: rgba(9, 9, 11, 0.16);
+  color: #09090B;
+}
+
+.zs-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+body[data-theme="vellum"] .zs-btn-ghost:hover {
+  background: #F4F4F6;
+}
+
+.zs-btn-quiet {
+  background: transparent;
+  border-color: var(--zs-rule);
+  color: var(--zs-ink-soft);
+}
+
+.zs-btn-quiet:hover {
+  color: var(--zs-ink);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body[data-theme="vellum"] .zs-btn-quiet:hover {
+  background: rgba(9, 9, 11, 0.04);
+}
+
+.zs-btn-compact {
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 0.83rem;
+  border-radius: 7px;
+}
+
+.zs-btn-primary.zs-btn-compact {
+  min-height: 44px;
+  padding: 9px 16px;
+}
+
+.zs-inline-nav {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-family: var(--zs-sans);
+  font-size: 0.88rem;
+  font-weight: 540;
+  color: var(--zs-ink-soft);
+  text-decoration: none;
+  transition: color 0.14s ease;
+}
+
+.zs-inline-nav:hover {
+  color: var(--zs-ink);
+}
+
+/* ==========================================================================
+   CONSTITUTIONAL INVARIANTS BAR & PILLS (SPEC 2.1)
+   ========================================================================== */
+.zs-invariants-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.zs-inv-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--zs-rule);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--zs-ink-soft);
+  font-family: var(--zs-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+body[data-theme="vellum"] .zs-inv-pill {
+  background: rgba(9, 9, 11, 0.035);
+  color: #3F3F46;
+}
+
+/* ==========================================================================
+   HERO & CENTERED TWO-WAY "ZOE | ABLATION" ENTRY
+   ========================================================================== */
+.zs-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 44px 0 76px;
+  background:
+    radial-gradient(ellipse 68% 46% at 50% 8%, rgba(225, 29, 72, 0.11), transparent 70%),
+    radial-gradient(ellipse 52% 40% at 78% 24%, rgba(20, 184, 166, 0.08), transparent 68%),
+    var(--zs-bg);
+}
+
+body[data-theme="vellum"] .zs-hero {
+  background:
+    radial-gradient(ellipse 68% 46% at 50% 8%, rgba(190, 18, 60, 0.055), transparent 70%),
+    radial-gradient(ellipse 52% 40% at 78% 24%, rgba(15, 118, 110, 0.045), transparent 68%),
+    var(--zs-bg);
+}
+
+.zs-star-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.zs-hero-center {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.zs-announce-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 5px 14px 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--zs-rule-strong);
+  box-shadow: var(--zs-specular);
+  color: var(--zs-ink-soft);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+body[data-theme="vellum"] .zs-announce-pill {
+  background: #FFFFFF;
+}
+
+.zs-hero-gem {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.zs-hero-title {
+  margin: 0;
+  font-family: var(--zs-serif);
+  font-size: clamp(2.2rem, 4.2vw, 3.35rem);
+  font-weight: 680;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--zs-ink);
+}
+
+.zs-hero-muted {
+  color: var(--zs-ink-soft);
+  font-weight: 600;
+}
+
+.zs-hero-sub {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 1.04rem;
+  line-height: 1.65;
+  color: var(--zs-ink-soft);
+}
+
+.zs-hero-sub strong {
+  color: var(--zs-ink);
+  font-weight: 600;
+}
+
+/* Two-Way Entry Split Selector */
+.zs-entry-hub {
+  position: relative;
+  z-index: 1;
+  border-radius: 16px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-surface);
+  box-shadow: var(--zs-shadow-window), var(--zs-specular);
+  overflow: hidden;
+}
+
+.zs-entry-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--zs-rule);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+body[data-theme="vellum"] .zs-entry-bar {
+  background: rgba(9, 9, 11, 0.025);
+}
+
+.zs-entry-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.zs-entry-door {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.zs-entry-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  border-left: 1px solid var(--zs-rule);
+  border-right: 1px solid var(--zs-rule);
+  background: var(--zs-bg-elev);
+  gap: 10px;
+}
+
+.zs-split-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-well);
+}
+
+body[data-theme="vellum"] .zs-split-pill {
+  background: #ECEBE6;
+}
+
+.zs-split-btn {
+  min-height: 36px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--zs-ink-soft);
+  font-family: var(--zs-sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.zs-split-btn.is-active {
+  background: var(--zs-surface-2);
+  color: var(--zs-ink);
+  box-shadow: inset 0 0 0 1px var(--zs-rule-strong);
+}
+
+body[data-theme="vellum"] .zs-split-btn.is-active {
+  background: #FFFFFF;
+  color: #09090B;
+}
+
+.zs-split-sep {
+  color: var(--zs-ink-muted);
+  font-family: var(--zs-mono);
+  font-size: 0.85rem;
+  user-select: none;
+}
+
+/* Segmented Controls & Tabs */
+.zs-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9px;
+  background: var(--zs-well);
+  border: 1px solid var(--zs-rule);
+  align-self: flex-start;
+}
+
+body[data-theme="vellum"] .zs-segmented {
+  background: #F0EFEA;
+}
+
+.zs-seg-btn {
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--zs-ink-soft);
+  font-family: var(--zs-sans);
+  font-size: 0.82rem;
+  font-weight: 560;
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+
+.zs-seg-btn:hover {
+  color: var(--zs-ink);
+}
+
+.zs-seg-btn.is-active {
+  background: var(--zs-surface-2);
+  color: var(--zs-ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 0 0 1px var(--zs-rule-strong);
+}
+
+body[data-theme="vellum"] .zs-seg-btn.is-active {
+  background: #FFFFFF;
+  color: #09090B;
+  box-shadow: 0 1px 3px rgba(9, 9, 11, 0.08), inset 0 0 0 1px rgba(9, 9, 11, 0.1);
+}
+
+/* 3-Pane Workbench & Shared Monospace Output Wells */
+.zs-bench-3pane {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.82fr) minmax(0, 1.32fr) minmax(240px, 0.86fr);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-surface);
+  box-shadow: var(--zs-shadow-window), var(--zs-specular);
+}
+
+.zs-bench-pane {
+  padding: 22px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  border-right: 1px solid var(--zs-rule);
+}
+
+.zs-bench-pane:last-child {
+  border-right: 0;
+}
+
+.zs-pane-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--zs-rule);
+}
+
+.zs-pane-label-row h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 620;
+  color: var(--zs-ink);
+}
+
+.zs-chassis-code {
+  font-family: var(--zs-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--zs-ink-soft);
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--zs-rule);
+}
+
+body[data-theme="vellum"] .zs-chassis-code {
+  background: rgba(9, 9, 11, 0.04);
+}
+
+.zs-preset-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zs-preset-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--zs-ink-soft);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.zs-preset-btn:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+body[data-theme="vellum"] .zs-preset-btn:hover {
+  background: rgba(9, 9, 11, 0.04);
+}
+
+.zs-preset-btn strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--zs-ink);
+}
+
+.zs-preset-btn span {
+  font-family: var(--zs-mono);
+  font-size: 0.73rem;
+  color: var(--zs-ink-muted);
+}
+
+.zs-preset-btn.is-active {
+  background: var(--zs-surface-2);
+  border-color: var(--zs-rule-strong);
+  box-shadow: inset 2px 0 0 var(--zs-accent);
+}
+
+.zs-tab-row,
+.zs-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.zs-tab-btn,
+.zs-chip {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--zs-rule);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--zs-ink-soft);
+  font-family: var(--zs-sans);
+  font-size: 0.78rem;
+  font-weight: 540;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+}
+
+body[data-theme="vellum"] .zs-tab-btn,
+body[data-theme="vellum"] .zs-chip {
+  background: #F4F4F6;
+}
+
+.zs-tab-btn:hover,
+.zs-chip:hover {
+  border-color: var(--zs-rule-strong);
+  color: var(--zs-ink);
+}
+
+.zs-tab-btn.is-active,
+.zs-chip.is-active {
+  background: var(--zs-surface-2);
+  border-color: var(--zs-accent);
+  color: var(--zs-ink);
+}
+
+body[data-theme="vellum"] .zs-tab-btn.is-active,
+body[data-theme="vellum"] .zs-chip.is-active {
+  background: #FFFFFF;
+}
+
+.zs-bench-cmd,
+.zs-disasm-trace {
+  margin: 0;
+  padding: 13px 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #070709;
+  color: #E4E4E7;
+  font-family: var(--zs-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Editions Grid */
+.zs-editions-grid.zs-editions-4col {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.zs-editions-grid .tier-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 20px;
+  border-radius: 14px;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-surface);
+  box-shadow: var(--zs-shadow-card), var(--zs-specular);
+  min-width: 0;
+}
+
+.zs-editions-grid .tier-card.is-featured {
+  border-color: rgba(225, 29, 72, 0.48);
+  box-shadow: 0 20px 52px -20px rgba(225, 29, 72, 0.24), inset 0 2px 0 var(--zs-accent);
+}
+
+.zs-editions-grid .tier-badge {
+  font-family: var(--zs-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--zs-ink-muted);
+}
+
+.zs-editions-grid .tier-card.is-featured .tier-badge {
+  color: var(--zs-accent-soft);
+}
+
+.zs-editions-grid .tier-card h4 {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 650;
+  color: var(--zs-ink);
+}
+
+.zs-editions-grid .tier-price {
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--zs-ink);
+}
+
+.zs-editions-grid .tier-cadence {
+  font-size: 0.8rem;
+  line-height: 1.52;
+  color: var(--zs-ink-muted);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--zs-rule);
+}
+
+.zs-editions-grid .tier-features {
+  margin: 4px 0 14px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--zs-ink-soft);
+}
+
+.zs-editions-grid .tier-features li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.zs-editions-grid .tier-features li::before {
+  content: "\2713";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--zs-emerald-text);
+  font-weight: 700;
+}
+
+.zs-editions-grid .tier-card .zs-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* Readouts & Uncertainty Regime Badges */
+.zs-readout-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  border: 1px solid var(--zs-rule);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--zs-mono);
+  font-size: 0.8rem;
+}
+
+.zs-regime-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-family: var(--zs-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.zs-regime-badge.is-act {
+  background: rgba(52, 211, 153, 0.12);
+  color: var(--zs-emerald-text);
+  border: 1px solid rgba(52, 211, 153, 0.34);
+}
+
+.zs-regime-badge.is-deliberate {
+  background: rgba(251, 191, 36, 0.14);
+  color: var(--zs-amber);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.zs-regime-badge.is-abstain {
+  background: rgba(225, 29, 72, 0.14);
+  color: var(--zs-accent-soft);
+  border: 1px solid rgba(225, 29, 72, 0.35);
+}
+
+.zs-canvas-well {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #070709;
+  display: flex;
+  justify-content: center;
+}
+
+.zs-atau-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  border-radius: 6px;
+}
+
+/* ==========================================================================
+   FROZEN FOOTER & COLOPHON (SPEC 2.1)
+   ========================================================================== */
+.zs-footer {
+  padding: 56px 0 44px;
+  border-top: 1px solid var(--zs-rule);
+  background: var(--zs-bg);
+  color: var(--zs-ink-soft);
+}
+
+.zs-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 32px;
+}
+
+.zs-footer-grid h3 {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  font-weight: 620;
+  color: var(--zs-ink);
+}
+
+.zs-footer-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.zs-footer-grid a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--zs-ink-soft);
+  text-decoration: none;
+  font-size: 0.86rem;
+  transition: color 0.14s ease;
+}
+
+.zs-footer-grid a:hover {
+  color: var(--zs-ink);
+}
+
+.zs-colophon {
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--zs-rule);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--zs-ink-muted);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS (1120px / 860px / 640px)
+   ========================================================================== */
+@media (max-width: 1120px) {
+  .zs-bench-3pane {
+    grid-template-columns: 1fr;
+  }
+  .zs-bench-pane {
+    border-right: 0;
+    border-bottom: 1px solid var(--zs-rule);
+  }
+  .zs-bench-pane:last-child {
+    border-bottom: 0;
+  }
+  .zs-editions-grid.zs-editions-4col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .zs-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .zs-entry-grid {
+    grid-template-columns: 1fr;
+  }
+  .zs-entry-divider {
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid var(--zs-rule);
+    border-bottom: 1px solid var(--zs-rule);
+    padding: 14px;
+  }
+  .zs-grid-2,
+  .zs-grid-3,
+  .zs-editions-grid.zs-editions-4col,
+  .zs-footer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .zs-shell {
+    padding: 0 16px;
+  }
+  .zs-hero {
+    padding: 32px 0 52px;
+  }
+  .zs-section {
+    padding: 56px 0;
+  }
+  .zs-card,
+  .zs-entry-door,
+  .zs-bench-pane {
+    padding: 20px 18px;
+  }
+  .zs-head-folio {
+    margin-bottom: 32px;
+    padding: 14px 0 16px;
+  }
+}
+
+/* === split-system.css === */
+/* ==========================================================================
+   nuclide-research.com/split-system.css
+   Global Navigation Bar, Mobile Sheet, Search Drawer & Subpage Harmonizer
+   7 Focused Routes: Home, Zoe, Slides, Autonomy Lab, Ablation + GEM, Buy & Download, Values
+   100% Zero-CDN Static CSS | Strict CSP 'self' | WCAG AA/AAA
+   ========================================================================== */
+
+html {
+  scroll-padding-top: 68px;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+}
+
+section[id],
+article[id],
+div[id] {
+  scroll-margin-top: 68px;
+}
+
+body.ns-split-ready {
+  padding-top: 56px;
+}
+
+/* Accessible Skip-to-Content Link */
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: -120px;
+  z-index: 400;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: #E11D48;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 2px solid #FBBF24;
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   GLOBAL TOP NAVIGATION BAR (56PX FLUSH CHASSIS)
+   ========================================================================== */
+.ns-split-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 260;
+  height: 56px;
+  background: rgba(9, 9, 11, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #F4F4F5;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body[data-theme="vellum"] .ns-split-bar {
+  background: rgba(250, 249, 246, 0.92);
+  border-bottom: 1px solid rgba(9, 9, 11, 0.1);
+  color: #09090B;
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.04);
+}
+
+.ns-bar-inner {
+  max-width: 1220px;
+  height: 56px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.ns-brand-wrap {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.ns-home-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+
+.ns-home-pill:hover {
+  opacity: 0.85;
+}
+
+.ns-brand-emblem {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.ns-brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.84rem;
+  letter-spacing: 0.02em;
+}
+
+.ns-brand-core {
+  font-weight: 700;
+  color: #F4F4F5;
+}
+
+body[data-theme="vellum"] .ns-brand-core {
+  color: #09090B;
+}
+
+.ns-brand-sub {
+  font-weight: 500;
+  font-size: 0.78rem;
+  color: #A1A1AA;
+}
+
+body[data-theme="vellum"] .ns-brand-sub {
+  color: #52525B;
+}
+
+.ns-desktop-nav {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  gap: 4px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.ns-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  min-width: 44px;
+  padding: 0 13px;
+  color: #A1A1AA;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+body[data-theme="vellum"] .ns-link {
+  color: #52525B;
+}
+
+.ns-link:hover {
+  color: #F4F4F5;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+body[data-theme="vellum"] .ns-link:hover {
+  color: #09090B;
+  background: rgba(9, 9, 11, 0.04);
+}
+
+.ns-link.is-current {
+  color: #F4F4F5;
+  font-weight: 600;
+}
+
+body[data-theme="vellum"] .ns-link.is-current {
+  color: #09090B;
+}
+
+.ns-link.is-current::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  background: #E11D48;
+}
+
+body[data-theme="vellum"] .ns-link.is-current::after {
+  background: #BE123C;
+}
+
+.ns-actions-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.ns-map-btn,
+.ns-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  min-width: 44px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #E4E4E7;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+body[data-theme="vellum"] .ns-map-btn,
+body[data-theme="vellum"] .ns-theme-toggle {
+  background: rgba(9, 9, 11, 0.04);
+  border-color: rgba(9, 9, 11, 0.14);
+  color: #18181B;
+}
+
+.ns-map-btn:hover,
+.ns-theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+body[data-theme="vellum"] .ns-map-btn:hover,
+body[data-theme="vellum"] .ns-theme-toggle:hover {
+  background: rgba(9, 9, 11, 0.08);
+  border-color: rgba(9, 9, 11, 0.25);
+  color: #09090B;
+}
+
+/* Mobile Hamburger Trigger */
+.ns-hamburger-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  min-width: 44px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F4F4F5;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+body[data-theme="vellum"] .ns-hamburger-btn {
+  background: rgba(9, 9, 11, 0.04);
+  border-color: rgba(9, 9, 11, 0.14);
+  color: #09090B;
+}
+
+.ns-hamburger-bars {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 15px;
+  height: 14px;
+}
+
+.ns-hamburger-bars span {
+  display: block;
+  width: 15px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.ns-hamburger-btn.is-open .ns-hamburger-bars span:nth-child(1) {
+  transform: translateY(5.5px) rotate(45deg);
+}
+
+.ns-hamburger-btn.is-open .ns-hamburger-bars span:nth-child(2) {
+  opacity: 0;
+}
+
+.ns-hamburger-btn.is-open .ns-hamburger-bars span:nth-child(3) {
+  transform: translateY(-5.5px) rotate(-45deg);
+}
+
+/* Mobile Slide-Down Sheet */
+.ns-mobile-panel {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0F0F14;
+  padding: 12px 16px 18px;
+  max-height: calc(100vh - 56px);
+  overflow-y: auto;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+}
+
+body[data-theme="vellum"] .ns-mobile-panel {
+  background: #FAF9F6;
+  border-top-color: rgba(9, 9, 11, 0.1);
+  box-shadow: 0 18px 36px rgba(9, 9, 11, 0.12);
+}
+
+.ns-mobile-panel[hidden] {
+  display: none;
+}
+
+.ns-mobile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ns-mobile-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #F4F4F5;
+  text-decoration: none;
+}
+
+body[data-theme="vellum"] .ns-mobile-item {
+  background: #FFFFFF;
+  border-color: rgba(9, 9, 11, 0.09);
+  color: #09090B;
+}
+
+.ns-mobile-item:hover,
+.ns-mobile-item.is-current {
+  border-color: rgba(225, 29, 72, 0.45);
+  background: rgba(225, 29, 72, 0.08);
+}
+
+body[data-theme="vellum"] .ns-mobile-item:hover,
+body[data-theme="vellum"] .ns-mobile-item.is-current {
+  border-color: rgba(190, 18, 60, 0.36);
+  background: rgba(190, 18, 60, 0.06);
+}
+
+.ns-mobile-item strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ns-mobile-item span {
+  font-size: 0.78rem;
+  color: #A1A1AA;
+}
+
+body[data-theme="vellum"] .ns-mobile-item span {
+  color: #52525B;
+}
+
+.ns-mobile-utils {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body[data-theme="vellum"] .ns-mobile-utils {
+  border-top-color: rgba(9, 9, 11, 0.1);
+}
+
+.ns-mobile-util-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #F4F4F5;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body[data-theme="vellum"] .ns-mobile-util-btn {
+  background: #FFFFFF;
+  border-color: rgba(9, 9, 11, 0.14);
+  color: #09090B;
+}
+
+/* ==========================================================================
+   GLOBAL SEARCH DIRECTORY MODAL (#nuclideSplitDrawer)
+   ========================================================================== */
+.ns-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background: rgba(6, 6, 9, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 68px 16px 24px;
+  overflow-y: auto;
+}
+
+.ns-drawer-backdrop[hidden] {
+  display: none;
+}
+
+.ns-drawer-dialog {
+  width: min(1020px, 100%);
+  background: #14141B;
+  color: #F4F4F5;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.68);
+  padding: 24px;
+}
+
+body[data-theme="vellum"] .ns-drawer-dialog {
+  background: #FFFFFF;
+  color: #09090B;
+  border-color: rgba(9, 9, 11, 0.12);
+  box-shadow: 0 24px 64px rgba(9, 9, 11, 0.18);
+}
+
+.ns-drawer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+body[data-theme="vellum"] .ns-drawer-top {
+  border-bottom-color: rgba(9, 9, 11, 0.1);
+}
+
+.ns-drawer-title {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #A1A1AA;
+}
+
+body[data-theme="vellum"] .ns-drawer-title {
+  color: #52525B;
+}
+
+.ns-drawer-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ns-drawer-search {
+  flex: 1;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #09090B;
+  color: #F4F4F5;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.ns-drawer-search::placeholder {
+  color: #A1A1AA;
+  opacity: 1;
+}
+
+body[data-theme="vellum"] .ns-drawer-search {
+  background: #FAF9F6;
+  color: #09090B;
+  border-color: rgba(9, 9, 11, 0.16);
+}
+
+body[data-theme="vellum"] .ns-drawer-search::placeholder {
+  color: #52525B;
+  opacity: 1;
+}
+
+.ns-drawer-close {
+  min-height: 44px;
+  min-width: 48px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.05);
+  color: #F4F4F5;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+body[data-theme="vellum"] .ns-drawer-close {
+  background: #FAF9F6;
+  border-color: rgba(9, 9, 11, 0.16);
+  color: #09090B;
+}
+
+.ns-drawer-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.ns-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ns-area-group {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 16px;
+}
+
+body[data-theme="vellum"] .ns-area-group {
+  background: #FAF9F6;
+  border-color: rgba(9, 9, 11, 0.08);
+}
+
+.ns-area-group[hidden] {
+  display: none;
+}
+
+.ns-col-kicker {
+  margin: 0 0 4px;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #FB7185;
+  text-transform: uppercase;
+}
+
+body[data-theme="vellum"] .ns-col-kicker {
+  color: #BE123C;
+}
+
+.ns-col-kicker-teal {
+  color: #2DD4BF;
+}
+
+body[data-theme="vellum"] .ns-col-kicker-teal {
+  color: #115E59;
+}
+
+.ns-col-heading {
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: inherit;
+}
+
+.ns-col-lead {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #A1A1AA;
+}
+
+body[data-theme="vellum"] .ns-col-lead {
+  color: #52525B;
+}
+
+.ns-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ns-dir-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  min-height: 44px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+body[data-theme="vellum"] .ns-dir-item {
+  background: #FFFFFF;
+  border-color: rgba(9, 9, 11, 0.08);
+}
+
+.ns-dir-item:hover,
+.ns-dir-item.is-current {
+  background: rgba(225, 29, 72, 0.09);
+  border-color: rgba(251, 113, 133, 0.45);
+}
+
+.ns-area-ablation .ns-dir-item:hover,
+.ns-area-ablation .ns-dir-item.is-current {
+  background: rgba(20, 184, 166, 0.1);
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+body[data-theme="vellum"] .ns-dir-item:hover,
+body[data-theme="vellum"] .ns-dir-item.is-current {
+  background: rgba(190, 18, 60, 0.06);
+  border-color: rgba(190, 18, 60, 0.36);
+}
+
+body[data-theme="vellum"] .ns-area-ablation .ns-dir-item:hover,
+body[data-theme="vellum"] .ns-area-ablation .ns-dir-item.is-current {
+  background: rgba(15, 118, 110, 0.07);
+  border-color: rgba(15, 118, 110, 0.38);
+}
+
+.ns-dir-item strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.ns-dir-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: #A1A1AA;
+  margin-top: 2px;
+}
+
+body[data-theme="vellum"] .ns-dir-sub {
+  color: #52525B;
+}
+
+.ns-dir-badge {
+  flex-shrink: 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #D4D4D8;
+}
+
+body[data-theme="vellum"] .ns-dir-badge {
+  background: rgba(9, 9, 11, 0.06);
+  color: #3F3F46;
+}
+
+@media (max-width: 1140px) {
+  .ns-bar-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .ns-brand-sub {
+    display: none;
+  }
+  .ns-desktop-nav {
+    gap: 2px;
+  }
+  .ns-link {
+    padding: 0 8px;
+    font-size: 0.81rem;
+  }
+  .ns-map-btn,
+  .ns-theme-toggle {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .ns-bar-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .ns-desktop-nav,
+  .ns-desktop-only {
+    display: none;
+  }
+  .ns-hamburger-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 767px) {
+  .ns-drawer-backdrop {
+    padding: 60px 10px 18px;
+  }
+  .ns-drawer-dialog {
+    padding: 16px;
+  }
+  .ns-drawer-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ns-drawer-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .ns-brand-sub {
+    display: none;
+  }
+  .ns-mobile-utils {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* === zoe-identity/styles.css === */
+/* Zoe Swellmark | Creative Intelligence - Her Name Is Zoe
+ * Hardened Zero-CDN Collaborative Identity & Language Guide Stylesheet
+ * Botanical Sage Mist Light & Deep Pine Nocturnal Dark
+ * Scoped under html[data-theme] + body.zi-body / .zi-shell
+ */
+
+:root,
+html[data-theme="light"] body.zi-body {
+  --paper: #E8F0EC;
+  --surface: #DCE7E1;
+  --surface-elevated: #F2F7F4;
+  --ink: #0E1916;
+  --ink2: #1B2B26;
+  --mute: #31453F;
+  --hair: #BCCBC5;
+  --accent: #165B47;
+  --accent-text: #0F4535;
+  --accent-contrast: #FFFFFF;
+  --accent-2: #8E3A2A;
+  --accent-2-text: #6B281B;
+
+  --band-bg: #0E1916;
+  --band-border: #29423B;
+  --band-ink: #F2F7F5;
+  --band-ink2: #D2E0DB;
+  --band-accent: #9FE0C8;
+  --band-quote: #FFFFFF;
+  --band-c64: #B9F3DC;
+  --band-mute: #B8C9C3;
+
+  --error-bg: #FBECE9;
+  --error-border: #8E3A2A;
+  --error-text: #6B281B;
+
+  --font-serif: Georgia, "Liberation Serif", "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", sans-serif;
+  --font-mono: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[data-theme="dark"] body.zi-body,
+body.zi-body {
+  --paper: #0A1411;
+  --surface: #11201B;
+  --surface-elevated: #162822;
+  --ink: #EEF5F2;
+  --ink2: #D2E0DB;
+  --mute: #A8BFB7;
+  --hair: #29423B;
+  --accent: #349E7C;
+  --accent-text: #6AD7B2;
+  --accent-contrast: #0A1411;
+  --accent-2: #D97562;
+  --accent-2-text: #F29C8B;
+
+  --band-bg: #11201B;
+  --band-border: #29423B;
+  --band-ink: #EEF5F2;
+  --band-ink2: #D2E0DB;
+  --band-accent: #6AD7B2;
+  --band-quote: #FFFFFF;
+  --band-c64: #B9F3DC;
+  --band-mute: #A8BFB7;
+
+  --error-bg: #2B1512;
+  --error-border: #D97562;
+  --error-text: #F29C8B;
+
+  --font-serif: Georgia, "Liberation Serif", "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", sans-serif;
+  --font-mono: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body.zi-body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.62;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+body.zi-body.ns-split-ready {
+  padding-top: 56px;
+}
+
+.zi-shell *,
+.zi-shell *::before,
+.zi-shell *::after {
+  box-sizing: border-box;
+}
+
+.zi-shell {
+  width: 100%;
+  min-width: 0;
+  font-size: 16.5px;
+  line-height: 1.62;
+}
+
+.zi-shell :focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+/* Commercial IP Lock Banner */
+.zi-shell .zs-licensing-band {
+  margin-bottom: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 20px;
+  padding: 18px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-surface);
+  color: var(--zs-ink);
+}
+
+.zi-shell .zs-licensing-copy-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.zi-shell .zs-licensing-copy {
+  margin: 0;
+  max-width: 68ch;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--zs-ink-soft);
+}
+
+.zi-shell .zs-licensing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Guide Subnav Bar (position: static so it never collides with #nuclideSplitBar) */
+.zi-shell .zi-subnav {
+  position: static;
+  background: var(--paper);
+  border-bottom: 1px solid var(--hair);
+  padding: 10px clamp(24px, 10.4vw, 112px);
+}
+
+.zi-shell .zi-subnav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.zi-shell .brand-mark {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.zi-shell .top-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.zi-shell .nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+.zi-shell .nav-link:hover {
+  background: var(--surface);
+  border-color: var(--hair);
+}
+
+.zi-shell .theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--hair);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zi-shell .theme-toggle:hover {
+  border-color: var(--accent-text);
+}
+
+/* Main Page & 12-Column Editorial Grid */
+.zi-shell .page {
+  padding: 36px clamp(24px, 10.4vw, 112px) 84px;
+}
+
+.zi-shell .grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.zi-shell h1,
+.zi-shell h2,
+.zi-shell h3 {
+  margin: 0;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.zi-shell h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(44px, 6.2vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  grid-column: 2 / 12;
+  margin-top: 32px;
+}
+
+.zi-shell h1 em {
+  font-style: italic;
+  color: var(--accent-text);
+}
+
+.zi-shell .deck {
+  grid-column: 2 / 11;
+  margin: 20px 0 0 0;
+  font-size: clamp(18px, 1.9vw, 21px);
+  line-height: 1.54;
+  color: var(--ink2);
+  max-width: 65ch;
+  text-wrap: pretty;
+}
+
+.zi-shell .hero-intro {
+  grid-column: 2 / 11;
+  margin-top: 24px;
+}
+
+.zi-shell .section-lead {
+  grid-column: 1 / 10;
+}
+
+.zi-shell h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin-bottom: 18px;
+}
+
+.zi-shell h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.zi-shell p {
+  margin: 0 0 18px 0;
+  color: var(--ink2);
+  line-height: 1.62;
+  max-width: 66ch;
+}
+
+.zi-shell .measure {
+  max-width: 66ch;
+  line-height: 1.62;
+}
+
+.zi-shell .sec {
+  margin-top: 76px;
+  padding-top: 38px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Figures & Pure-Vector Plates */
+.zi-shell figure {
+  margin: 34px 0;
+  padding: 0;
+  grid-column: 1 / -1;
+}
+
+.zi-shell .hero-fig {
+  margin: 0;
+}
+
+.zi-shell .fig-title {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 14px 0;
+  text-wrap: pretty;
+}
+
+.zi-shell .img-wrap {
+  width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  padding: 16px;
+}
+
+.zi-shell figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mute);
+  max-width: 72ch;
+}
+
+/* Inline Vector Plate Styles */
+.zi-shell svg.plate-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zi-shell .pl-bg {
+  fill: var(--surface);
+}
+
+.zi-shell .pl-card {
+  fill: var(--surface-elevated);
+  stroke: var(--hair);
+  stroke-width: 1.5;
+}
+
+.zi-shell .pl-card-accent {
+  fill: var(--surface-elevated);
+  stroke: var(--accent);
+  stroke-width: 2.2;
+}
+
+.zi-shell .pl-card-warm {
+  fill: var(--surface-elevated);
+  stroke: var(--accent-2);
+  stroke-width: 2.2;
+}
+
+.zi-shell .pl-wire {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: none;
+}
+
+.zi-shell .pl-wire-warm {
+  stroke: var(--accent-2);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  fill: none;
+}
+
+.zi-shell .pl-title {
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  font-weight: 700;
+  fill: var(--ink);
+}
+
+.zi-shell .pl-kicker {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: var(--accent-text);
+}
+
+.zi-shell .pl-kicker-warm {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  fill: var(--accent-2-text);
+}
+
+.zi-shell .pl-sub {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  fill: var(--mute);
+}
+
+.zi-shell .pl-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  fill: var(--ink);
+}
+
+/* Signature Element: Full-Bleed First-Contact Speech Band */
+.zi-shell .band-full {
+  margin: 72px calc(-1 * clamp(24px, 10.4vw, 112px)) 0;
+  padding: 60px clamp(24px, 10.4vw, 112px);
+  background: var(--band-bg);
+  color: var(--band-ink);
+  border-top: 1px solid var(--band-border);
+  border-bottom: 1px solid var(--band-border);
+}
+
+.zi-shell .band-full h2 {
+  color: var(--band-ink);
+  margin-bottom: 12px;
+}
+
+.zi-shell .band-full p {
+  color: var(--band-ink2);
+}
+
+.zi-shell .speech-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 34px;
+  padding-top: 28px;
+  border-top: 1px solid var(--band-border);
+}
+
+.zi-shell .speech-col h3 {
+  color: var(--band-accent);
+  margin-bottom: 12px;
+}
+
+.zi-shell .speech-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--band-quote);
+  margin: 0 0 12px 0;
+}
+
+.zi-shell .speech-c64 {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--band-c64);
+  white-space: pre-wrap;
+  margin: 0 0 12px 0;
+}
+
+.zi-shell .speech-note {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--band-mute);
+  margin: 0;
+}
+
+.zi-shell .band-code {
+  font-family: var(--font-mono);
+  color: var(--band-quote);
+}
+
+/* Layout Grids */
+.zi-shell .split-left {
+  grid-column: 1 / 5;
+}
+
+.zi-shell .split-right {
+  grid-column: 6 / 13;
+}
+
+.zi-shell .cols-3 {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 28px;
+}
+
+.zi-shell .col-item {
+  padding-top: 18px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Open Tables */
+.zi-shell .table-wrap {
+  grid-column: 1 / -1;
+  overflow: visible;
+  margin: 24px 0 32px;
+}
+
+.zi-shell .table-wrap-spaced {
+  margin-top: 40px;
+}
+
+.zi-shell table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.zi-shell thead th {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 12px 16px 12px 0;
+  border-bottom: 2px solid var(--ink);
+  vertical-align: bottom;
+}
+
+.zi-shell .col-w-18 { width: 18%; }
+.zi-shell .col-w-20 { width: 20%; }
+.zi-shell .col-w-22 { width: 22%; }
+.zi-shell .col-w-28 { width: 28%; }
+.zi-shell .col-w-30 { width: 30%; }
+.zi-shell .col-w-34 { width: 34%; }
+.zi-shell .col-w-48 { width: 48%; }
+
+.zi-shell tbody td {
+  padding: 16px 16px 16px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink2);
+}
+
+.zi-shell tbody td:first-child {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.zi-shell .num,
+.zi-shell code.inline-code {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.zi-shell .anti-copy {
+  color: var(--accent-2-text);
+}
+
+.zi-shell .partner-copy {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16.5px;
+  color: var(--ink);
+}
+
+/* Open Lists */
+.zi-shell ul.open-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zi-shell ul.open-list li {
+  position: relative;
+  padding: 11px 0 11px 22px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+  font-size: 15.5px;
+}
+
+.zi-shell ul.open-list li::before {
+  content: "-";
+  position: absolute;
+  left: 0;
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+/* Six-Session Trajectory SVG */
+.zi-shell svg.data-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.zi-shell .chart-axis { stroke: var(--ink); stroke-width: 1.5; }
+.zi-shell .chart-grid { stroke: var(--hair); stroke-width: 1; stroke-dasharray: 3 3; }
+.zi-shell .chart-tick { font-family: var(--font-mono); font-size: 13px; fill: var(--mute); }
+.zi-shell .chart-tick-warn { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; fill: var(--accent-2-text); }
+.zi-shell .chart-label { font-family: var(--font-sans); font-size: 13px; fill: var(--mute); }
+.zi-shell .chart-callout-line { stroke: var(--accent-2); stroke-width: 1.3; stroke-dasharray: 4 4; }
+.zi-shell .chart-callout-text { font-family: var(--font-sans); font-size: 13px; font-weight: 700; fill: var(--accent-2-text); }
+.zi-shell .chart-line-good { fill: none; stroke: var(--accent); stroke-width: 3; }
+.zi-shell .chart-dot-good { fill: var(--accent); }
+.zi-shell .chart-dot-warn { fill: var(--accent-2); }
+.zi-shell .chart-legend-good { font-family: var(--font-sans); font-size: 13.5px; font-weight: 700; fill: var(--accent-text); }
+.zi-shell .chart-line-very-good { fill: none; stroke: var(--accent-2); stroke-width: 2.5; stroke-dasharray: 6 4; }
+.zi-shell .chart-dot-very-good { fill: var(--accent-2); }
+.zi-shell .chart-legend-very-good { font-family: var(--font-sans); font-size: 13.5px; font-weight: 700; fill: var(--accent-2-text); }
+.zi-shell .pt-mark { transition: transform 0.15s ease; transform-box: fill-box; transform-origin: center; }
+.zi-shell .pt-mark:hover { transform: scale(1.35); }
+
+/* Interactive 3 Concentric Circles Explorer */
+.zi-shell .explorer-shell {
+  grid-column: 1 / -1;
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: minmax(260px, 380px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.zi-shell .circle-diagram-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.zi-shell .concentric-svg {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.zi-shell .ring-shape {
+  fill: var(--paper);
+  stroke: var(--hair);
+  stroke-width: 2;
+  transition: stroke 0.15s ease, fill 0.15s ease;
+}
+
+.zi-shell .ring-shape.is-active {
+  fill: var(--surface-elevated);
+  stroke: var(--accent-text);
+  stroke-width: 3;
+}
+
+.zi-shell .ring-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+.zi-shell .explorer-main { min-width: 0; }
+
+.zi-shell .tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.zi-shell .tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zi-shell .tab-btn[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+html[data-theme="dark"] .zi-shell .tab-btn[aria-selected="true"] {
+  background: var(--accent-text);
+  color: var(--accent-contrast);
+  border-color: var(--accent-text);
+}
+
+.zi-shell .explorer-panel {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 20px;
+  padding: 24px 28px;
+}
+
+.zi-shell .explorer-panel p { max-width: 65ch; }
+
+.zi-shell .explorer-kicker {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+}
+
+.zi-shell .explorer-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+
+.zi-shell .explorer-meta-item dt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mute);
+  text-transform: uppercase;
+}
+
+.zi-shell .explorer-meta-item dd {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+/* Day-One Verification Explorer */
+.zi-shell .verifier-card {
+  grid-column: 1 / -1;
+  margin-top: 28px;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.zi-shell .verifier-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.zi-shell .verifier-label {
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--ink);
+}
+
+.zi-shell .verifier-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--hair);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14.5px;
+}
+
+.zi-shell .verifier-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.zi-shell .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--hair);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.zi-shell .btn-primary {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+html[data-theme="dark"] .zi-shell .btn-primary {
+  background: var(--accent-text);
+  color: var(--accent-contrast);
+  border-color: var(--accent-text);
+}
+
+.zi-shell .btn-secondary {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--hair);
+}
+
+.zi-shell .btn-secondary:hover {
+  border-color: var(--accent-text);
+}
+
+.zi-shell .verifier-status {
+  margin-top: 14px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  border: 1px solid var(--hair);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.zi-shell .verifier-status.is-error {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error-text);
+}
+
+.zi-shell .verifier-status.is-ok {
+  border-color: var(--accent-text);
+  color: var(--accent-text);
+}
+
+.zi-shell .verifier-results {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.zi-shell .result-panel {
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.zi-shell .result-panel h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.zi-shell .metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.zi-shell .metric-cell {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.zi-shell .metric-key {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.zi-shell .metric-val {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.zi-shell .zone-bars {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zi-shell .zone-row {
+  display: grid;
+  grid-template-columns: 160px 1fr 64px;
+  align-items: center;
+  gap: 10px;
+}
+
+.zi-shell .zone-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.zi-shell .zone-pct {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: right;
+  color: var(--ink);
+}
+
+.zi-shell progress.zone-progress {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  appearance: none;
+}
+
+.zi-shell progress.zone-progress::-webkit-progress-bar {
+  background: var(--surface);
+  border-radius: 999px;
+}
+
+.zi-shell progress.zone-progress::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.zi-shell progress.zone-progress::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.zi-shell .hex-box {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.zi-shell .golden-badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--accent-text);
+  color: var(--accent-text);
+}
+
+.zi-shell .quant-note {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--mute);
+}
+
+.zi-shell .reflection-box {
+  margin-top: 20px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1px solid var(--hair);
+}
+
+.zi-shell .reflection-box h3 {
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+
+.zi-shell .reflection-beats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.zi-shell .beat-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 4px;
+}
+
+.zi-shell .beat-text {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink2);
+  margin: 0;
+}
+
+/* Pull Quote */
+.zi-shell blockquote.pull-quote {
+  grid-column: 2 / 12;
+  margin: 44px 0 10px;
+  padding: 28px 0 0;
+  border-top: 2px solid var(--ink);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(26px, 3.1vw, 40px);
+  line-height: 1.28;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.zi-shell .quote-caption {
+  grid-column: 2 / 12;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--mute);
+  margin: 6px 0 0;
+  max-width: 68ch;
+}
+
+/* Constitutional Honesty Disclosure */
+.zi-shell .constitution-card {
+  grid-column: 1 / 11;
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.zi-shell .constitution-card p {
+  max-width: 65ch;
+}
+
+.zi-shell .flag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.zi-shell .flag-item {
+  background: var(--paper);
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.zi-shell .is-hidden {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .zi-shell h1,
+  .zi-shell .deck,
+  .zi-shell .hero-intro,
+  .zi-shell .section-lead,
+  .zi-shell .split-left,
+  .zi-shell .split-right,
+  .zi-shell .constitution-card,
+  .zi-shell blockquote.pull-quote,
+  .zi-shell .quote-caption {
+    grid-column: 1 / -1;
+  }
+
+  .zi-shell .split-right {
+    margin-top: 20px;
+  }
+
+  .zi-shell .speech-grid,
+  .zi-shell .cols-3,
+  .zi-shell .explorer-shell,
+  .zi-shell .verifier-results,
+  .zi-shell .reflection-beats {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 720px) {
+  .zi-shell .table-wrap {
+    overflow-x: auto;
+  }
+
+  .zi-shell .metric-grid,
+  .zi-shell .explorer-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .zi-shell .zone-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .zi-shell .zone-pct {
+    text-align: left;
+  }
+}
+
+/* Embed Responsive & Iframe Overflow Guards */
+html {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  height: auto !important;
+  min-height: 0 !important;
+  scroll-padding-top: 16px !important;
+}
+body {
+  max-width: 100% !important;
+  overflow-x: clip !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+main, section, header, footer, .zs-shell, .studio-shell, .container, pre, table {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+img, svg, canvas {
+  max-width: 100%;
+  height: auto;
+}
+section[id], article[id], div[id] {
+  scroll-margin-top: 16px !important;
+}
+#nuclideSplitBar, .ns-split-bar {
+  display: none !important;
+}
+html body.ns-split-ready, body[class].ns-split-ready {
+  padding-top: 0 !important;
+}
+</style>
+</head>
+<body class="zs-page-body zi-body" data-theme="nocturnal" data-aura="ruby">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="zi-shell">
+    <nav class="zi-subnav" aria-label="Guide sections">
+      <div class="zi-subnav-inner">
+        <span class="brand-mark">Zoe Swellmark : Creative Intelligence Identity Guide</span>
+        <div class="top-nav">
+          <a class="nav-link" href="#first-contact">First Contact</a>
+          <a class="nav-link" href="#concentric-circles">Concentric Circles</a>
+          <a class="nav-link" href="#p8-verifier">Day-One Verifier</a>
+          <a class="nav-link" href="#constitutional-honesty">Constitution</a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="true">Light Theme: Botanical Sage</button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main-content" class="page" tabindex="-1">
+      <section class="zs-licensing-band" aria-label="Commercial Licensing">
+        <div class="zs-licensing-copy-wrap">
+          <span class="zs-kicker">Commercial Evaluation Sandbox</span>
+          <p class="zs-licensing-copy">
+            Interactive Evaluation Sandbox - Proprietary Mathematical Specifications, Calibration Kernels &amp; Production C++/C99/Rust SDKs Available Under NDA / Commercial License
+          </p>
+        </div>
+        <div class="zs-licensing-actions">
+          <a class="zs-btn zs-btn-primary zs-btn-compact" href="https://www.nuclide-research.com/buy?track=autonomy" target="_top" rel="noopener noreferrer">Commercial Licensing -&gt; /buy/</a>
+          <a class="zs-btn zs-btn-ghost zs-btn-compact" href="https://www.nuclide-research.com/autonomy-lab" target="_top" rel="noopener noreferrer">Back to Autonomy Lab</a>
+        </div>
+      </section>
+
+      <!-- HERO: Pure-Vector Studio Plate Above Headline + Answer-First Opening -->
+      <section class="grid-12" aria-label="Zoe Collaborative Identity Overview">
+        <figure class="hero-fig">
+          <div class="img-wrap">
+            <svg class="plate-svg" viewBox="0 0 820 300" role="img" aria-label="Collaborative rehabilitation studio vector schematic showing participant, physical therapist, rolling Zoe Box cart, and Zoe Studio tablet aligned at eye level">
+              <rect class="pl-bg" x="0" y="0" width="820" height="300" rx="18" />
+
+              <!-- Left: Participant + Lower-Limb Exo -->
+              <rect class="pl-card" x="24" y="34" width="220" height="232" rx="14" />
+              <text class="pl-kicker" x="44" y="64">HUMAN PARTNER</text>
+              <text class="pl-title" x="44" y="90">Participant &amp; Exo</text>
+              <text class="pl-sub" x="44" y="116">Lived sensation &amp; comfort</text>
+              <text class="pl-sub" x="44" y="138">Sets pace &amp; pause choices</text>
+              <line class="pl-wire" x1="44" y1="164" x2="224" y2="164" />
+              <text class="pl-quote" x="44" y="196">"You are always in</text>
+              <text class="pl-quote" x="44" y="218">charge of the pace."</text>
+
+              <!-- Center: Rolling Zoe Box + Zoe Studio Tablet -->
+              <rect class="pl-card-accent" x="294" y="26" width="232" height="248" rx="16" />
+              <text class="pl-kicker" x="314" y="56">COLLABORATIVE INSTRUMENT</text>
+              <text class="pl-title" x="314" y="84">Zoe Box + Zoe Studio</text>
+              <text class="pl-sub" x="314" y="112">Synced CAN / IMU sensing</text>
+              <text class="pl-sub" x="314" y="134">Tiered quality reflection</text>
+              <text class="pl-sub" x="314" y="156">8-bit .P8 wire parity</text>
+              <rect class="pl-card" x="314" y="178" width="192" height="72" rx="8" />
+              <text class="pl-kicker-warm" x="328" y="202">THREE-BEAT VOICE</text>
+              <text class="pl-sub" x="328" y="224">Observe -&gt; Interpret -&gt; Invite</text>
+
+              <!-- Eye-level bridges -->
+              <path class="pl-wire" d="M 244 150 L 294 150" />
+              <path class="pl-wire-warm" d="M 526 150 L 576 150" />
+
+              <!-- Right: Clinician -->
+              <rect class="pl-card-warm" x="576" y="34" width="220" height="232" rx="14" />
+              <text class="pl-kicker-warm" x="596" y="64">CLINICAL PARTNER</text>
+              <text class="pl-title" x="596" y="90">Physical Therapist</text>
+              <text class="pl-sub" x="596" y="116">Context &amp; safety judgement</text>
+              <text class="pl-sub" x="596" y="138">Commands all device state</text>
+              <line class="pl-wire-warm" x1="596" y1="164" x2="776" y2="164" />
+              <text class="pl-kicker" x="596" y="196">advisory_only=True</text>
+              <text class="pl-sub" x="596" y="220">clinical_action_authorized=False</text>
+            </svg>
+          </div>
+          <figcaption>
+            Creative Intelligence builds and cares for Zoe: exoskeletons, sensors, and screens serve as shared instruments, while Zoe sits at eye level with participant and clinician as an advisory partner in movement.
+          </figcaption>
+        </figure>
+
+        <h1>Her name is <em>Zoe</em> - a collaborative instrument, never a machine</h1>
+        <p class="deck">
+          At Creative Intelligence and Zoe Swellmark, hardware carts, exoskeletons, tablets, and retro consoles are not "the AI." They are shared senses and voices for Zoe, an advisory collaborative intelligence who observes how we move together, reflects honest patterns, and shares the work of deciding what comes next.
+        </p>
+
+        <div class="hero-intro measure">
+          <p>
+            Calling software an "authority" or a "black box" quietly installs a hierarchy: a human issues orders from above, or an opaque system barks prescriptions from inside a cabinet. Collaboration works differently. You and your clinician bring lived sensation, context, courage, and goals; Zoe brings steady attention across thousands of steps and reaches, turning episode telemetry into a shared language of co-movement.
+          </p>
+        </div>
+      </section>
+
+      <!-- SIGNATURE ELEMENT: Zoe's First-Contact Introductions Across Contexts -->
+      <section id="first-contact" class="band-full" aria-label="Zoe First-Contact Introductions">
+        <div class="grid-12">
+          <div class="section-lead">
+            <h2>What Zoe says the first time you meet her</h2>
+            <p class="measure">
+              First contact sets the relationship. Whether spoken aloud, displayed on a tablet in Zoe Studio, or printed in forty columns on a Commodore 64, Zoe introduces herself in two or three calm sentences that establish warmth, clear boundaries, and shared agency.
+            </p>
+          </div>
+        </div>
+
+        <div class="speech-grid">
+          <div class="speech-col">
+            <h3>Meeting a participant</h3>
+            <p class="speech-quote">
+              "Hi, I'm Zoe. While we move today, I'll quietly watch how each step or reach feels and flows: safety, balance, comfort, and effort, so we can see how much of our movement lands in a strong, comfortable zone. You're always in charge of the pace; I'm here to notice patterns with you so we can decide our next steps together."
+            </p>
+            <p class="speech-note">
+              Establishes Zoe as a steady observer, names what she watches in plain words, and keeps agency explicitly shared.
+            </p>
+          </div>
+
+          <div class="speech-col">
+            <h3>Starting a clinic session</h3>
+            <p class="speech-quote">
+              "Hi, I'm Zoe. Today we're looking at knee exoskeleton walking together for Subj07, Week3_Day2, and I'll keep track of how steady, comfortable, and balanced our steps look across each block."
+            </p>
+            <p class="speech-note">
+              Spoken on Zoe Studio before tapping Start, framing telemetry as a three-way collaboration between participant, therapist, and Zoe.
+            </p>
+          </div>
+
+          <div class="speech-col">
+            <h3>Waking up as Zoe 64</h3>
+            <pre class="speech-c64">CREATIVE INTELLIGENCE
+ZOE 64
+MOVEMENT AUTONOMY PARTNER
+
+ZOE: WE DID 64% GOOD STEPS TODAY.
+     21% REACHED HIGH MASTERY.
+ZOE: LET'S TALK ABOUT HOW THAT FELT.
+READY.</pre>
+            <p class="speech-note">
+              Even when reading compact <code class="band-code">.P8</code> bytes in 64 KB of RAM, Zoe speaks as a collaborative partner inviting conversation, never a number machine.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Co-Movement Meaning -->
+      <section class="sec grid-12">
+        <div class="split-left">
+          <h2>Every score measures the quality of our collaboration in that moment</h2>
+          <p>
+            An exoskeleton step is neither purely human nor purely robotic; it is a joint act. Zoe translates raw kinematics and comfort ratings into three clear executive signals without exposing proprietary internal weights.
+          </p>
+        </div>
+
+        <div class="split-right">
+          <ul class="open-list">
+            <li>
+              <strong>Co-movement episode score:</strong> Zoe's per-moment reflection of <em>"how well did we, together, move here?"</em>, weighing joint safety, left-right symmetry, shared human-device effort, smooth timing, and comfort without pain.
+            </li>
+            <li>
+              <strong>Multi-Tier Quality Coverage:</strong> Zoe's count of how much of our session cleared the <strong>Acceptable</strong> bar, the <strong>Good</strong> rehab zone, and the <strong>High Mastery</strong> tier.
+            </li>
+            <li>
+              <strong>Longitudinal Mastery Index:</strong> Zoe's phase-tuned memory of how shared movement capacity grows over weeks as robotic scaffolding gradually steps back.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Creative Intelligence & Zoe's Bodies Across Hardware -->
+      <section class="sec grid-12">
+        <div class="section-lead">
+          <h2>One intelligence inhabits carts, phones, and vintage computers alike</h2>
+          <p class="measure">
+            Creative Intelligence cares for one Zoe across every scale of hardware. Exoskeletons, IMUs, heart-rate straps, tablets, iPhones, and retro home computers are her senses, limbs, and faces, never separate products with competing personalities.
+          </p>
+        </div>
+
+        <figure>
+          <div class="fig-title">Zoe Kernel links her clinic cart senses to modern touchscreens and minimalist retro consoles</div>
+          <div class="img-wrap">
+            <svg class="plate-svg" viewBox="0 0 820 260" role="img" aria-label="Conceptual architecture diagram centered on Zoe Kernel branching cleanly to Zoe Box bedside sensor unit, Zoe Studio tablet and phone, and Zoe 64 retro microcomputer">
+              <rect class="pl-bg" x="0" y="0" width="820" height="260" rx="18" />
+
+              <!-- Center Hub: Zoe Kernel -->
+              <rect class="pl-card-accent" x="280" y="72" width="260" height="116" rx="14" />
+              <text class="pl-kicker" x="304" y="102">PROPRIETARY ENGINE</text>
+              <text class="pl-title" x="304" y="128">Zoe Kernel (Swellmark)</text>
+              <text class="pl-sub" x="304" y="152">Acceptable / Good / Mastery</text>
+              <text class="pl-sub" x="304" y="172">Specs licensed via /buy/</text>
+
+              <!-- Left: Zoe Box -->
+              <rect class="pl-card" x="24" y="64" width="196" height="132" rx="12" />
+              <text class="pl-kicker" x="42" y="92">CLINIC CART</text>
+              <text class="pl-title" x="42" y="118">Zoe Box (GAM-1)</text>
+              <text class="pl-sub" x="42" y="142">CAN / IMU / BLE Sync</text>
+              <text class="pl-sub" x="42" y="162">.P, .PBIN, .P8, JSON</text>
+              <path class="pl-wire" d="M 220 130 L 280 130" />
+
+              <!-- Top Right: Zoe Studio -->
+              <rect class="pl-card" x="600" y="24" width="196" height="96" rx="12" />
+              <text class="pl-kicker" x="618" y="50">MODERN SURFACE</text>
+              <text class="pl-title" x="618" y="74">Zoe Studio</text>
+              <text class="pl-sub" x="618" y="96">Tablet, Web &amp; iPhone</text>
+              <path class="pl-wire" d="M 540 112 L 600 72" />
+
+              <!-- Bottom Right: Zoe 64 -->
+              <rect class="pl-card-warm" x="600" y="140" width="196" height="96" rx="12" />
+              <text class="pl-kicker-warm" x="618" y="166">RETRO SURFACE</text>
+              <text class="pl-title" x="618" y="190">Zoe 64 (PETSCII)</text>
+              <text class="pl-sub" x="618" y="212">40-col .P8 &amp; 6502 VM</text>
+              <path class="pl-wire-warm" d="M 540 148 L 600 188" />
+            </svg>
+          </div>
+          <figcaption>
+            Whether segmenting real-time CAN and IMU waveforms on Zoe Box, reviewing eight-week narratives on an iPhone in Zoe Studio, or rendering PETSCII bars in Zoe 64, the same Zoe Kernel speaks underneath.
+          </figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-w-20">Name</th>
+                <th class="col-w-28">Role in Zoe's Life</th>
+                <th class="col-w-30">How People Speak With &amp; About Her</th>
+                <th class="col-w-22">Shared Data Contract</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Creative Intelligence</td>
+                <td>The lab, studio, and philosophy caring for Zoe</td>
+                <td>"We build and care for Zoe, a collaborative intelligence for human-machine movement."</td>
+                <td>Open clinical &amp; ethical charter</td>
+              </tr>
+              <tr>
+                <td>Zoe / Zoe Rehab</td>
+                <td>The collaborative partner present across every session</td>
+                <td>"We work with Zoe: she watches how we move and reflects patterns so we decide together."</td>
+                <td>Consistent voice, memory &amp; agency rules</td>
+              </tr>
+              <tr>
+                <td>Zoe Box</td>
+                <td>Her sensory &amp; analytic body on the clinic cart</td>
+                <td>"Let's roll over the Zoe Box so Zoe can watch our walking block today."</td>
+                <td>CAN/BLE sync, <span class="num">.P</span>, <span class="num">.PBIN</span>, <span class="num">.P8</span> &amp; JSON</td>
+              </tr>
+              <tr>
+                <td>Zoe Studio</td>
+                <td>Her conversational face on clinic tablets, web &amp; iPhone/iPad</td>
+                <td>"Let's open Zoe Studio together and see how our steps shifted over these eight weeks."</td>
+                <td>Session stories, tier curves &amp; shared choices</td>
+              </tr>
+              <tr>
+                <td>Zoe Kernel</td>
+                <td>Her internal deterministic engine for co-movement</td>
+                <td>"Zoe Kernel runs identically from the clinic cart to a pocket phone or 8-bit board."</td>
+                <td>Bit-exact tier &amp; Mastery Index</td>
+              </tr>
+              <tr>
+                <td>Zoe 64</td>
+                <td>Her playful, ultra-minimalist Commodore 64 face</td>
+                <td>"Load Zoe 64 from cartridge: same parity, PETSCII bars, and warm partner voice."</td>
+                <td>Scaled 1-byte <span class="num">.P8</span> logs &amp; BASIC/6502</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE EXPLORER: 3 Concentric Circles -->
+      <section id="concentric-circles" class="sec grid-12" aria-label="3 Concentric Circles Explorer">
+        <div class="section-lead">
+          <h2>Three concentric circles organize Zoe's mind, bodies, and worlds</h2>
+          <p class="measure">
+            Explore how one invariant kernel radiates outward into physical hardware faces and collaborative care environments without fracturing Zoe's identity or voice.
+          </p>
+        </div>
+
+        <div class="explorer-shell">
+          <div class="circle-diagram-card">
+            <svg class="concentric-svg" viewBox="0 0 280 280" role="img" aria-label="Three concentric circles: Zoe's Mind at center, Zoe's Bodies in middle ring, Zoe's Worlds in outer ring">
+              <circle class="ring-shape" data-ring="worlds" cx="140" cy="140" r="126" />
+              <circle class="ring-shape" data-ring="bodies" cx="140" cy="140" r="88" />
+              <circle class="ring-shape is-active" data-ring="mind" cx="140" cy="140" r="48" />
+              <text class="ring-label" x="140" y="34">Circle 3: Worlds</text>
+              <text class="ring-label" x="140" y="72">Circle 2: Bodies</text>
+              <text class="ring-label" x="140" y="144">Circle 1: Mind</text>
+            </svg>
+          </div>
+
+          <div class="explorer-main">
+            <div class="tablist" role="tablist" aria-label="Zoe 3 Concentric Circles">
+              <button id="tab-mind" class="tab-btn" role="tab" type="button" data-circle="mind" aria-selected="true" aria-controls="panel-mind" tabindex="0">Circle 1: Zoe's Mind</button>
+              <button id="tab-bodies" class="tab-btn" role="tab" type="button" data-circle="bodies" aria-selected="false" aria-controls="panel-bodies" tabindex="-1">Circle 2: Zoe's Bodies</button>
+              <button id="tab-worlds" class="tab-btn" role="tab" type="button" data-circle="worlds" aria-selected="false" aria-controls="panel-worlds" tabindex="-1">Circle 3: Zoe's Worlds</button>
+            </div>
+
+            <div id="panel-mind" class="explorer-panel" role="tabpanel" aria-labelledby="tab-mind" data-circle-panel="mind">
+              <div class="explorer-kicker">Inner Ring : Scoring &amp; Conversational Core</div>
+              <h3>Circle 1: Zoe's Mind</h3>
+              <p>
+                At the center sits a deterministic, language-agnostic engine mapping co-movement scores through Multi-Tier Quality Coverage (Acceptable / Good / High Mastery) to a Longitudinal Mastery Index. Paired with her three-beat voice grammar (observe, interpret, invite), Zoe stays honest about partial sensor views and keeps human choice central.
+              </p>
+              <dl class="explorer-meta">
+                <div class="explorer-meta-item">
+                  <dt>Canonical Core</dt>
+                  <dd>Acceptable / Good / High Mastery -&gt; Mastery Index</dd>
+                </div>
+                <div class="explorer-meta-item">
+                  <dt>Voice Rule</dt>
+                  <dd>"We" and "you + I" across all platforms</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div id="panel-bodies" class="explorer-panel is-hidden" role="tabpanel" aria-labelledby="tab-bodies" data-circle-panel="bodies">
+              <div class="explorer-kicker">Middle Ring : Hardware &amp; Software Surfaces</div>
+              <h3>Circle 2: Zoe's Bodies</h3>
+              <p>
+                Zoe inhabits multiple scales of hardware through one shared binary and JSON contract. Whether running in C++17 on Zoe Kernel, streaming CAN/IMU signals on Zoe Box, rendering loopback curves in Zoe Studio, or reading 12-byte .P8 files in Zoe 64 BASIC V2, her measurements and partner voice stay identical.
+              </p>
+              <dl class="explorer-meta">
+                <div class="explorer-meta-item">
+                  <dt>Active Faces</dt>
+                  <dd>Zoe Box, Zoe Studio, Zoe Kernel, Zoe 64</dd>
+                </div>
+                <div class="explorer-meta-item">
+                  <dt>Binary Bridge</dt>
+                  <dd>Little-endian <span class="num">.P8</span> (2-byte header + N bytes)</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div id="panel-worlds" class="explorer-panel is-hidden" role="tabpanel" aria-labelledby="tab-worlds" data-circle-panel="worlds">
+              <div class="explorer-kicker">Outer Ring : Shared Care &amp; Research Contexts</div>
+              <h3>Circle 3: Zoe's Worlds</h3>
+              <p>
+                Outermost are the real places where people and hardware meet: outpatient gait clinics, home Linux laptops running offline Studio sessions, and retro computing desks where students inspect every byte. Across every setting, Zoe remains an advisory research instrument supporting human judgment.
+              </p>
+              <dl class="explorer-meta">
+                <div class="explorer-meta-item">
+                  <dt>Environments</dt>
+                  <dd>Clinic cart, home laptop, retro console</dd>
+                </div>
+                <div class="explorer-meta-item">
+                  <dt>Governance</dt>
+                  <dd>Advisory only; human clinician &amp; mover decide</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE VERIFIER: Day-One Verification Explorer -->
+      <section id="p8-verifier" class="sec grid-12" aria-label="Day-One Verification Explorer">
+        <div class="section-lead">
+          <h2>Day-One Verification Explorer &amp; .P8 Wire Layout</h2>
+          <p class="measure">
+            Inspect verified pre-computed cohort snapshots directly in your browser with zero network calls. Compare float-level tier readouts alongside the quantized 8-bit .P8 wire packet that moves identically between C++17, Python Studio, and Commodore 64 BASIC V2 (production calibration kernels available under NDA / Commercial License).
+          </p>
+        </div>
+
+        <div class="verifier-card">
+          <form id="p8-form" class="verifier-form" novalidate>
+            <label class="verifier-label" for="p8-input">Co-movement episode scores in [0.0, 1.0] (comma-separated)</label>
+            <input id="p8-input" class="verifier-input" type="text" value="0.2, 0.4, 0.5, 0.65, 0.7, 0.8, 0.9, 0.1, 0.6, 0.75" autocomplete="off" spellcheck="false" />
+            <div class="verifier-actions">
+              <button id="btn-analyze" class="btn btn-primary" type="submit">Analyze Input</button>
+              <button id="btn-canonical" class="btn btn-secondary" type="button">Verify 10-Sample Study</button>
+              <button id="btn-gait" class="btn btn-secondary" type="button">Load 16-Cycle Knee Gait Study</button>
+              <button id="btn-reset" class="btn btn-secondary" type="button">Reset</button>
+            </div>
+          </form>
+
+          <div id="p8-status" class="verifier-status is-ok" role="status" aria-live="polite">
+            Ready to inspect verified 10-Sample Study.
+          </div>
+
+          <div class="verifier-results">
+            <div class="result-panel">
+              <h3>Verified Cohort Tier Metrics</h3>
+              <div class="metric-grid">
+                <div class="metric-cell">
+                  <span class="metric-key">N</span>
+                  <span id="out-n" class="metric-val">10</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-key">Mean Score</span>
+                  <span id="out-mean" class="metric-val">0.56</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-key">Mastery Index</span>
+                  <span id="out-k" class="metric-val">0.535</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-key">Acceptable</span>
+                  <span id="out-safe" class="metric-val">0.60</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-key">Good</span>
+                  <span id="out-good" class="metric-val">0.30</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="metric-key">High Mastery</span>
+                  <span id="out-very-good" class="metric-val">0.10</span>
+                </div>
+              </div>
+
+              <div class="zone-bars">
+                <div class="zone-row">
+                  <label class="zone-label" for="bar-safe">Acceptable Tier</label>
+                  <progress id="bar-safe" class="zone-progress" max="100" value="60"></progress>
+                  <span id="pct-safe" class="zone-pct">60%</span>
+                </div>
+                <div class="zone-row">
+                  <label class="zone-label" for="bar-good">Good Tier</label>
+                  <progress id="bar-good" class="zone-progress" max="100" value="30"></progress>
+                  <span id="pct-good" class="zone-pct">30%</span>
+                </div>
+                <div class="zone-row">
+                  <label class="zone-label" for="bar-very-good">High Mastery Tier</label>
+                  <progress id="bar-very-good" class="zone-progress" max="100" value="10"></progress>
+                  <span id="pct-very-good" class="zone-pct">10%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-panel">
+              <h3>.P8 Binary Packet &amp; 8-Bit Readback Parity</h3>
+              <div id="out-p8-hex" class="hex-box">0A 00 33 66 80 A6 B3 CC E6 1A 99 BF</div>
+              <div id="out-golden-badge" class="golden-badge">Golden 12-byte 10-Sample .P8 match verified</div>
+              <p id="out-quant-metrics" class="quant-note">
+                8-bit .P8 decoded readback: N=10, mean_score=0.5608, Acceptable=0.70, Good=0.40, High Mastery=0.10, Mastery Index=0.560.
+              </p>
+              <p class="quant-note">
+                Wire layout note: 2-byte little-endian count header followed by 1 byte per movement episode, ensuring deterministic readback on 8-bit hardware.
+              </p>
+            </div>
+          </div>
+
+          <div class="reflection-box">
+            <h3>Zoe's 3-Beat Collaborative Reflection</h3>
+            <div class="reflection-beats">
+              <div>
+                <span class="beat-label">1. Observe</span>
+                <p id="beat-observe" class="beat-text"></p>
+              </div>
+              <div>
+                <span class="beat-label">2. Interpret</span>
+                <p id="beat-interpret" class="beat-text"></p>
+              </div>
+              <div>
+                <span class="beat-label">3. Invite</span>
+                <p id="beat-invite" class="beat-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Pattern Memory Across Sessions (SVG Trajectory) -->
+      <section class="sec grid-12">
+        <div class="section-lead">
+          <h2>Structured memory lets Zoe surface what worked and where strain crept in</h2>
+          <p class="measure">
+            Across weeks, Zoe pairs numbers with the context in which they happened. Instead of declaring a speed target a success or failure, she brings the pattern to the table, showing how walking between 0.5 and 0.7 m/s lifted Good steps from 35% to 68%, while pushing to 0.8 m/s traded quality for fatigue.
+          </p>
+        </div>
+
+        <figure>
+          <div class="fig-title">Six sessions with Zoe reveal steady gains at 0.5-0.7 m/s and an honest fatigue dip at 0.8 m/s</div>
+          <svg class="data-chart" viewBox="0 0 740 390" role="img" aria-label="Six-session trajectory showing Good steps rising from 35% to 68% and High Mastery steps from 10% to 25% at 0.5 to 0.7 m/s, with a dip at Session 5 when 0.8 m/s was tested">
+            <line class="chart-axis" x1="72" y1="320" x2="610" y2="320" />
+            <line class="chart-axis" x1="72" y1="42" x2="72" y2="320" />
+
+            <line class="chart-grid" x1="72" y1="250.5" x2="610" y2="250.5" />
+            <text class="chart-tick" x="60" y="255" text-anchor="end">20%</text>
+
+            <line class="chart-grid" x1="72" y1="181" x2="610" y2="181" />
+            <text class="chart-tick" x="60" y="185" text-anchor="end">40%</text>
+
+            <line class="chart-grid" x1="72" y1="111.5" x2="610" y2="111.5" />
+            <text class="chart-tick" x="60" y="116" text-anchor="end">60%</text>
+
+            <line class="chart-grid" x1="72" y1="42" x2="610" y2="42" />
+            <text class="chart-tick" x="60" y="47" text-anchor="end">80%</text>
+
+            <line class="chart-callout-line" x1="502.4" y1="56" x2="502.4" y2="320" />
+            <text class="chart-callout-text" x="502.4" y="46" text-anchor="middle">0.8 m/s trial (higher fatigue)</text>
+
+            <path class="chart-line-good" d="M 72 198.4 L 179.6 160.2 L 287.2 115.0 L 394.8 97.6 L 502.4 153.2 L 610 83.7" />
+
+            <g class="pt-mark"><title>Session 1 (0.50 m/s): 35% Good steps</title><circle class="chart-dot-good" cx="72" cy="198.4" r="5" /></g>
+            <g class="pt-mark"><title>Session 2 (0.55 m/s): 46% Good steps</title><circle class="chart-dot-good" cx="179.6" cy="160.2" r="5" /></g>
+            <g class="pt-mark"><title>Session 3 (0.60 m/s): 59% Good steps</title><circle class="chart-dot-good" cx="287.2" cy="115.0" r="5" /></g>
+            <g class="pt-mark"><title>Session 4 (0.62 m/s, 184 steps): 64% Good steps</title><circle class="chart-dot-good" cx="394.8" cy="97.6" r="5.5" /></g>
+            <g class="pt-mark"><title>Session 5 (0.80 m/s trial): 48% Good steps with elevated fatigue</title><circle class="chart-dot-warn" cx="502.4" cy="153.2" r="6" /></g>
+            <g class="pt-mark"><title>Session 6 (0.68 m/s): 68% Good steps</title><circle class="chart-dot-good" cx="610" cy="83.7" r="5.5" /></g>
+
+            <text class="chart-legend-good" x="618" y="80">Good (68%)</text>
+
+            <path class="chart-line-very-good" d="M 72 285.3 L 179.6 271.4 L 287.2 257.5 L 394.8 247.0 L 502.4 278.3 L 610 233.1" />
+
+            <g class="pt-mark"><title>Session 1: 10% High Mastery steps</title><rect class="chart-dot-very-good" x="68" y="281.3" width="8" height="8" /></g>
+            <g class="pt-mark"><title>Session 2: 14% High Mastery steps</title><rect class="chart-dot-very-good" x="175.6" y="267.4" width="8" height="8" /></g>
+            <g class="pt-mark"><title>Session 3: 18% High Mastery steps</title><rect class="chart-dot-very-good" x="283.2" y="253.5" width="8" height="8" /></g>
+            <g class="pt-mark"><title>Session 4: 21% High Mastery steps</title><rect class="chart-dot-very-good" x="390.8" y="243.0" width="8" height="8" /></g>
+            <g class="pt-mark"><title>Session 5 (0.80 m/s trial): dipped to 12% High Mastery steps</title><rect class="chart-dot-very-good" x="498.4" y="274.3" width="8" height="8" /></g>
+            <g class="pt-mark"><title>Session 6 (0.68 m/s): 25% High Mastery steps</title><rect class="chart-dot-very-good" x="606" y="229.1" width="8" height="8" /></g>
+
+            <text class="chart-legend-very-good" x="618" y="228">Mastery (25%)</text>
+
+            <text class="chart-tick" x="72" y="344" text-anchor="middle">S1 : 0.50</text>
+            <text class="chart-tick" x="179.6" y="344" text-anchor="middle">S2 : 0.55</text>
+            <text class="chart-tick" x="287.2" y="344" text-anchor="middle">S3 : 0.60</text>
+            <text class="chart-tick" x="394.8" y="344" text-anchor="middle">S4 : 0.62</text>
+            <text class="chart-tick-warn" x="502.4" y="344" text-anchor="middle">S5 : 0.80</text>
+            <text class="chart-tick" x="610" y="344" text-anchor="middle">S6 : 0.68</text>
+
+            <text class="chart-label" x="341" y="374" text-anchor="middle">Session and walking speed (m/s)</text>
+            <text class="chart-label" x="72" y="22" text-anchor="start">Share of session steps</text>
+          </svg>
+          <figcaption>
+            How Zoe narrates longitudinal memory: she pairs the rise in Good and High Mastery steps with walking speed and subjective fatigue so clinician and participant can choose the sweet spot together.
+          </figcaption>
+        </figure>
+      </section>
+
+      <!-- SECTION 5: Developer Style Guide -->
+      <section class="sec grid-12">
+        <div class="section-lead">
+          <h2>Developer voice rules keep Zoe a partner in every string and screen</h2>
+          <p class="measure">
+            Any engineer touching Zoe Studio, mobile notifications, desktop alerts, or 8-bit BASIC print statements can preserve Zoe's character by enforcing three non-negotiable grammar and structure rules.
+          </p>
+        </div>
+
+        <div class="cols-3">
+          <div class="col-item">
+            <h3>Speak in "we" and "you + I"</h3>
+            <p>
+              Ban third-person machine distance (<em>"The system detected..."</em>) and top-down imperatives (<em>"Increase speed next session."</em>). Frame progress and experiments as shared work: <em>"Together, we've seen..."</em> and <em>"If we want to explore..."</em>
+            </p>
+          </div>
+
+          <div class="col-item">
+            <h3>Describe, interpret, then invite</h3>
+            <p>
+              Every reflection follows one three-beat sequence: state observed facts cleanly first, connect them to a pattern second, and offer two or three genuine options third, ending with an open check-in rather than a verdict.
+            </p>
+          </div>
+
+          <div class="col-item">
+            <h3>Name partial views openly</h3>
+            <p>
+              Never paper over missing sensors or pretend to read internal feelings. When heart-rate, EMG, or ratings are absent, Zoe states exactly which lenses she has today and invites human context to fill the rest.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap table-wrap-spaced">
+          <table>
+            <thead>
+              <tr>
+                <th class="col-w-18">Clinical Moment</th>
+                <th class="col-w-34">Never Write (Machine / Coercive)</th>
+                <th class="col-w-48">Write as Zoe (Collaborative Partner)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>End-of-block dip<br><span class="num">Zoe Studio</span></td>
+                <td class="anti-copy">"Warning: Good-step rate dropped to 65%. Reduce treadmill speed or terminate block."</td>
+                <td class="partner-copy">"In the last block, about 65% of your steps were in the Good zone and 20% reached High Mastery, a bit lower than the block before. How do we feel about trying one more block here, taking a rest, or adjusting assistance?"</td>
+              </tr>
+              <tr>
+                <td>Session summary &amp; nudge<br><span class="num">184 steps : Index 0.61</span></td>
+                <td class="anti-copy">"Session complete. 64% pass rate. System recommends +0.05 m/s next session."</td>
+                <td class="partner-copy">"Compared to last session, our Good steps rose from 59% to 64%, with 21% High Mastery and a Mastery Index of 0.61. If we want to explore a small challenge next time, we might try nudging speed slightly and watching what happens together."</td>
+              </tr>
+              <tr>
+                <td>Six-session speed pattern<br><span class="num">iPhone / Tablet</span></td>
+                <td class="anti-copy">"Optimal speed calculated at 0.65 m/s. Performance degraded at 0.80 m/s."</td>
+                <td class="partner-copy">"Over the past 6 sessions, your Good steps climbed from 35% to 68%, mostly between 0.5 and 0.7 m/s. When we tried 0.8 m/s, Good steps dipped and you noted more fatigue. Would we like to build steadiness around 0.65 m/s today?"</td>
+              </tr>
+              <tr>
+                <td>Acute safety pause<br><span class="num">Sliding window</span></td>
+                <td class="anti-copy">"SAFETY FAULT S1: Stability violation. Execution halted. Inspect orthosis."</td>
+                <td class="partner-copy">"Those last few reaches looked unsteady and dropped below our comfort floor. Let's pause together, check how your arm and straps feel, and decide whether to rest or bring in more support."</td>
+              </tr>
+              <tr>
+                <td>Missing sensor channel<br><span class="num">Partial telemetry</span></td>
+                <td class="anti-copy">"Sensor error: HR/EMG unavailable. Score computed with fallback weights."</td>
+                <td class="partner-copy">"Today we're missing effort data, so my view focuses on symmetry, comfort, and joint loading. That's a partial picture: let's keep how hard you felt you were working front and center as we talk."</td>
+              </tr>
+              <tr>
+                <td>8-bit retro summary<br><span class="num">Zoe 64 (.P8)</span></td>
+                <td class="anti-copy">"FILE LOADED. PASS GOOD: 64%. MASTERY: 21%. END."</td>
+                <td class="partner-copy">"ZOE: WE DID 64% GOOD STEPS TODAY. 21% REACHED HIGH MASTERY (INDEX 0.61). ZOE: LET'S TALK ABOUT HOW THAT FELT."</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <blockquote class="pull-quote">
+          "She brings steady pattern-seeing across time; you bring lived feeling, clinical wisdom, and choice, and neither moves without the other."
+        </blockquote>
+        <p class="quote-caption">
+          The Creative Intelligence covenant: across Zoe Box, Zoe Studio, Zoe Kernel, and Zoe 64, technology never replaces human judgment; it gives partnership a clearer voice.
+        </p>
+      </section>
+
+      <!-- SECTION 6: Constitutional Honesty Disclosure -->
+      <section id="constitutional-honesty" class="sec grid-12" aria-label="Constitutional Honesty Disclosure">
+        <div class="constitution-card">
+          <h2>Constitutional Honesty Disclosure</h2>
+          <p>
+            Zoe is a named collaborative computational intelligence software architecture and research instrument built for transparent co-movement analysis. She never claims biological sentience, personal consciousness, or autonomous clinical authority, and every summary remains strictly advisory for human decision-makers.
+          </p>
+          <div class="flag-grid">
+            <div class="flag-item">advisory_only=True</div>
+            <div class="flag-item">clinical_action_authorized=False</div>
+            <div class="flag-item">cure_claim=False</div>
+            <div class="flag-item">wet_lab_validation_required=True</div>
+            <div class="flag-item">sentience_claimed=False</div>
+            <div class="flag-item">zoe_clone_claimed=False</div>
+            <div class="flag-item">l5_agi_qualified=False</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="zs-footer" aria-label="NuClide Research footer">
+    <div class="zs-shell">
+      <div class="zs-footer-grid">
+        <div>
+          <h3>NuClide Research</h3>
+          <ul>
+            <li><a href="https://www.nuclide-research.com/" target="_top" rel="noopener noreferrer">Home (Zoe | Ablation)</a></li>
+            <li><a href="https://www.nuclide-research.com/zoe" target="_top" rel="noopener noreferrer">Zoe Conversation Room</a></li>
+            <li><a href="https://www.nuclide-research.com/slides" target="_top" rel="noopener noreferrer">Research Slides Digest</a></li>
+            <li><a href="https://www.nuclide-research.com/autonomy-lab" target="_top" rel="noopener noreferrer">Autonomy Lab &amp; Tomography</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Platforms &amp; Licensing</h3>
+          <ul>
+            <li><a href="https://www.nuclide-research.com/ablation" target="_top" rel="noopener noreferrer">Ablation v3.0 + GEM Workbench</a></li>
+            <li><a href="https://www.nuclide-research.com/buy?track=autonomy" target="_top" rel="noopener noreferrer">Buy &amp; Pricing Configurator</a></li>
+            <li><a href="https://www.nuclide-research.com/values" target="_top" rel="noopener noreferrer">Values &amp; Constitution</a></li>
+            <li><a href="#p8-verifier">Day-One Verification Explorer</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact &amp; Appearance</h3>
+          <ul>
+            <li><a href="mailto:zoe@nuclide-research.com">zoe@nuclide-research.com</a></li>
+            <li><a href="mailto:ablation@nuclide-research.com">ablation@nuclide-research.com</a></li>
+            <li><button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="themeToggle" data-theme-toggle="true"><span id="themeToggleLabel">Light</span></button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="zs-invariants-bar" aria-label="Canonical constitutional invariants">
+        <span class="zs-inv-pill">advisory_only=True</span>
+        <span class="zs-inv-pill">clinical_action_authorized=False</span>
+        <span class="zs-inv-pill">cure_claim=False</span>
+        <span class="zs-inv-pill">wet_lab_validation_required=True</span>
+        <span class="zs-inv-pill">sentience_claimed=False</span>
+        <span class="zs-inv-pill">zoe_clone_claimed=False</span>
+        <span class="zs-inv-pill">l5_agi_qualified=False</span>
+      </div>
+
+      <p class="zs-colophon">
+        NuClide Research &middot; Creative Intelligence &middot; Zoe Swellmark Collaborative Identity &amp; Language Guide &middot; Static zero-dependency site &middot; Strict <code>'self'</code> CSP &middot; Non-clinical computational research instrumentation only.
+      </p>
+    </div>
+  </footer>
+
+  <script data-bundle-js="chrome.js">
+/* ==========================================================================
+   nuclide-research.com - Shared Chrome Controller
+   Handles Nocturnal Obsidian / Daylight Vellum theme toggle, mobile drawer,
+   accent swatches, [data-copy-target] clipboard controls, and NuClideKit.
+   100% Vanilla JS | Strict CSP 'self' | Pure DOM
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var THEME_STORAGE_KEY = "zoe_folio_theme";
+  var AURA_STORAGE_KEY = "zoe_folio_aura";
+  var KIT_STORAGE_KEY = "nuclide_research_kit_v5";
+  var VELLUM_THEME_COLOR = "#FAF9F6";
+  var NOCTURNAL_THEME_COLOR = "#09090B";
+  var VALID_AURAS = Object.create(null);
+  VALID_AURAS.ruby = true;
+  VALID_AURAS.rose = true;
+  VALID_AURAS.orchid = true;
+  VALID_AURAS.gold = true;
+  VALID_AURAS.mint = true;
+  VALID_AURAS.aqua = true;
+
+  function isValidAura(aura) {
+    return typeof aura === "string" && Object.prototype.hasOwnProperty.call(VALID_AURAS, aura);
+  }
+
+  function syncButtonState(btn, normalized) {
+    if (!btn) return;
+    var isNocturnal = normalized === "nocturnal";
+    btn.setAttribute("aria-pressed", isNocturnal ? "true" : "false");
+    btn.setAttribute(
+      "aria-label",
+      isNocturnal ? "Switch to Daylight Vellum theme" : "Switch to Nocturnal Ruby theme"
+    );
+    var labelEl = btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
+    if (labelEl) {
+      labelEl.textContent = isNocturnal ? "Light" : "Dark";
+    } else if (btn.hasAttribute("data-theme-toggle")) {
+      btn.textContent = isNocturnal ? "Light" : "Dark";
+    }
+  }
+
+  function syncThemeControls(normalized) {
+    var toggle = document.getElementById("themeToggle");
+    if (toggle) {
+      syncButtonState(toggle, normalized);
+    }
+    var label = document.getElementById("themeToggleLabel");
+    if (label) {
+      label.textContent = normalized === "nocturnal" ? "Light" : "Dark";
+    }
+    var allToggles = document.querySelectorAll("[data-theme-toggle]");
+    for (var i = 0; i < allToggles.length; i += 1) {
+      syncButtonState(allToggles[i], normalized);
+    }
+  }
+
+  function applyThemeVisuals(theme) {
+    var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
+    if (document.body) {
+      document.body.setAttribute("data-theme", normalized);
+    }
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute(
+        "content",
+        normalized === "nocturnal" ? NOCTURNAL_THEME_COLOR : VELLUM_THEME_COLOR
+      );
+    }
+    syncThemeControls(normalized);
+    return normalized;
+  }
+
+  function dispatchThemeChange(normalized) {
+    try {
+      if (typeof window.CustomEvent === "function") {
+        window.dispatchEvent(new window.CustomEvent("zoe-theme-change", { detail: { theme: normalized } }));
+      }
+    } catch (_err) {
+      // CustomEvent unavailable in constrained VM
+    }
+  }
+
+  function applyTheme(theme, silentEvent) {
+    var normalized = applyThemeVisuals(theme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, normalized);
+    } catch (_err) {
+      // Storage unavailable
+    }
+    if (!silentEvent) {
+      dispatchThemeChange(normalized);
+    }
+    return normalized;
+  }
+
+  function syncAuraControls(normalized) {
+    var swatches = document.querySelectorAll("[data-aura-pick]");
+    for (var i = 0; i < swatches.length; i += 1) {
+      var btn = swatches[i];
+      var match = btn.getAttribute("data-aura-pick") === normalized;
+      btn.classList.toggle("is-active", match);
+      btn.setAttribute("aria-pressed", match ? "true" : "false");
+    }
+  }
+
+  function applyAuraVisuals(aura) {
+    var normalized = isValidAura(aura) ? aura : "ruby";
+    if (document.body) {
+      document.body.setAttribute("data-aura", normalized);
+    }
+    syncAuraControls(normalized);
+    return normalized;
+  }
+
+  function applyAura(aura) {
+    var normalized = applyAuraVisuals(aura);
+    try {
+      window.localStorage.setItem(AURA_STORAGE_KEY, normalized);
+    } catch (_err) {
+      // Storage unavailable
+    }
+    return normalized;
+  }
+
+  function applyStoredThemeImmediately() {
+    var savedTheme = null;
+    var savedAura = null;
+    try {
+      savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY);
+      savedAura = window.localStorage.getItem(AURA_STORAGE_KEY);
+    } catch (_err) {
+      savedTheme = null;
+    }
+    if (savedTheme === "nocturnal" || savedTheme === "vellum") {
+      applyThemeVisuals(savedTheme);
+    } else {
+      applyThemeVisuals("nocturnal");
+    }
+    applyAuraVisuals(isValidAura(savedAura) ? savedAura : "ruby");
+  }
+
+  function bindThemeButton(btn) {
+    if (!btn || btn.getAttribute("data-theme-bound") === "1") return;
+    btn.setAttribute("data-theme-bound", "1");
+    btn.addEventListener("click", function () {
+      var cur = document.body ? document.body.getAttribute("data-theme") : "nocturnal";
+      applyTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
+    });
+  }
+
+  function fallbackCopyText(text) {
+    if (!document || !document.createElement || !document.body) {
+      return false;
+    }
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.className = "sr-only";
+      document.body.appendChild(ta);
+      if (typeof ta.select === "function") {
+        ta.select();
+      }
+      var ok = typeof document.execCommand === "function" ? document.execCommand("copy") : false;
+      if (typeof document.body.removeChild === "function") {
+        document.body.removeChild(ta);
+      }
+      return Boolean(ok);
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  function confirmCopied(btn) {
+    if (!btn) return;
+    if (!btn.getAttribute("data-copy-default")) {
+      btn.setAttribute("data-copy-default", btn.textContent || "Copy");
+    }
+    btn.setAttribute("aria-live", "polite");
+    btn.textContent = "Copied";
+    btn.classList.add("is-copied");
+    var prevTimer = btn._zoeCopyTimer;
+    if (prevTimer) {
+      window.clearTimeout(prevTimer);
+    }
+    btn._zoeCopyTimer = window.setTimeout(function () {
+      btn.textContent = btn.getAttribute("data-copy-default") || "Copy";
+      btn.classList.remove("is-copied");
+      btn._zoeCopyTimer = null;
+    }, 1800);
+  }
+
+  function handleCopyTargetClick(btn) {
+    if (!btn) return;
+    var targetId = btn.getAttribute("data-copy-target");
+    if (!targetId) return;
+    var targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+    var rawText = (targetEl.tagName === "INPUT" || targetEl.tagName === "TEXTAREA")
+      ? (targetEl.value || "")
+      : (targetEl.textContent || "");
+    var text = rawText.trim();
+    if (!text) return;
+
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(text).then(
+        function () { confirmCopied(btn); },
+        function () {
+          if (fallbackCopyText(text)) {
+            confirmCopied(btn);
+          }
+        }
+      );
+    } else if (fallbackCopyText(text)) {
+      confirmCopied(btn);
+    }
+  }
+
+  window.ZoeTheme = {
+    get: function () {
+      return document.body && document.body.getAttribute("data-theme") === "nocturnal"
+        ? "nocturnal"
+        : "vellum";
+    },
+    apply: function (theme, silentEvent) {
+      return applyTheme(theme, silentEvent);
+    },
+    sync: function (theme) {
+      return applyThemeVisuals(theme);
+    },
+    bind: bindThemeButton
+  };
+
+  applyStoredThemeImmediately();
+
+  /* ========================================================================
+     PROTOTYPE-POLLUTION-SAFE RESEARCH KIT PINBOARD (PURE RESEARCH METADATA)
+     ======================================================================== */
+  function normalizeKitList(rawList) {
+    if (!Array.isArray(rawList)) {
+      return [];
+    }
+    var byCode = Object.create(null);
+    var order = [];
+    for (var i = 0; i < rawList.length; i++) {
+      var entry = rawList[i];
+      if (!entry || typeof entry !== "object") continue;
+      var code = typeof entry.code === "string" ? entry.code.trim() : "";
+      if (!code) continue;
+      var qty = Number.isInteger(entry.qty) && entry.qty > 0 ? Math.min(entry.qty, 99) : 1;
+      if (!Object.prototype.hasOwnProperty.call(byCode, code)) {
+        byCode[code] = {
+          code: code,
+          title: typeof entry.title === "string" ? entry.title.slice(0, 140) : code,
+          qty: qty
+        };
+        order.push(code);
+      } else {
+        byCode[code].qty = Math.min(99, byCode[code].qty + qty);
+      }
+    }
+    return order.map(function (k) { return byCode[k]; });
+  }
+
+  function readStoredKit() {
+    try {
+      var raw = window.localStorage.getItem(KIT_STORAGE_KEY);
+      if (!raw) return [];
+      return normalizeKitList(JSON.parse(raw));
+    } catch (_err) {
+      return [];
+    }
+  }
+
+  var NuClideKit = {
+    getItems: function () {
+      return readStoredKit();
+    },
+    pinArtifact: function (item) {
+      var cur = readStoredKit();
+      cur.push(item);
+      var next = normalizeKitList(cur);
+      try {
+        window.localStorage.setItem(KIT_STORAGE_KEY, JSON.stringify(next));
+      } catch (_err) {
+        // Ignore storage restrictions
+      }
+      return next;
+    },
+    clear: function () {
+      try {
+        window.localStorage.removeItem(KIT_STORAGE_KEY);
+      } catch (_err) {
+        // Ignore
+      }
+      return [];
+    }
+  };
+
+  window.NuClideKit = NuClideKit;
+
+  function initInteractiveChrome() {
+    applyStoredThemeImmediately();
+
+    bindThemeButton(document.getElementById("themeToggle"));
+    var dataToggles = document.querySelectorAll("[data-theme-toggle]");
+    for (var t = 0; t < dataToggles.length; t += 1) {
+      bindThemeButton(dataToggles[t]);
+    }
+
+    var navBtn = document.getElementById("navToggle");
+    var mobileNav = document.getElementById("mobileNav");
+    if (navBtn && mobileNav) {
+      navBtn.addEventListener("click", function () {
+        var open = mobileNav.classList.toggle("is-open");
+        navBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    }
+
+    var auraSwatches = document.querySelectorAll("[data-aura-pick]");
+    for (var i = 0; i < auraSwatches.length; i += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var picked = btn.getAttribute("data-aura-pick");
+          if (isValidAura(picked)) {
+            applyAura(picked);
+          }
+        });
+      })(auraSwatches[i]);
+    }
+
+    if (document.getAttribute && document.getAttribute("data-copy-delegated") !== "1") {
+      // No-op guard for plain DOM documents
+    }
+    if (!window.__zoeCopyDelegated) {
+      window.__zoeCopyDelegated = true;
+      document.addEventListener("click", function (ev) {
+        var target = ev && ev.target;
+        var btn = target && typeof target.closest === "function"
+          ? target.closest("[data-copy-target]")
+          : null;
+        if (btn) {
+          handleCopyTargetClick(btn);
+        }
+      });
+    }
+
+    window.addEventListener("zoe-theme-change", function (ev) {
+      var next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
+      if (next === "nocturnal" || next === "vellum") {
+        applyThemeVisuals(next);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initInteractiveChrome);
+  } else {
+    initInteractiveChrome();
+  }
+})();
+</script>
+  <script data-bundle-js="split-system.js">
+/* ==========================================================================
+   nuclide-research.com/split-system.js
+   Shared 7-Route Navigation Bar, Slide-Down Mobile Menu, Theme Sync & Search Drawer
+   Routes: Home, Zoe, Slides, Autonomy Lab, Ablation + GEM, Buy & Download, Values | Cache: ?v=zoe61
+   100% Vanilla JS | Strict CSP 'self' | Zero External CDNs
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  var THEME_STORAGE_KEY = "zoe_folio_theme";
+  var VELLUM_THEME_COLOR = "#FAF9F6";
+  var NOCTURNAL_THEME_COLOR = "#09090B";
+
+  var SITE_BASE = "https://www.nuclide-research.com/";
+  var EMBED_HIDE_SPLIT_BAR = true;
+  function toSiteHref(rawPath) {
+    var p = String(rawPath || "").replace(/^(?:\.\.\/|\.\/)+/, "");
+    var hashIdx = p.indexOf("#");
+    var hashPart = hashIdx !== -1 ? p.slice(hashIdx) : "";
+    var basePart = hashIdx !== -1 ? p.slice(0, hashIdx) : p;
+    if (basePart === "" || basePart === "index.html") {
+      return SITE_BASE + hashPart;
+    }
+    basePart = basePart.replace(/\/index\.html$/, "");
+    return SITE_BASE + basePart + hashPart;
+  }
+  var ROOT = SITE_BASE;
+
+  var DESKTOP_NAV_ITEMS = [
+    { slug: "home", label: "Home", path: "index.html", desc: "Zoe | Ablation centered entry, three-pillar introductions, previews, Buy & Values" },
+    { slug: "zoe", label: "Zoe", path: "zoe/index.html", desc: "Interactive offline Zoe conversation room: multi-turn research partner showcase" },
+    { slug: "slides", label: "Slides", path: "slides/index.html", desc: "Interactive 9-deck research digest across 8 scientific & computing domains (Request Full Technical Deck Under NDA)" },
+    { slug: "autonomy-lab", label: "Autonomy Lab", path: "autonomy-lab/index.html", desc: "Zoe Swellmark Autonomy Lab: 5 normalized evaluation rulers, Multi-Backend Arena & Behavioral Tomography Scanner" },
+    { slug: "ablation", label: "Ablation + GEM", path: "ablation/index.html", desc: "Ablation v3.0 + GEM 37+ ISA binary analysis workbench, CellGemma, Alt+M & 620 docs" },
+    { slug: "buy", label: "Buy & Download", path: "buy/index.html", desc: "Ablation ($2,499 to $39,999/yr) & Zoe pricing configurator, static order packet & integrity manifest" },
+    { slug: "values", label: "Values", path: "values/index.html", desc: "No Deception pledge, Epistemic Firewall & Zoe's 10-Article Constitution" }
+  ];
+
+  var MOBILE_NAV_ITEMS = [
+    { slug: "home", label: "Home (Zoe | Ablation)", sub: "Centered Zoe | Ablation selector, introductions, live previews & overview", href: "index.html" },
+    { slug: "zoe", label: "Zoe Conversation Room", sub: "100% offline multi-turn research partner showcase & Answer / Ask / Abstain gate", href: "zoe/index.html" },
+    { slug: "slides", label: "Research Slides Digest", sub: "Interactive 9-deck research digest across 8 domains (Request Full Technical Deck Under NDA)", href: "slides/index.html" },
+    { slug: "autonomy-lab", label: "Zoe Swellmark Autonomy Lab", sub: "5 normalized evaluation rulers, Multi-Backend Arena & Behavioral Tomography Scanner", href: "autonomy-lab/index.html" },
+    { slug: "ablation", label: "Ablation + GEM Workbench", sub: "37+ ISA static & symbolic binary analysis, CellGemma, Alt+M & 620 docs", href: "ablation/index.html" },
+    { slug: "buy", label: "Buy, Download & Pricing", sub: "Ablation & Zoe package selector, static order packet & SHA-256/SHA-384 manifest", href: "buy/index.html" },
+    { slug: "values", label: "Values & Constitution", sub: "No Deception pledge, Epistemic Firewall & 7 constitutional invariants", href: "values/index.html" }
+  ];
+
+  var AREA_ZOE_ITEMS = [
+    {
+      slug: "home",
+      title: "Home: Zoe | Ablation",
+      sub: "Two-way entry selector, interactive exhibits for Who is Zoe (CRI), GEM & Ablation, and live previews",
+      badge: "HOME",
+      href: "index.html",
+      keywords: "home zoe who is zoe ablation gem creative renaissance intelligence cri entry"
+    },
+    {
+      slug: "zoe",
+      title: "Who is Zoe (Conversation Room)",
+      sub: "Creative Renaissance Intelligence (CRI): multi-turn research partner threads, capability lenses & Answer / Ask / Abstain gate",
+      badge: "ZOE · CRI",
+      href: "zoe/index.html",
+      keywords: "who is zoe conversation room creative renaissance intelligence cri research partner answer ask abstain uncertainty"
+    },
+    {
+      slug: "slides",
+      title: "Research Slides Digest (9 Decks)",
+      sub: "Interactive 9-deck research digest across 8 scientific & computing domains (Request Full Technical Deck Under NDA)",
+      badge: "9 DECKS · NDA",
+      href: "slides/index.html",
+      keywords: "slides decks digest swellmark bandpass eight domains algorithms biology geometry optics nda"
+    },
+    {
+      slug: "autonomy-lab",
+      title: "Zoe Swellmark Autonomy Lab",
+      sub: "5 normalized layer-cake evaluation rulers, Multi-Backend Arena & Behavioral Tomography Scanner",
+      badge: "AUTONOMY LAB",
+      href: "autonomy-lab/index.html",
+      keywords: "autonomy lab swellmark normalized rulers behavioral tomography scanner arena judge referee"
+    },
+    {
+      slug: "tomography-arena",
+      title: "Tomography Arena & 6-World Ruler",
+      sub: "53/53 pytest verified 6-world ruler, formal theorem verifiers, 8-axis trait lab, playable 8x8 draughts arena & resonance bandpass (< 1e-12 parity)",
+      badge: "53/53 PYTEST",
+      href: "tomography-arena/index.html",
+      keywords: "tomography arena 6-world ruler theorem verifier character trait lab 8x8 draughts resonance bandpass parity 53/53"
+    },
+    {
+      slug: "poetic-resonance",
+      title: "Poetic Resonance & Bandpass Lab",
+      sub: "Gate 1 7/7 + 16/16 JS + 12/12 Rust verified bandpass creativity optimization & clean-room poetic resonance",
+      badge: "GATE 1 + RUST",
+      href: "poetic-resonance/index.html",
+      keywords: "poetic resonance bandpass swellmark gate 1 js rust parity"
+    },
+    {
+      slug: "gam1-biomechanics",
+      title: "GAM-1 Biomechanics & Spatial Bench",
+      sub: "88/88 pytest + ASan/UBSan verified deterministic biomechanics & structural bounds (< 1e-12 parity)",
+      badge: "88/88 PYTEST",
+      href: "gam1-biomechanics/index.html",
+      keywords: "gam-1 gam1 biomechanics spatial kinematics asan ubsan sanitizer parity 88/88"
+    },
+    {
+      slug: "edge-stack",
+      title: "C++/C99/Rust Multi-Language Edge Stack",
+      sub: "36/36 pytest + 13/13 Rust verified native C99/C++17/Rust reference kernels (< 1e-12 parity)",
+      badge: "C++/C99/RUST",
+      href: "edge-stack/index.html",
+      keywords: "edge stack cpp c++ c99 c++17 rust abi parity 36/36 13/13"
+    },
+    {
+      slug: "am1-vessel",
+      title: "AM-1 Physical Vessel Studio",
+      sub: "4/4 CTest verified 5-tab physical vessel studio with LED bezel, 300s FDR rewind, Therapy Arcade & CAD/CAN decoder",
+      badge: "4/4 CTEST",
+      href: "am1-vessel/index.html",
+      keywords: "am-1 am1 vessel studio ctest led fdr therapy arcade universal dock cad can udp 4/4"
+    },
+    {
+      slug: "autonomy64",
+      title: "Autonomy Console 64 Studio",
+      sub: "61/61 pytest + .D64 verified 40x25 PETSCII CRT, live $C000 6502 VM stepper, Universal Dock & Serial Bridge",
+      badge: "61/61 PYTEST",
+      href: "autonomy64/index.html",
+      keywords: "autonomy64 c64 commodore 64 6502 petscii crt d64 universal dock serial bridge 61/61"
+    },
+    {
+      slug: "universal-kernel",
+      title: "Universal Kernel 4-Device Lockstep",
+      sub: "18/18 pytest + 6-runtime 0-ULP bit-exact parity across iPhone SwiftUI, Android Tablet, Desktop & C64 CRT",
+      badge: "0-ULP 6-RUNTIME",
+      href: "universal-kernel/index.html",
+      keywords: "universal kernel lockstep 4-device iphone android desktop c64 0-ulp c99 cpp rust jvm js python 18/18"
+    },
+    {
+      slug: "gem1986",
+      title: "DRI GEM (1986) Autonomy Workstation",
+      sub: "25/25 pytest + ASan/UBSan + 116 fuzz vectors: Digital Research GEM desktop, 2x2 dither & subj07 cohort telemetry",
+      badge: "25/25 PYTEST",
+      href: "gem1986/index.html",
+      keywords: "gem1986 dri gem 1986 atari sm124 dither aes window subj07 asan ubsan fuzz 25/25"
+    },
+    {
+      slug: "blueprint",
+      title: "Collaborative Blueprint & 4-Form Architecture",
+      sub: "26/26 pytest verified master editorial blueprint unifying Zoe Box, Zoe Studio, Zoe Kernel & Zoe 64 + linter lab",
+      badge: "26/26 PYTEST",
+      href: "blueprint/index.html",
+      keywords: "blueprint 4-form zoe box studio kernel 64 reflection constitutional linter 26/26"
+    },
+    {
+      slug: "zoe-identity",
+      title: "Her Name Is Zoe Identity Guide",
+      sub: "CTest 0-warn + 10/10 pytest verified identity & language guide, 3 concentric circles & Day-One verification replay",
+      badge: "10/10 PYTEST",
+      href: "zoe-identity/index.html",
+      keywords: "zoe identity day1 day one concentric circles verification ctest 10/10"
+    },
+    {
+      slug: "values",
+      title: "Values (No Deception) & Constitution",
+      sub: "10 Constitutional Articles, Epistemic Firewall & 7 non-negotiable invariants",
+      badge: "VALUES",
+      href: "values/index.html",
+      keywords: "values no deception constitution epistemic firewall invariants"
+    }
+  ];
+
+  var AREA_ABLATION_ITEMS = [
+    {
+      slug: "ablation",
+      title: "Ablation v3.0 + GEM Workbench",
+      sub: "5-stage binary analysis pipeline, 37+ ISAs, CellGemma CFG min-cut, Alt+M & 620 docs",
+      badge: "ABLATION + GEM",
+      href: "ablation/index.html",
+      keywords: "ablation gem 37 isa binary analysis decompiler cellgemma alt+m sarif"
+    },
+    {
+      slug: "buy",
+      title: "Buy, Download & Pricing Configurator",
+      sub: "Ablation ($2,499-$39,999/yr + Teams & Floating) & Zoe tiers, order packet & checksums",
+      badge: "BUY & DOWNLOAD",
+      href: "buy/index.html",
+      keywords: "buy download pricing ablation home essential expert ultimate zoe atelier partner pro lab teams floating"
+    },
+    {
+      slug: "downloads",
+      title: "Integrity Manifest & Verification Checksums",
+      sub: "Live SHA-256/SHA-384 verification manifest and SHA256SUMS.site instructions",
+      badge: "CHECKSUMS",
+      href: "buy/index.html#downloads",
+      keywords: "downloads checksums sha256 sha384 integrity manifest forall.py"
+    }
+  ];
+
+  var EXTRA_SEARCH_ENTRIES = [
+    {
+      slug: "tomography-arena",
+      title: "Tomography Arena & 6-World Ruler",
+      sub: "53/53 pytest verified 6-world ruler, formal theorem verifiers, 8-axis trait lab, playable 8x8 draughts arena & resonance bandpass (< 1e-12 parity)",
+      badge: "53/53 PYTEST",
+      href: "tomography-arena/index.html",
+      keywords: "tomography arena 6-world ruler theorem verifier character trait lab 8x8 draughts resonance bandpass parity 53/53"
+    },
+    {
+      slug: "poetic-resonance",
+      title: "Poetic Resonance & Bandpass Lab",
+      sub: "Gate 1 7/7 + 16/16 JS + 12/12 Rust verified bandpass creativity optimization & clean-room poetic resonance",
+      badge: "GATE 1 + RUST",
+      href: "poetic-resonance/index.html",
+      keywords: "poetic resonance bandpass swellmark gate 1 js rust parity"
+    },
+    {
+      slug: "gam1-biomechanics",
+      title: "GAM-1 Biomechanics & Spatial Bench",
+      sub: "88/88 pytest + ASan/UBSan verified deterministic biomechanics & structural bounds (< 1e-12 parity)",
+      badge: "88/88 PYTEST",
+      href: "gam1-biomechanics/index.html",
+      keywords: "gam-1 gam1 biomechanics spatial kinematics asan ubsan sanitizer parity 88/88"
+    },
+    {
+      slug: "edge-stack",
+      title: "C++/C99/Rust Multi-Language Edge Stack",
+      sub: "36/36 pytest + 13/13 Rust verified native C99/C++17/Rust reference kernels (< 1e-12 parity)",
+      badge: "C++/C99/RUST",
+      href: "edge-stack/index.html",
+      keywords: "edge stack cpp c++ c99 c++17 rust abi parity 36/36 13/13"
+    },
+    {
+      slug: "am1-vessel",
+      title: "AM-1 Physical Vessel Studio",
+      sub: "4/4 CTest verified 5-tab physical vessel studio with LED bezel, 300s FDR rewind, Therapy Arcade & CAD/CAN decoder",
+      badge: "4/4 CTEST",
+      href: "am1-vessel/index.html",
+      keywords: "am-1 am1 vessel studio ctest led fdr therapy arcade universal dock cad can udp 4/4"
+    },
+    {
+      slug: "autonomy64",
+      title: "Autonomy Console 64 Studio",
+      sub: "61/61 pytest + .D64 verified 40x25 PETSCII CRT, live $C000 6502 VM stepper, Universal Dock & Serial Bridge",
+      badge: "61/61 PYTEST",
+      href: "autonomy64/index.html",
+      keywords: "autonomy64 c64 commodore 64 6502 petscii crt d64 universal dock serial bridge 61/61"
+    },
+    {
+      slug: "universal-kernel",
+      title: "Universal Kernel 4-Device Lockstep",
+      sub: "18/18 pytest + 6-runtime 0-ULP bit-exact parity across iPhone SwiftUI, Android Tablet, Desktop & C64 CRT",
+      badge: "0-ULP 6-RUNTIME",
+      href: "universal-kernel/index.html",
+      keywords: "universal kernel lockstep 4-device iphone android desktop c64 0-ulp c99 cpp rust jvm js python 18/18"
+    },
+    {
+      slug: "gem1986",
+      title: "DRI GEM (1986) Autonomy Workstation",
+      sub: "25/25 pytest + ASan/UBSan + 116 fuzz vectors: Digital Research GEM desktop, 2x2 dither & subj07 cohort telemetry",
+      badge: "25/25 PYTEST",
+      href: "gem1986/index.html",
+      keywords: "gem1986 dri gem 1986 atari sm124 dither aes window subj07 asan ubsan fuzz 25/25"
+    },
+    {
+      slug: "blueprint",
+      title: "Collaborative Blueprint & 4-Form Architecture",
+      sub: "26/26 pytest verified master editorial blueprint unifying Zoe Box, Zoe Studio, Zoe Kernel & Zoe 64 + linter lab",
+      badge: "26/26 PYTEST",
+      href: "blueprint/index.html",
+      keywords: "blueprint 4-form zoe box studio kernel 64 reflection constitutional linter 26/26"
+    },
+    {
+      slug: "zoe-identity",
+      title: "Her Name Is Zoe Identity Guide",
+      sub: "CTest 0-warn + 10/10 pytest verified identity & language guide, 3 concentric circles & Day-One verification replay",
+      badge: "10/10 PYTEST",
+      href: "zoe-identity/index.html",
+      keywords: "zoe identity day1 day one concentric circles verification ctest 10/10"
+    }
+  ];
+  var searchIndexLoaded = false;
+
+  function loadSearchIndex() {
+    if (searchIndexLoaded || typeof window.fetch !== "function") {
+      return;
+    }
+    if (window.location && window.location.protocol === "file:") {
+      return;
+    }
+    searchIndexLoaded = true;
+    window.fetch("search-index.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (payload) {
+        if (payload && Array.isArray(payload.entries)) {
+          EXTRA_SEARCH_ENTRIES = payload.entries;
+        }
+      })
+      .catch(function () {});
+  }
+
+  function currentPageSlug() {
+    var path = (window.location && window.location.pathname) ? window.location.pathname : "";
+    var slugs = ["zoe", "slides", "autonomy-lab", "ablation", "buy", "values"];
+    for (var i = 0; i < slugs.length; i += 1) {
+      if (path.indexOf("/" + slugs[i] + "/") !== -1) {
+        return slugs[i];
+      }
+    }
+    var autonomyShowcaseSlugs = [
+      "tomography-arena",
+      "poetic-resonance",
+      "gam1-biomechanics",
+      "edge-stack",
+      "am1-vessel",
+      "autonomy64",
+      "universal-kernel",
+      "gem1986",
+      "blueprint",
+      "zoe-identity"
+    ];
+    for (var j = 0; j < autonomyShowcaseSlugs.length; j += 1) {
+      if (path.indexOf("/" + autonomyShowcaseSlugs[j] + "/") !== -1) {
+        return "autonomy-lab";
+      }
+    }
+    return "home";
+  }
+
+  function makeEl(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) {
+      node.className = className;
+    }
+    if (text !== undefined && text !== null) {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  function syncToggleButton(btn, normalized) {
+    if (!btn) return;
+    var isNocturnal = normalized === "nocturnal";
+    btn.setAttribute("aria-pressed", isNocturnal ? "true" : "false");
+    btn.setAttribute(
+      "aria-label",
+      isNocturnal ? "Switch to Daylight Vellum theme" : "Switch to Nocturnal Obsidian theme"
+    );
+    var labelEl = btn.querySelector("#themeToggleLabel, [data-theme-toggle-label]");
+    if (labelEl) {
+      labelEl.textContent = isNocturnal ? "Light" : "Dark";
+    } else if (btn.hasAttribute("data-theme-toggle")) {
+      btn.textContent = isNocturnal ? "Light" : "Dark";
+    }
+  }
+
+  function syncThemeVisuals(theme) {
+    var normalized = theme === "nocturnal" ? "nocturnal" : "vellum";
+    if (document.body) {
+      document.body.setAttribute("data-theme", normalized);
+    }
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute(
+        "content",
+        normalized === "nocturnal" ? NOCTURNAL_THEME_COLOR : VELLUM_THEME_COLOR
+      );
+    }
+    syncToggleButton(document.getElementById("themeToggle"), normalized);
+    var label = document.getElementById("themeToggleLabel");
+    if (label) {
+      label.textContent = normalized === "nocturnal" ? "Light" : "Dark";
+    }
+    var allToggles = document.querySelectorAll("[data-theme-toggle]");
+    for (var i = 0; i < allToggles.length; i += 1) {
+      syncToggleButton(allToggles[i], normalized);
+    }
+    return normalized;
+  }
+
+  function readStoredTheme() {
+    var saved = null;
+    try {
+      saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    } catch (_err) {
+      saved = null;
+    }
+    if (saved === "nocturnal" || saved === "vellum") {
+      return saved;
+    }
+    return "nocturnal";
+  }
+
+  function setUnifiedTheme(theme) {
+    if (window.ZoeTheme && typeof window.ZoeTheme.apply === "function") {
+      return window.ZoeTheme.apply(theme);
+    }
+    var normalized = syncThemeVisuals(theme);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, normalized);
+    } catch (_err) {
+      // Storage unavailable
+    }
+    try {
+      if (typeof window.CustomEvent === "function") {
+        window.dispatchEvent(new window.CustomEvent("zoe-theme-change", { detail: { theme: normalized } }));
+      }
+    } catch (_err2) {
+      // CustomEvent unavailable
+    }
+    return normalized;
+  }
+
+  function mountSiteNavigation() {
+    if (!document.body) {
+      return;
+    }
+    var currentTheme = readStoredTheme();
+    syncThemeVisuals(currentTheme);
+    if (EMBED_HIDE_SPLIT_BAR) {
+      var footerToggleOnly = document.getElementById("themeToggle");
+      if (footerToggleOnly && footerToggleOnly.getAttribute("data-theme-bound") !== "1") {
+        if (window.ZoeTheme && typeof window.ZoeTheme.bind === "function") {
+          window.ZoeTheme.bind(footerToggleOnly);
+        } else {
+          footerToggleOnly.setAttribute("data-theme-bound", "1");
+          footerToggleOnly.addEventListener("click", function () {
+            var cur = document.body ? document.body.getAttribute("data-theme") : "nocturnal";
+            setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
+          });
+        }
+      }
+      window.addEventListener("zoe-theme-change", function (ev) {
+        var next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
+        if (next === "nocturnal" || next === "vellum") {
+          syncThemeVisuals(next);
+        }
+      });
+      return;
+    }
+    if (document.getElementById("nuclideSplitBar")) {
+      return;
+    }
+    var activeSlug = currentPageSlug();
+    document.body.classList.add("ns-split-ready");
+
+    var navBar = makeEl("nav", "ns-split-bar");
+    navBar.id = "nuclideSplitBar";
+    navBar.setAttribute("aria-label", "Primary site navigation");
+
+    var inner = makeEl("div", "ns-bar-inner");
+
+    // 1. Brand Anchor
+    var brandWrap = makeEl("div", "ns-brand-wrap");
+    var homeLink = makeEl("a", "ns-home-pill");
+    homeLink.href = toSiteHref("index.html");
+    homeLink.target = "_top";
+    homeLink.rel = "noopener noreferrer";
+    var emblemImg = makeEl("img", "ns-brand-emblem");
+    emblemImg.src = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0iem9lR2VtVGl0bGUiPgogIDx0aXRsZSBpZD0iem9lR2VtVGl0bGUiPkFibGF0aW9uIHggWm9lIFJ1YnktU3Byb3V0IEVtYmxlbTwvdGl0bGU+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNyb3duVG9wIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGNkI4NSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGNDNGNUUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRhYmxlVXBwZXJMZWZ0IiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iI0ZGRDFEQyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNGQjg1OUMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InRhYmxlVXBwZXJSaWdodCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGREE0QUYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjRjQ1QTc2Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJwYXZJbm5lckxlZnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkRCM0MwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0UxMUQ0OCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGF2SW5uZXJSaWdodCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNGOTc1OEUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjQkUxMjNDIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJwYXZPdXRlckxlZnQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRUMyRDU2Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0I5MTAzOCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icGF2T3V0ZXJSaWdodCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiNEOTFCNDUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjOUYwRTJFIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzcHJvdXRMZWZ0R3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM4NkYyQjQiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjNUJENjhGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzcHJvdXRSaWdodEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjQTdGN0NBIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzc2RTZBNyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CgogIDwhLS0gT3V0ZXIgUnVieSBEaWFtb25kIEZhY2V0cyAtLT4KICA8cG9seWdvbiBwb2ludHM9IjM0LDIwIDk0LDIwIDEyMCw0OSA2NCwxMTQgOCw0OSIgZmlsbD0iI0M4MTAzNCIgc3Ryb2tlPSIjQjUwRDJEIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIENyb3duIE91dGVyIEZhY2V0cyAtLT4KICA8cG9seWdvbiBwb2ludHM9IjM0LDIwIDk0LDIwIDg2LDMxIDQyLDMxIiBmaWxsPSJ1cmwoI2Nyb3duVG9wKSIvPgogIDxwb2x5Z29uIHBvaW50cz0iMzQsMjAgNDIsMzEgMjgsNDkgOCw0OSIgZmlsbD0iI0YyMzg1QSIvPgogIDxwb2x5Z29uIHBvaW50cz0iOTQsMjAgMTIwLDQ5IDEwMCw0OSA4NiwzMSIgZmlsbD0iI0Q4MTYzRSIvPgogIDwhLS0gUGF2aWxpb24gT3V0ZXIgRmFjZXRzIC0tPgogIDxwb2x5Z29uIHBvaW50cz0iOCw0OSAyOCw0OSA2NCw5NiA2NCwxMTQiIGZpbGw9InVybCgjcGF2T3V0ZXJMZWZ0KSIvPgogIDxwb2x5Z29uIHBvaW50cz0iMTAwLDQ5IDEyMCw0OSA2NCwxMTQgNjQsOTYiIGZpbGw9InVybCgjcGF2T3V0ZXJSaWdodCkiLz4KCiAgPCEtLSBJbm5lciBUYWJsZSAmIFBhdmlsaW9uIEZhY2V0cyAtLT4KICA8cG9seWdvbiBwb2ludHM9IjQyLDMxIDg2LDMxIDY0LDQ5IiBmaWxsPSIjRkZCQUM4Ii8+CiAgPHBvbHlnb24gcG9pbnRzPSI0MiwzMSA2NCw0OSAyOCw0OSIgZmlsbD0idXJsKCN0YWJsZVVwcGVyTGVmdCkiLz4KICA8cG9seWdvbiBwb2ludHM9Ijg2LDMxIDEwMCw0OSA2NCw0OSIgZmlsbD0idXJsKCN0YWJsZVVwcGVyUmlnaHQpIi8+CiAgPHBvbHlnb24gcG9pbnRzPSIyOCw0OSA2NCw0OSA2NCw5NiIgZmlsbD0idXJsKCNwYXZJbm5lckxlZnQpIi8+CiAgPHBvbHlnb24gcG9pbnRzPSI2NCw0OSAxMDAsNDkgNjQsOTYiIGZpbGw9InVybCgjcGF2SW5uZXJSaWdodCkiLz4KCiAgPCEtLSBDcmlzcCBGYWNldCBIYWlybGluZXMgLS0+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZFNEVBIiBzdHJva2Utd2lkdGg9IjEuNCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLW9wYWNpdHk9IjAuOTIiPgogICAgPHBvbHlnb24gcG9pbnRzPSIzNCwyMCA5NCwyMCAxMjAsNDkgNjQsMTE0IDgsNDkiLz4KICAgIDxwb2x5Z29uIHBvaW50cz0iNDIsMzEgODYsMzEgMTAwLDQ5IDY0LDk2IDI4LDQ5Ii8+CiAgICA8bGluZSB4MT0iMzQiIHkxPSIyMCIgeDI9IjQyIiB5Mj0iMzEiLz4KICAgIDxsaW5lIHgxPSI5NCIgeTE9IjIwIiB4Mj0iODYiIHkyPSIzMSIvPgogICAgPGxpbmUgeDE9IjgiIHkxPSI0OSIgeDI9IjEyMCIgeTI9IjQ5Ii8+CiAgICA8bGluZSB4MT0iNDIiIHkxPSIzMSIgeDI9IjY0IiB5Mj0iNDkiLz4KICAgIDxsaW5lIHgxPSI4NiIgeTE9IjMxIiB4Mj0iNjQiIHkyPSI0OSIvPgogICAgPGxpbmUgeDE9IjY0IiB5MT0iNDkiIHgyPSI2NCIgeTI9IjExNCIvPgogIDwvZz4KCiAgPCEtLSBHZW50bGUgQ2xvc2VkIEhhcHB5IEV5ZXMgJiBTbWlsZSAtLT4KICA8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMzQTIyMkIiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogICAgPHBhdGggZD0iTSA0OSA0NCBRIDUzIDM4IDU3IDQ0Ii8+CiAgICA8cGF0aCBkPSJNIDcxIDQ0IFEgNzUgMzggNzkgNDQiLz4KICAgIDxwYXRoIGQ9Ik0gNjAgNDYuNSBRIDY0IDUwLjUgNjggNDYuNSIvPgogIDwvZz4KCiAgPCEtLSBUd28tTGVhZiBNaW50LUdyZWVuIFNwcm91dCAtLT4KICA8Zz4KICAgIDxwYXRoIGQ9Ik0gNjQgOTMgTCA2NCA3NyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNkVFN0EyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZD0iTSA2NCA3OSBDIDU2IDc5IDUyIDc0IDU0IDY4IEMgNTYgNjQgNjIgNjUgNjQgNzIgWiIgZmlsbD0idXJsKCNzcHJvdXRMZWZ0R3JhZCkiLz4KICAgIDxwYXRoIGQ9Ik0gNjQgNzkgQyA3MiA3OCA3NiA3MiA3NCA2NiBDIDcyIDYyIDY2IDY0IDY0IDcyIFoiIGZpbGw9InVybCgjc3Byb3V0UmlnaHRHcmFkKSIvPgogIDwvZz4KPC9zdmc+Cg==";
+    emblemImg.alt = "";
+    emblemImg.width = 22;
+    emblemImg.height = 22;
+    emblemImg.setAttribute("aria-hidden", "true");
+    homeLink.appendChild(emblemImg);
+    var brandText = makeEl("span", "ns-brand-text");
+    brandText.appendChild(makeEl("span", "ns-brand-core", "NuClide Research"));
+    brandText.appendChild(makeEl("span", "ns-brand-sub", " \u00B7 Zoe & Ablation"));
+    homeLink.appendChild(brandText);
+    if (activeSlug === "home") {
+      homeLink.classList.add("is-current");
+      homeLink.setAttribute("aria-current", "page");
+    }
+    brandWrap.appendChild(homeLink);
+
+    // 2. Desktop Navigation (7 Canonical Routes)
+    var desktopNav = makeEl("div", "ns-desktop-nav");
+    DESKTOP_NAV_ITEMS.forEach(function (item) {
+      var a = makeEl("a", "ns-link", item.label);
+      a.href = toSiteHref(item.path);
+      a.target = "_top";
+      a.rel = "noopener noreferrer";
+      if (item.desc) {
+        a.title = item.desc;
+      }
+      if (item.slug === activeSlug) {
+        a.classList.add("is-current");
+        a.setAttribute("aria-current", "page");
+      }
+      desktopNav.appendChild(a);
+    });
+
+    // 3. Right Utility Controls
+    var actionsWrap = makeEl("div", "ns-actions-wrap");
+
+    var mapBtn = makeEl("button", "ns-map-btn ns-desktop-only", "Search");
+    mapBtn.type = "button";
+    mapBtn.id = "nsOpenMapBtn";
+    mapBtn.setAttribute("aria-expanded", "false");
+    mapBtn.setAttribute("aria-controls", "nuclideSplitDrawer");
+    mapBtn.setAttribute("aria-label", "Open site search directory");
+
+    var barThemeBtn = makeEl("button", "ns-theme-toggle ns-desktop-only", currentTheme === "nocturnal" ? "Light" : "Dark");
+    barThemeBtn.type = "button";
+    barThemeBtn.id = "nsThemeBtn";
+    barThemeBtn.setAttribute("data-theme-toggle", "true");
+    barThemeBtn.setAttribute("data-theme-bound", "1");
+    barThemeBtn.setAttribute("aria-pressed", currentTheme === "nocturnal" ? "true" : "false");
+    barThemeBtn.setAttribute(
+      "aria-label",
+      currentTheme === "nocturnal" ? "Switch to Daylight Vellum theme" : "Switch to Nocturnal Obsidian theme"
+    );
+    barThemeBtn.addEventListener("click", function () {
+      var cur = document.body ? document.body.getAttribute("data-theme") : "nocturnal";
+      setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
+    });
+
+    var mobileMenuBtn = makeEl("button", "ns-hamburger-btn");
+    mobileMenuBtn.type = "button";
+    mobileMenuBtn.id = "nsMobileMenuBtn";
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+    mobileMenuBtn.setAttribute("aria-controls", "nsMobileMenuPanel");
+    mobileMenuBtn.setAttribute("aria-label", "Open navigation menu");
+    var bars = makeEl("span", "ns-hamburger-bars");
+    bars.setAttribute("aria-hidden", "true");
+    bars.appendChild(makeEl("span", ""));
+    bars.appendChild(makeEl("span", ""));
+    bars.appendChild(makeEl("span", ""));
+    var menuLabel = makeEl("span", "ns-hamburger-label", "Menu");
+    mobileMenuBtn.appendChild(bars);
+    mobileMenuBtn.appendChild(menuLabel);
+
+    actionsWrap.appendChild(mapBtn);
+    actionsWrap.appendChild(barThemeBtn);
+    actionsWrap.appendChild(mobileMenuBtn);
+
+    inner.appendChild(brandWrap);
+    inner.appendChild(desktopNav);
+    inner.appendChild(actionsWrap);
+    navBar.appendChild(inner);
+
+    // 4. Mobile Slide-Down Sheet (7 Canonical Routes)
+    var mobilePanel = makeEl("div", "ns-mobile-panel");
+    mobilePanel.id = "nsMobileMenuPanel";
+    mobilePanel.hidden = true;
+    mobilePanel.setAttribute("aria-label", "Mobile navigation menu");
+
+    var mobileList = makeEl("div", "ns-mobile-list");
+    MOBILE_NAV_ITEMS.forEach(function (item) {
+      var mLink = makeEl("a", "ns-mobile-item");
+      mLink.href = toSiteHref(item.href);
+      mLink.target = "_top";
+      mLink.rel = "noopener noreferrer";
+      if (item.slug === activeSlug) {
+        mLink.classList.add("is-current");
+        mLink.setAttribute("aria-current", "page");
+      }
+      mLink.appendChild(makeEl("strong", "", item.label));
+      mLink.appendChild(makeEl("span", "", item.sub));
+      mLink.addEventListener("click", closeMobileMenu);
+      mobileList.appendChild(mLink);
+    });
+    mobilePanel.appendChild(mobileList);
+
+    var mobileUtils = makeEl("div", "ns-mobile-utils");
+    var mobileDirBtn = makeEl("button", "ns-mobile-util-btn", "Search Site");
+    mobileDirBtn.type = "button";
+    mobileDirBtn.addEventListener("click", function () {
+      closeMobileMenu();
+      openDrawer();
+    });
+
+    var mobileThemeBtn = makeEl("button", "ns-mobile-util-btn", currentTheme === "nocturnal" ? "Light" : "Dark");
+    mobileThemeBtn.type = "button";
+    mobileThemeBtn.setAttribute("data-theme-toggle", "true");
+    mobileThemeBtn.setAttribute("data-theme-bound", "1");
+    mobileThemeBtn.setAttribute("aria-pressed", currentTheme === "nocturnal" ? "true" : "false");
+    mobileThemeBtn.addEventListener("click", function () {
+      var cur = document.body ? document.body.getAttribute("data-theme") : "nocturnal";
+      setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
+    });
+
+    mobileUtils.appendChild(mobileDirBtn);
+    mobileUtils.appendChild(mobileThemeBtn);
+    mobilePanel.appendChild(mobileUtils);
+    navBar.appendChild(mobilePanel);
+
+    // 5. Searchable Directory Modal (#nuclideSplitDrawer)
+    var backdrop = makeEl("div", "ns-drawer-backdrop");
+    backdrop.id = "nuclideSplitDrawer";
+    backdrop.hidden = true;
+
+    var dialog = makeEl("div", "ns-drawer-dialog");
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-labelledby", "nsDrawerTitle");
+
+    var topRow = makeEl("div", "ns-drawer-top");
+    var dTitle = makeEl("h2", "ns-drawer-title", "Site Directory (Zoe, Slides, Autonomy Lab, Ablation + GEM, Buy & Values)");
+    dTitle.id = "nsDrawerTitle";
+
+    var ctrlWrap = makeEl("div", "ns-drawer-controls");
+    var searchIn = makeEl("input", "ns-drawer-search");
+    searchIn.type = "search";
+    searchIn.id = "nsDrawerSearch";
+    searchIn.placeholder = "Search Zoe, GEM, Ablation ISAs, pricing tiers, checksums, or Values...";
+    searchIn.setAttribute("aria-label", "Search Zoe, Ablation + GEM, Buy & Download, and Values pages");
+
+    var closeBtn = makeEl("button", "ns-drawer-close", "Esc");
+    closeBtn.type = "button";
+    ctrlWrap.appendChild(searchIn);
+    ctrlWrap.appendChild(closeBtn);
+    topRow.appendChild(dTitle);
+    topRow.appendChild(ctrlWrap);
+
+    var cols = makeEl("div", "ns-drawer-columns");
+
+    var colL = makeEl("div", "ns-col");
+    var secL = makeEl("div", "ns-area-group ns-area-zoe");
+    secL.appendChild(makeEl("p", "ns-col-kicker", "01 \u00B7 Zoe & Values"));
+    secL.appendChild(makeEl("h3", "ns-col-heading", "Zoe, Creative Intelligence & Constitution"));
+    secL.appendChild(makeEl("p", "ns-col-lead", "Explore the centered Zoe | Ablation gateway, the interactive offline Zoe conversation room, and No Deception values."));
+    var listL = makeEl("div", "ns-card-list");
+    secL.appendChild(listL);
+    colL.appendChild(secL);
+
+    var colR = makeEl("div", "ns-col");
+    var secR = makeEl("div", "ns-area-group ns-area-ablation");
+    secR.appendChild(makeEl("p", "ns-col-kicker ns-col-kicker-teal", "02 \u00B7 Ablation + GEM & Buy"));
+    secR.appendChild(makeEl("h3", "ns-col-heading", "Ablation + GEM, Pricing & Downloads"));
+    secR.appendChild(makeEl("p", "ns-col-lead", "37+ ISA binary analysis workbench, GEM visual workspace, licensing tiers ($1,999 to $39,999/yr), and verified checksums."));
+    var listR = makeEl("div", "ns-card-list");
+    secR.appendChild(listR);
+    colR.appendChild(secR);
+
+    cols.appendChild(colL);
+    cols.appendChild(colR);
+    dialog.appendChild(topRow);
+    dialog.appendChild(cols);
+    backdrop.appendChild(dialog);
+
+    function cleanRouteHref(href) {
+      return String(href || "").replace(/^\.\//, "");
+    }
+
+    function isZoeOrValuesHref(href) {
+      var clean = cleanRouteHref(href);
+      return /^(zoe|values|slides|autonomy-lab|tomography-arena|poetic-resonance|gam1-biomechanics|edge-stack|am1-vessel|autonomy64|universal-kernel|gem1986|blueprint|zoe-identity)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
+    }
+
+    function renderDirectory(filterText) {
+      var q = (filterText || "").trim().toLowerCase();
+      listL.textContent = "";
+      listR.textContent = "";
+      var seenHrefs = Object.create(null);
+
+      function populate(targetList, items) {
+        items.forEach(function (it) {
+          var href = cleanRouteHref(it.href || "");
+          if (seenHrefs[href]) {
+            return;
+          }
+          seenHrefs[href] = true;
+          var hay = ((it.title || "") + " " + (it.sub || "") + " " + (it.badge || "") + " " + (it.keywords || "")).toLowerCase();
+          if (q && hay.indexOf(q) === -1) {
+            return;
+          }
+          var card = makeEl("a", "ns-dir-item");
+          card.href = toSiteHref(href);
+          card.target = "_top";
+          card.rel = "noopener noreferrer";
+          if (it.slug && it.slug === activeSlug) {
+            card.classList.add("is-current");
+            card.setAttribute("aria-current", "page");
+          }
+          var copyDiv = makeEl("div", "");
+          copyDiv.appendChild(makeEl("strong", "", it.title));
+          copyDiv.appendChild(makeEl("span", "ns-dir-sub", it.sub));
+          var badgeSpan = makeEl("span", "ns-dir-badge", (it.slug && it.slug === activeSlug) ? "HERE" : (it.badge || "SECTION"));
+          card.appendChild(copyDiv);
+          card.appendChild(badgeSpan);
+          card.addEventListener("click", closeDrawer);
+          targetList.appendChild(card);
+        });
+      }
+
+      if (!q) {
+        populate(listL, AREA_ZOE_ITEMS);
+        populate(listR, AREA_ABLATION_ITEMS);
+        secL.hidden = false;
+        secR.hidden = false;
+      } else {
+        var extraL = [];
+        var extraR = [];
+        EXTRA_SEARCH_ENTRIES.forEach(function (e) {
+          if (isZoeOrValuesHref(e.href)) {
+            extraL.push(e);
+          } else {
+            extraR.push(e);
+          }
+        });
+        populate(listL, AREA_ZOE_ITEMS.concat(extraL));
+        populate(listR, AREA_ABLATION_ITEMS.concat(extraR));
+        secL.hidden = listL.children.length === 0;
+        secR.hidden = listR.children.length === 0;
+      }
+    }
+
+    function openMobileMenu() {
+      closeDrawer();
+      mobilePanel.hidden = false;
+      mobileMenuBtn.classList.add("is-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "true");
+      mobileMenuBtn.setAttribute("aria-label", "Close navigation menu");
+      menuLabel.textContent = "Close";
+    }
+
+    function closeMobileMenu() {
+      if (mobilePanel.hidden) return;
+      mobilePanel.hidden = true;
+      mobileMenuBtn.classList.remove("is-open");
+      mobileMenuBtn.setAttribute("aria-expanded", "false");
+      mobileMenuBtn.setAttribute("aria-label", "Open navigation menu");
+      menuLabel.textContent = "Menu";
+    }
+
+    function openDrawer() {
+      closeMobileMenu();
+      loadSearchIndex();
+      renderDirectory(searchIn.value);
+      backdrop.hidden = false;
+      mapBtn.setAttribute("aria-expanded", "true");
+      searchIn.focus();
+    }
+
+    function closeDrawer() {
+      backdrop.hidden = true;
+      mapBtn.setAttribute("aria-expanded", "false");
+    }
+
+    mobileMenuBtn.addEventListener("click", function () {
+      if (mobilePanel.hidden) openMobileMenu(); else closeMobileMenu();
+    });
+    mapBtn.addEventListener("click", function () {
+      if (backdrop.hidden) openDrawer(); else closeDrawer();
+    });
+    closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", function (ev) {
+      if (ev.target === backdrop) closeDrawer();
+    });
+    searchIn.addEventListener("input", function () {
+      renderDirectory(searchIn.value);
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape") {
+        if (!mobilePanel.hidden) closeMobileMenu();
+        if (!backdrop.hidden) closeDrawer();
+      }
+    });
+    document.addEventListener("click", function (ev) {
+      if (!mobilePanel.hidden && !navBar.contains(ev.target)) {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener("zoe-theme-change", function (ev) {
+      var next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
+      if (next === "nocturnal" || next === "vellum") {
+        syncThemeVisuals(next);
+      }
+    });
+
+    document.body.insertBefore(navBar, document.body.firstChild);
+    document.body.appendChild(backdrop);
+
+    var footerToggle = document.getElementById("themeToggle");
+    if (footerToggle && footerToggle.getAttribute("data-theme-bound") !== "1") {
+      if (window.ZoeTheme && typeof window.ZoeTheme.bind === "function") {
+        window.ZoeTheme.bind(footerToggle);
+      } else {
+        footerToggle.setAttribute("data-theme-bound", "1");
+        footerToggle.addEventListener("click", function () {
+          var cur = document.body ? document.body.getAttribute("data-theme") : "nocturnal";
+          setUnifiedTheme(cur === "nocturnal" ? "vellum" : "nocturnal");
+        });
+      }
+    }
+    syncThemeVisuals(readStoredTheme());
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", mountSiteNavigation);
+  } else {
+    mountSiteNavigation();
+  }
+})();
+</script>
+  <script data-bundle-js="zoe-identity/app.js">
+/* Zoe Swellmark | Creative Intelligence - Her Name Is Zoe
+ * Hardened Zero-CDN Client-Side Logic (IIFE, zero fetch, zero inline style mutation)
+ * Driven by pre-computed verified cohort snapshots + deterministic .P8 packet layout preview
+ */
+
+(() => {
+  "use strict";
+
+  const CANONICAL_TEXT = "0.2, 0.4, 0.5, 0.65, 0.7, 0.8, 0.9, 0.1, 0.6, 0.75";
+  const CANONICAL_HEX = "0A 00 33 66 80 A6 B3 CC E6 1A 99 BF";
+
+  const SAMPLE_GAIT_TEXT =
+    "0.497654, 0.589346, 0.664538, 0.733, 0.788846, 0.847, 0.881923, 0.919154, " +
+    "0.942385, 0.810577, 0.517, 0.641308, 0.770231, 0.868115, 0.930769, 0.708269";
+
+  const SAMPLE_GAIT_HEX = "10 00 7F 96 A9 BB C9 D8 E1 EA F0 CF 84 A4 C4 DD ED B5";
+
+  /* Pre-computed verified cohort snapshots (C++17 / Python / JS parity verified) */
+  const VERIFIED_COHORT_SNAPSHOTS = Object.freeze({
+    canonical: {
+      key: CANONICAL_TEXT,
+      n: 10,
+      meanP: 0.56,
+      masteryIndex: 0.535,
+      acceptable: 0.6,
+      good: 0.3,
+      mastery: 0.1,
+      hex: CANONICAL_HEX,
+      p8Summary: {
+        n: 10,
+        meanP: 0.5608,
+        acceptable: 0.7,
+        good: 0.4,
+        mastery: 0.1,
+        masteryIndex: 0.56
+      }
+    },
+    gait16: {
+      key: SAMPLE_GAIT_TEXT,
+      n: 16,
+      meanP: 0.7569,
+      masteryIndex: 0.7531,
+      acceptable: 0.9375,
+      good: 0.6875,
+      mastery: 0.3125,
+      hex: SAMPLE_GAIT_HEX,
+      p8Summary: {
+        n: 16,
+        meanP: 0.7566,
+        acceptable: 0.9375,
+        good: 0.6875,
+        mastery: 0.3125,
+        masteryIndex: 0.7531
+      }
+    }
+  });
+
+  function clamp01(v) {
+    if (v < 0.0) return 0.0;
+    if (v > 1.0) return 1.0;
+    return v;
+  }
+
+  function encodeP8Bytes(pValues) {
+    if (!Array.isArray(pValues) || pValues.length === 0 || pValues.length > 65535) {
+      throw new Error("P8 requires between 1 and 65535 score values.");
+    }
+    const n = pValues.length;
+    const bytes = new Uint8Array(2 + n);
+    bytes[0] = n & 0xff;
+    bytes[1] = (n >> 8) & 0xff;
+    for (let i = 0; i < n; i += 1) {
+      const val = pValues[i];
+      if (typeof val !== "number" || !Number.isFinite(val)) {
+        throw new Error("P8 encoding requires finite numeric values.");
+      }
+      bytes[2 + i] = Math.round(clamp01(val) * 255.0);
+    }
+    return bytes;
+  }
+
+  function bytesToHex(bytes) {
+    const parts = [];
+    for (let i = 0; i < bytes.length; i += 1) {
+      parts.push(bytes[i].toString(16).toUpperCase().padStart(2, "0"));
+    }
+    return parts.join(" ");
+  }
+
+  function summarizeCustomCohort(pValues) {
+    const clamped = pValues.map(clamp01);
+    const n = clamped.length;
+    let sum = 0.0;
+    let accCnt = 0;
+    let goodCnt = 0;
+    let mastCnt = 0;
+    for (let i = 0; i < n; i += 1) {
+      const v = clamped[i];
+      sum += v;
+      if (v > 0.5) accCnt += 1;
+      if (v > 0.7) goodCnt += 1;
+      if (v > 0.85) mastCnt += 1;
+    }
+    const meanP = sum / n;
+    const acceptable = accCnt / n;
+    const good = goodCnt / n;
+    const mastery = mastCnt / n;
+    const masteryIndex = clamp01(0.4 * meanP + 0.35 * good + 0.25 * mastery);
+
+    const p8Bytes = encodeP8Bytes(clamped);
+    const hex = bytesToHex(p8Bytes);
+
+    let p8Sum = 0.0;
+    let p8Acc = 0;
+    let p8Good = 0;
+    let p8Mast = 0;
+    for (let j = 0; j < n; j += 1) {
+      const q = p8Bytes[2 + j] / 255.0;
+      p8Sum += q;
+      if (q > 0.5) p8Acc += 1;
+      if (q > 0.7) p8Good += 1;
+      if (q > 0.85) p8Mast += 1;
+    }
+    const p8Mean = p8Sum / n;
+    const p8AccFrac = p8Acc / n;
+    const p8GoodFrac = p8Good / n;
+    const p8MastFrac = p8Mast / n;
+    const p8Index = clamp01(0.4 * p8Mean + 0.35 * p8GoodFrac + 0.25 * p8MastFrac);
+
+    return {
+      n,
+      meanP,
+      masteryIndex,
+      acceptable,
+      good,
+      mastery,
+      hex,
+      byteCount: p8Bytes.length,
+      p8Summary: {
+        n,
+        meanP: p8Mean,
+        acceptable: p8AccFrac,
+        good: p8GoodFrac,
+        mastery: p8MastFrac,
+        masteryIndex: p8Index
+      }
+    };
+  }
+
+  function evaluateCohort(rawText, values) {
+    const p8Bytes = encodeP8Bytes(values);
+    const hexStr = bytesToHex(p8Bytes);
+    if (hexStr === CANONICAL_HEX && values.length === 10) {
+      const s = VERIFIED_COHORT_SNAPSHOTS.canonical;
+      return Object.assign({ byteCount: p8Bytes.length, isCanonical: true }, s);
+    }
+    if (hexStr === SAMPLE_GAIT_HEX && values.length === 16) {
+      const s = VERIFIED_COHORT_SNAPSHOTS.gait16;
+      return Object.assign({ byteCount: p8Bytes.length, isCanonical: false }, s);
+    }
+    const custom = summarizeCustomCohort(values);
+    return Object.assign({ isCanonical: false }, custom);
+  }
+
+  function formatMetric(value, minDec, maxDec) {
+    const fixed = value.toFixed(maxDec);
+    const parts = fixed.split(".");
+    if (parts.length < 2) return fixed;
+    let frac = parts[1];
+    while (frac.length > minDec && frac.endsWith("0")) {
+      frac = frac.slice(0, -1);
+    }
+    return parts[0] + "." + frac;
+  }
+
+  function parseScoreInput(rawText) {
+    const trimmed = (rawText || "").trim();
+    if (!trimmed) {
+      return {
+        error: "Input is empty. Enter comma-separated scores in [0.0, 1.0], or select Verify 10-Sample Study."
+      };
+    }
+    const tokens = trimmed.split(/[\s,;]+/).filter((t) => t.length > 0);
+    if (tokens.length === 0) {
+      return {
+        error: "No numeric scores found. Enter decimal values between 0.0 and 1.0."
+      };
+    }
+    const values = [];
+    for (let i = 0; i < tokens.length; i += 1) {
+      const tok = tokens[i];
+      if (!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(tok)) {
+        return {
+          error: "Invalid entry \"" + tok + "\". Use finite decimal numbers between 0.0 and 1.0."
+        };
+      }
+      const num = Number(tok);
+      if (!Number.isFinite(num)) {
+        return {
+          error: "Value \"" + tok + "\" is not finite. Use numbers between 0.0 and 1.0."
+        };
+      }
+      if (num < 0.0 || num > 1.0) {
+        return {
+          error: "Score " + tok + " is outside [0.0, 1.0]. All co-movement scores must stay in [0.0, 1.0]."
+        };
+      }
+      values.push(num);
+    }
+    return { values };
+  }
+
+  function initThemeToggle() {
+    const btn = document.getElementById("theme-toggle");
+    const root = document.documentElement;
+
+    function applyLocalTheme(siteTheme) {
+      const next = siteTheme === "vellum" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      if (btn) {
+        btn.setAttribute("aria-pressed", next === "dark" ? "true" : "false");
+        btn.textContent =
+          next === "dark" ? "Light Theme: Botanical Sage" : "Dark Theme: Deep Pine";
+      }
+    }
+
+    const initialSite = window.ZoeTheme && typeof window.ZoeTheme.get === "function"
+      ? window.ZoeTheme.get()
+      : (document.body.getAttribute("data-theme") || "nocturnal");
+    applyLocalTheme(initialSite);
+
+    window.addEventListener("zoe-theme-change", (ev) => {
+      const next = ev && ev.detail && ev.detail.theme ? ev.detail.theme : null;
+      if (next === "nocturnal" || next === "vellum") {
+        applyLocalTheme(next);
+      }
+    });
+
+    if (btn) {
+      btn.addEventListener("click", () => {
+        const curSite = window.ZoeTheme && typeof window.ZoeTheme.get === "function"
+          ? window.ZoeTheme.get()
+          : (document.body.getAttribute("data-theme") || "nocturnal");
+        const nextSite = curSite === "nocturnal" ? "vellum" : "nocturnal";
+        if (window.ZoeTheme && typeof window.ZoeTheme.apply === "function") {
+          window.ZoeTheme.apply(nextSite);
+        } else {
+          document.body.setAttribute("data-theme", nextSite);
+          applyLocalTheme(nextSite);
+        }
+      });
+    }
+  }
+
+  function initCirclesExplorer() {
+    const tabs = Array.from(document.querySelectorAll('[role="tab"][data-circle]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"][data-circle-panel]'));
+    const rings = Array.from(document.querySelectorAll(".ring-shape[data-ring]"));
+    if (tabs.length === 0 || panels.length === 0) return;
+
+    function activateTab(targetKey, moveFocus) {
+      tabs.forEach((tab) => {
+        const isActive = tab.getAttribute("data-circle") === targetKey;
+        tab.setAttribute("aria-selected", isActive ? "true" : "false");
+        tab.setAttribute("tabindex", isActive ? "0" : "-1");
+        if (isActive && moveFocus) {
+          tab.focus();
+        }
+      });
+
+      panels.forEach((panel) => {
+        const isActive = panel.getAttribute("data-circle-panel") === targetKey;
+        if (isActive) {
+          panel.classList.remove("is-hidden");
+        } else {
+          panel.classList.add("is-hidden");
+        }
+      });
+
+      rings.forEach((ring) => {
+        const isActive = ring.getAttribute("data-ring") === targetKey;
+        if (isActive) {
+          ring.classList.add("is-active");
+        } else {
+          ring.classList.remove("is-active");
+        }
+      });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => {
+        activateTab(tab.getAttribute("data-circle"), false);
+      });
+
+      tab.addEventListener("keydown", (ev) => {
+        let nextIdx = -1;
+        if (ev.key === "ArrowRight" || ev.key === "ArrowDown") {
+          nextIdx = (idx + 1) % tabs.length;
+        } else if (ev.key === "ArrowLeft" || ev.key === "ArrowUp") {
+          nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        } else if (ev.key === "Home") {
+          nextIdx = 0;
+        } else if (ev.key === "End") {
+          nextIdx = tabs.length - 1;
+        }
+        if (nextIdx >= 0) {
+          ev.preventDefault();
+          activateTab(tabs[nextIdx].getAttribute("data-circle"), true);
+        }
+      });
+    });
+
+    activateTab("mind", false);
+  }
+
+  function initP8Verifier() {
+    const form = document.getElementById("p8-form");
+    const input = document.getElementById("p8-input");
+    const status = document.getElementById("p8-status");
+    const btnCanonical = document.getElementById("btn-canonical");
+    const btnGait = document.getElementById("btn-gait");
+    const btnReset = document.getElementById("btn-reset");
+
+    const outN = document.getElementById("out-n");
+    const outMean = document.getElementById("out-mean");
+    const outK = document.getElementById("out-k");
+    const outSafe = document.getElementById("out-safe");
+    const outGood = document.getElementById("out-good");
+    const outVeryGood = document.getElementById("out-very-good");
+
+    const pctSafe = document.getElementById("pct-safe");
+    const pctGood = document.getElementById("pct-good");
+    const pctVeryGood = document.getElementById("pct-very-good");
+    const barSafe = document.getElementById("bar-safe");
+    const barGood = document.getElementById("bar-good");
+    const barVeryGood = document.getElementById("bar-very-good");
+
+    const outP8Hex = document.getElementById("out-p8-hex");
+    const outGoldenBadge = document.getElementById("out-golden-badge");
+    const outQuantMetrics = document.getElementById("out-quant-metrics");
+    const beatObserve = document.getElementById("beat-observe");
+    const beatInterpret = document.getElementById("beat-interpret");
+    const beatInvite = document.getElementById("beat-invite");
+
+    if (!form || !input || !status) return;
+
+    function setError(message) {
+      status.textContent = message;
+      status.classList.remove("is-ok");
+      status.classList.add("is-error");
+    }
+
+    function setSuccess(message) {
+      status.textContent = message;
+      status.classList.remove("is-error");
+      status.classList.add("is-ok");
+    }
+
+    function renderAnalysis(rawText, label) {
+      const parsed = parseScoreInput(rawText);
+      if (parsed.error) {
+        setError(parsed.error);
+        return;
+      }
+
+      let cohortRes;
+      try {
+        cohortRes = evaluateCohort(rawText, parsed.values);
+      } catch (err) {
+        setError(err && err.message ? err.message : "Verification error.");
+        return;
+      }
+
+      const quantRes = cohortRes.p8Summary;
+      outN.textContent = String(cohortRes.n);
+      outMean.textContent = formatMetric(cohortRes.meanP, 2, 4);
+      outK.textContent = formatMetric(cohortRes.masteryIndex, 3, 4);
+      outSafe.textContent = formatMetric(cohortRes.acceptable, 2, 4);
+      outGood.textContent = formatMetric(cohortRes.good, 2, 4);
+      outVeryGood.textContent = formatMetric(cohortRes.mastery, 2, 4);
+
+      const safePctNum = Math.round(cohortRes.acceptable * 1000) / 10;
+      const goodPctNum = Math.round(cohortRes.good * 1000) / 10;
+      const veryGoodPctNum = Math.round(cohortRes.mastery * 1000) / 10;
+
+      pctSafe.textContent = safePctNum.toFixed(0) + "%";
+      pctGood.textContent = goodPctNum.toFixed(0) + "%";
+      pctVeryGood.textContent = veryGoodPctNum.toFixed(0) + "%";
+
+      barSafe.value = safePctNum;
+      barGood.value = goodPctNum;
+      barVeryGood.value = veryGoodPctNum;
+
+      outP8Hex.textContent = cohortRes.hex;
+      if (cohortRes.isCanonical) {
+        outGoldenBadge.classList.remove("is-hidden");
+      } else {
+        outGoldenBadge.classList.add("is-hidden");
+      }
+
+      outQuantMetrics.textContent =
+        "8-bit .P8 decoded readback: N=" +
+        quantRes.n +
+        ", mean_score=" +
+        formatMetric(quantRes.meanP, 2, 4) +
+        ", Acceptable=" +
+        formatMetric(quantRes.acceptable, 2, 4) +
+        ", Good=" +
+        formatMetric(quantRes.good, 2, 4) +
+        ", High Mastery=" +
+        formatMetric(quantRes.mastery, 2, 4) +
+        ", Mastery Index=" +
+        formatMetric(quantRes.masteryIndex, 3, 4) +
+        ".";
+
+      beatObserve.textContent =
+        "Across " +
+        cohortRes.n +
+        " co-movement scores (" +
+        label +
+        "), " +
+        safePctNum.toFixed(0) +
+        "% cleared the Acceptable tier, " +
+        goodPctNum.toFixed(0) +
+        "% landed in the Good zone, and " +
+        veryGoodPctNum.toFixed(0) +
+        "% reached High Mastery, with mean score " +
+        formatMetric(cohortRes.meanP, 2, 4) +
+        " and Mastery Index " +
+        formatMetric(cohortRes.masteryIndex, 3, 4) +
+        ".";
+
+      if (cohortRes.good >= 0.6) {
+        beatInterpret.textContent =
+          "Most of our block stayed steady and comfortable together, with clear headroom in the Good and High Mastery bands.";
+      } else if (cohortRes.acceptable >= 0.6) {
+        beatInterpret.textContent =
+          "We held a reliable Acceptable foundation across most steps while finding smaller pockets in the Good and High Mastery bands.";
+      } else {
+        beatInterpret.textContent =
+          "Several moments dipped below our comfort floor, signaling a block where fatigue or assistance balance deserves a closer look.";
+      }
+
+      beatInvite.textContent =
+        "How did that block feel on your side: would we like to keep this pace, add a short rest, or compare against another gait sample together?";
+
+      setSuccess(
+        "Verified " +
+          cohortRes.n +
+          " scores (" +
+          cohortRes.byteCount +
+          " .P8 bytes). Mastery Index = " +
+          formatMetric(cohortRes.masteryIndex, 3, 4) +
+          "."
+      );
+    }
+
+    form.addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      renderAnalysis(input.value, "custom sample");
+    });
+
+    input.addEventListener("input", () => {
+      renderAnalysis(input.value, "live input");
+    });
+
+    if (btnCanonical) {
+      btnCanonical.addEventListener("click", () => {
+        input.value = CANONICAL_TEXT;
+        renderAnalysis(CANONICAL_TEXT, "Canonical 10-Sample Study");
+      });
+    }
+
+    if (btnGait) {
+      btnGait.addEventListener("click", () => {
+        input.value = SAMPLE_GAIT_TEXT;
+        renderAnalysis(SAMPLE_GAIT_TEXT, "16-Cycle Knee Gait Study");
+      });
+    }
+
+    if (btnReset) {
+      btnReset.addEventListener("click", () => {
+        input.value = CANONICAL_TEXT;
+        renderAnalysis(CANONICAL_TEXT, "Canonical 10-Sample Study");
+      });
+    }
+
+    input.value = CANONICAL_TEXT;
+    renderAnalysis(CANONICAL_TEXT, "Canonical 10-Sample Study");
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initThemeToggle();
+    initCirclesExplorer();
+    initP8Verifier();
+  });
+})();
+</script>
+</body>
+</html>

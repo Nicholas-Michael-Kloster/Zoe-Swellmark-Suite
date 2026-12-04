@@ -1,0 +1,454 @@
+/* Zoe Swellmark GAM-1 Upper-Limb Research Instrumentation Forms
+ * FORM UL-01 (Baseline Setup & Phase Calibration) and FORM UL-02 (Daily Session Block Checklist)
+ * Pure offline CSS: zero external CDNs, >= 4.5:1 contrast, >= 44px on-screen tap targets,
+ * 1.60 line-height, 45-75ch prose measure, and US Letter / A4 @media print rules.
+ */
+
+:root {
+  --paper: #FAF8F4;
+  --surface: #FFFFFF;
+  --band: #EFECE4;
+  --ink: #111827;
+  --ink2: #1F2937;
+  --mute: #4B5563;
+  --hair: #CBD5E1;
+  --border-strong: #1E293B;
+  --accent: #075985;
+  --accent-soft: #E0F2FE;
+  --warn-bg: #FEF3C7;
+  --warn-ink: #78350F;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.60;
+  padding: 24px clamp(16px, 4vw, 48px) 56px;
+}
+
+.form-sheet {
+  max-width: 960px;
+  margin: 0 auto;
+  background-color: var(--surface);
+  border: 2px solid var(--border-strong);
+  padding: 28px 32px;
+}
+
+.mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9em;
+}
+
+.measure {
+  max-width: 66ch;
+  line-height: 1.60;
+}
+
+p {
+  color: var(--ink2);
+  line-height: 1.60;
+  max-width: 66ch;
+}
+
+/* Constitutional Non-Clinical Banner */
+.const-banner {
+  background-color: var(--band);
+  border: 1.5px solid var(--border-strong);
+  border-left: 6px solid var(--accent);
+  padding: 14px 16px;
+  margin-bottom: 22px;
+}
+
+.const-title {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.const-flags {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--ink);
+  margin-top: 8px;
+  word-break: break-word;
+}
+
+/* Form Header */
+.form-header {
+  border-bottom: 2px solid var(--border-strong);
+  padding-bottom: 14px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 24px;
+}
+
+.form-kicker {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.25;
+  color: var(--ink);
+  margin-top: 4px;
+}
+
+.form-subtitle {
+  font-size: 0.95rem;
+  color: var(--ink2);
+  margin-top: 4px;
+}
+
+.form-badge {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+  background-color: var(--accent-soft);
+  border: 1.5px solid var(--accent);
+  padding: 8px 14px;
+}
+
+/* Metadata Grid */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 20px;
+  margin-bottom: 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--hair);
+  background-color: var(--paper);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.text-input,
+.select-input,
+.textarea-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1.5px solid var(--border-strong);
+}
+
+.textarea-input {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.text-input:focus,
+.select-input:focus,
+.textarea-input:focus,
+.check-option:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Interactive Checkboxes & Radios with >= 44px Tap Target */
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+}
+
+.check-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.check-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--hair);
+  background-color: var(--surface);
+  cursor: pointer;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.check-option input[type="checkbox"],
+.check-option input[type="radio"] {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* Form Sections */
+.form-section {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--border-strong);
+}
+
+.section-heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+/* 3-Phase Calibration Grid */
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.phase-card {
+  border: 1.5px solid var(--border-strong);
+  padding: 14px;
+  background-color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phase-weights {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1px solid var(--hair);
+  padding: 8px 10px;
+}
+
+/* Tables */
+.log-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  margin-bottom: 14px;
+}
+
+.log-table th,
+.log-table td {
+  border: 1.5px solid var(--border-strong);
+  padding: 10px;
+  text-align: left;
+  vertical-align: middle;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+
+.log-table th {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.score-input {
+  width: 76px;
+  min-height: 44px;
+  padding: 8px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.95rem;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1.5px solid var(--border-strong);
+}
+
+.inline-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Callouts & Readout Grid */
+.safety-rule-box {
+  background-color: var(--warn-bg);
+  color: var(--warn-ink);
+  border: 1.5px solid var(--border-strong);
+  padding: 12px 14px;
+  margin-top: 10px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.readout-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--accent);
+  background-color: var(--accent-soft);
+}
+
+.readout-title {
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.readout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+}
+
+/* Sign-off & Footer */
+.signoff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--hair);
+}
+
+.form-footer {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  font-size: 0.82rem;
+  color: var(--mute);
+}
+
+.nav-links {
+  margin-bottom: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.nav-pill:hover,
+.nav-pill:focus-visible {
+  background-color: var(--accent-soft);
+  outline: 2px solid var(--accent);
+}
+
+@page {
+  size: letter portrait;
+  margin: 0.5in;
+}
+
+@media print {
+  html,
+  body {
+    background-color: #FFFFFF;
+    color: #000000;
+    padding: 0;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+
+  .no-print {
+    display: none;
+  }
+
+  .form-sheet {
+    border: 1.5pt solid #000000;
+    padding: 12pt 14pt;
+    max-width: 100%;
+  }
+
+  .const-banner,
+  .meta-grid,
+  .phase-card,
+  .readout-box,
+  .safety-rule-box {
+    background-color: #FFFFFF;
+    color: #000000;
+    border-color: #000000;
+  }
+
+  .log-table th {
+    background-color: #E5E7EB;
+    color: #000000;
+  }
+
+  .log-table th,
+  .log-table td {
+    border-color: #000000;
+    padding: 5pt;
+  }
+
+  .text-input,
+  .select-input,
+  .textarea-input,
+  .score-input {
+    min-height: 24pt;
+    border: 1pt solid #000000;
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  .check-option {
+    min-height: 22pt;
+    padding: 2pt 6pt;
+    border-color: #000000;
+  }
+
+  .form-section,
+  .signoff-grid {
+    break-inside: avoid;
+  }
+}

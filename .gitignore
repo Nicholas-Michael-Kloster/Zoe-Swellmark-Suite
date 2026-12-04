@@ -1,0 +1,51 @@
+# Secrets & credentials
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.kdbx
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+credentials.json
+secrets.yaml
+secrets.yml
+
+# Archives, packages & binary media
+*.apk
+*.idsig
+*.iso
+*.tar.gz
+*.tgz
+*.zip
+
+# Build & cache artifacts
+build/
+__pycache__/
+.pytest_cache/
+node_modules/
+target/
+.sdk/
+.venv/
+dist/
+*.o
+*.a
+*.rlib
+*.so
+*.dylib
+*.dll
+*.exe
+*.class
+*.pyc
+*.pyo
+CMakeCache.txt
+cmake_install.cmake
+
+# Personal / confidential exclusions
+poems/
+Kloster-Cubed.docx

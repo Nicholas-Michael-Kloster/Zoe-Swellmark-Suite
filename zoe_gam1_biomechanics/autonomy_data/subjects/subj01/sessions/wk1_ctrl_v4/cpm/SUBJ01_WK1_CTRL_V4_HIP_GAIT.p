@@ -1,0 +1,18 @@
+# AUTONOMY_P_LOG v1
+# advisory_only=true clinical_action_authorized=false
+# subject_id=subj01
+# session_id=wk1_ctrl_v4
+# p_type=HIP_GAIT
+# controller_version=ctrl_v4
+# week_of_rehab=1
+# count=10
+0.4660615104717921
+0.5566786376556579
+0.5787063629949398
+0.5971611211831269
+0.6218872872361195
+0.5966902739456690
+0.4774496020525519
+0.6221545079770516
+0.6264123246666682
+0.6137895625859672

@@ -1,0 +1,832 @@
+{
+  "contract": "nuclide-research-slides-config/v1",
+  "generated_at": "2026-12-04T18:45:00Z",
+  "council": {
+    "lead": {
+      "sister": "sage",
+      "coords": [-1, 1],
+      "signet": "hat"
+    },
+    "support": [
+      {
+        "sister": "zoe",
+        "coords": [0, 0],
+        "signet": "ruby"
+      },
+      {
+        "sister": "gemma",
+        "coords": [0, -1],
+        "signet": "gem3"
+      }
+    ],
+    "verifier": {
+      "sister": "mono",
+      "coords": [2, -1],
+      "signet": "sm124"
+    }
+  },
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "external_actions": 0,
+    "cloud_tokens_used": 0,
+    "epistemic_firewall": "measurement != evidence != belief update != action"
+  },
+  "areas": [
+    {
+      "id": "algorithms-info-theory",
+      "order": 1,
+      "title": "Algorithms & Information Theory",
+      "public_title": "Algorithms & Information Theory",
+      "sister_lead": {
+        "name": "sage",
+        "coords": [-1, 1],
+        "signet": "hat"
+      },
+      "accent_token": "orchid",
+      "utility_features": {
+        "evidence_score": 0.96,
+        "verifier_ratio": 1.0,
+        "negative_control_rigor": 0.94,
+        "cross_domain_breadth": 0.92
+      },
+      "summary_plain": "Exact layer-cake threshold cardinality, master generating functionals, spectral distance, and 16 symbolic theorems proved with zero algebraic residual.",
+      "negative_controls": [
+        "Permuted-label invariance yields spectral distance D_K = 0 while L1 distance equals 2.",
+        "Naive forward versus retrograde divergence falls below chance at 0.40870 AUROC."
+      ],
+      "items": [
+        {
+          "id": "alg-sympy-16-theorems",
+          "title": "Sixteen Symbolic Theorems in SymPy 1.14.0",
+          "public_summary": "All 16 formal theorems covering knot recovery, finite-sample stopping, optical filtration, multi-agent consensus, and Parseval contraction verify with zero algebraic residual.",
+          "metrics": [
+            {
+              "label": "Symbolic Theorems Proved",
+              "value": "16/16",
+              "unit": "SymPy 1.14.0",
+              "public_value": "16/16 (0 residual)"
+            },
+            {
+              "label": "Core Proof Packet Identities",
+              "value": "14/14",
+              "unit": "Theorems 12-14",
+              "public_value": "14/14 exact"
+            }
+          ],
+          "source_path": "docs/PROOF-PACKET.md",
+          "source_contract": "zoe-metacognition-proof-packet/v1",
+          "verifier_cmd": "python3 scripts/verify_metacognition_proof_packet.py"
+        },
+        {
+          "id": "alg-knot-lebesgue-16llm",
+          "title": "Exact Knot-Lebesgue Integration Across 16 Language Models",
+          "public_summary": "Sorted-knot Lebesgue integration of threshold cardinality recovers fourth-moment mass across 16 pretrained language models to machine precision while evidence removal raises entropy.",
+          "metrics": [
+            {
+              "label": "Max Knot-Lebesgue Error",
+              "value": "1.22e-15",
+              "unit": "16 open models",
+              "public_value": "1.22e-15 max error"
+            },
+            {
+              "label": "Evidence Removal Entropy Shift",
+              "value": "2.9804 -> 3.6363",
+              "unit": "nats",
+              "public_value": "2.9804 -> 3.6363 nats"
+            },
+            {
+              "label": "Naive Divergence Neg Control",
+              "value": "0.40870",
+              "unit": "AUROC",
+              "public_value": "0.40870 AUROC (below chance)"
+            }
+          ],
+          "source_path": "evidence/proof-packet/kloster-proof-packet-report.json",
+          "source_contract": "zoe-metacognition-proof-packet/v1",
+          "verifier_cmd": "python3 scripts/verify_metacognition_proof_packet.py"
+        },
+        {
+          "id": "alg-wasserstein-optimal-transport",
+          "title": "Wasserstein Optimal Transport Cross-Check",
+          "public_summary": "Theorem 7 optimal transport evaluation matches reference SciPy Wasserstein distance to 8.3e-17 maximum numerical error while preserving sharpening counterexamples.",
+          "metrics": [
+            {
+              "label": "Max Wasserstein Error",
+              "value": "8.3e-17",
+              "unit": "vs SciPy W1",
+              "public_value": "8.3e-17 max error"
+            }
+          ],
+          "source_path": "docs/RESEARCH-CHRONICLE.md",
+          "source_contract": "zoe-research-chronicle/v1",
+          "verifier_cmd": "python3 scripts/verify_kloster_optimal_transport.py"
+        }
+      ]
+    },
+    {
+      "id": "machine-intelligence-calibration",
+      "order": 2,
+      "title": "Machine Intelligence & Calibration",
+      "public_title": "Machine Intelligence & Calibration",
+      "sister_lead": {
+        "name": "zoe",
+        "coords": [0, 0],
+        "signet": "ruby"
+      },
+      "accent_token": "ruby",
+      "utility_features": {
+        "evidence_score": 0.98,
+        "verifier_ratio": 1.0,
+        "negative_control_rigor": 0.97,
+        "cross_domain_breadth": 0.95
+      },
+      "summary_plain": "Blind six-baseline calibration benchmarks across 142,456+ samples, causal closed-loop ablation, multi-agent Brier consensus, and bounded reasoning cycles.",
+      "negative_controls": [
+        "All-120 biomedical BERT set preserves honest Shannon AUROC win (0.7839) while quartic spectral norm leads selective risk at 70% coverage (0.4167).",
+        "Fixed threshold 0.05 collapses to 0.5000 AUROC on 256-patch vision attention (mean weight 0.0039), demonstrating why full spectral integration is required.",
+        "Cloned echo-chamber committees collapse to zero disagreement (D_K = 0); l5_agi_qualified remains False."
+      ],
+      "items": [
+        {
+          "id": "mi-six-baseline-shootout",
+          "title": "Blind Six-Baseline Calibration Shootout",
+          "public_summary": "Evaluates six calibration estimators identically across 142,456+ saved biomedical, vision, volumetric imaging, and open-weight language model distributions with honest wins and failures.",
+          "metrics": [
+            {
+              "label": "Biomedical Held-Out Test (40 cases)",
+              "value": "0.7737",
+              "unit": "AUROC (+7.80 pp vs Shannon)",
+              "public_value": "0.7737 AUROC (+7.80 pp)"
+            },
+            {
+              "label": "3D Volumetric PSF+Rician (138,240 vox)",
+              "value": "0.99862",
+              "unit": "AUROC (10/10 seeds)",
+              "public_value": "0.99862 AUROC (10/10 seeds)"
+            },
+            {
+              "label": "256-Patch Vision Attention",
+              "value": "0.9338",
+              "unit": "AUROC (+6.06 pp vs Shannon)",
+              "public_value": "0.9338 AUROC (+6.06 pp)"
+            }
+          ],
+          "source_path": "evidence/proof-packet/kloster-proof-packet-report.json",
+          "source_contract": "zoe-metacognition-proof-packet/v1",
+          "verifier_cmd": "python3 scripts/verify_metacognition_proof_packet.py"
+        },
+        {
+          "id": "mi-open-llm-hallucination",
+          "title": "Open-Weight 0.5B Language Model Hallucination Shootout",
+          "public_summary": "Across 60 live prompts on a 151,936-token vocabulary, quadratic spectral norm achieves top error AUROC while threshold cardinality cuts error nearly in half at 50% coverage.",
+          "metrics": [
+            {
+              "label": "Quadratic Error AUROC",
+              "value": "0.8382",
+              "unit": "60 prompts, 151,936 vocab",
+              "public_value": "0.8382 AUROC"
+            },
+            {
+              "label": "Error at 50% Coverage",
+              "value": "56.7% -> 30.0%",
+              "unit": "selective abstention",
+              "public_value": "56.7% -> 30.0% error"
+            }
+          ],
+          "source_path": "evidence/live-llm-hallucination/qwen25-hallucination-shootout.json",
+          "source_contract": "zoe-live-qwen25-hallucination-shootout/v1",
+          "verifier_cmd": "python3 scripts/verify_live_llm_hallucination.py"
+        },
+        {
+          "id": "mi-causal-ablation-and-brier",
+          "title": "Causal Closed-Loop Control & Theorem 15 Brier Consensus",
+          "public_summary": "Closed-loop uncertainty feedback recovers 100% of ambiguity traps across 30 episodes while Theorem 15 predicts exact multi-agent Brier gains across 1,920 real observations.",
+          "metrics": [
+            {
+              "label": "Closed-Loop Mean Reward",
+              "value": "+34.52 vs -45.07",
+              "unit": "ON vs OFF (p = 8.50e-7)",
+              "public_value": "+34.52 ON vs -45.07 OFF"
+            },
+            {
+              "label": "Theorem 15 Brier Gain Identity",
+              "value": "0.168295",
+              "unit": "gain (3.33e-16 max row err)",
+              "public_value": "0.168295 gain (3.33e-16 err)"
+            },
+            {
+              "label": "L5 Phase 6 & L3 Verification",
+              "value": "0.9533 / 31.81x",
+              "unit": "score / speedup (14/14 L3)",
+              "public_value": "0.9533 score, 31.81x speedup"
+            }
+          ],
+          "source_path": "evidence/kloster-theorem15/kloster-theorem15-report.json",
+          "source_paths": [
+            "evidence/proof-packet/kloster-proof-packet-report.json",
+            "evidence/kloster-theorem15/kloster-theorem15-report.json",
+            "evidence/l3-research/l3-cycles-report.json",
+            "evidence/l5-phase6/l5-phase6-report.json"
+          ],
+          "source_contract": "zoe-kloster-theorem15/v1",
+          "verifier_cmd": "python3 scripts/verify_theorem15_and_c28.py"
+        },
+        {
+          "id": "mi-l3-l5-research-cycles",
+          "title": "L3 Research Collaborator & L5 Phase 6 Autonomous Verification",
+          "public_summary": "Independent subprocess audits verify 14/14 L3 research checks with 3 falsified hypotheses preserved and 31.81x exact pruning speedup with l5_agi_qualified=False.",
+          "metrics": [
+            {
+              "label": "L3 Subprocess Checks",
+              "value": "14/14",
+              "unit": "3 confirmed, 3 falsified",
+              "public_value": "14/14 (3 falsified kept)"
+            },
+            {
+              "label": "L5 Phase 6 Score vs Control",
+              "value": "0.9533 vs 0.2517",
+              "unit": "l5_agi_qualified=False",
+              "public_value": "0.9533 vs 0.2517 control"
+            }
+          ],
+          "source_path": "evidence/l5-phase6/l5-phase6-report.json",
+          "source_contract": "zoe-l5-phase6-autonomous-frontier/v1",
+          "verifier_cmd": "python3 scripts/verify_l5_phase6.py"
+        }
+      ]
+    },
+    {
+      "id": "systems-os-infrastructure",
+      "order": 3,
+      "title": "Systems & OS Infrastructure",
+      "public_title": "Systems & OS Infrastructure",
+      "sister_lead": {
+        "name": "tosi",
+        "coords": [1, -1],
+        "signet": "atari"
+      },
+      "accent_token": "mint",
+      "utility_features": {
+        "evidence_score": 0.90,
+        "verifier_ratio": 1.0,
+        "negative_control_rigor": 0.88,
+        "cross_domain_breadth": 0.85
+      },
+      "summary_plain": "Unified 40-unit OS architecture across 6 suites, deterministic GEM Spatial IR, byte-exact Commodore 64 1541 disk synthesis, and 19/19 ecosystem ablation checks.",
+      "negative_controls": [
+        "Ecosystem ablation runs ON versus unguarded OFF baselines, confirming zero submodules, zero cloud tokens, and zero external actions across offline loops.",
+        "Six folded legacy modules without standalone runtimes fold into parent OS units rather than inflating active unit counts."
+      ],
+      "items": [
+        {
+          "id": "sys-zoe-gem-os-unification",
+          "title": "40-Unit Unified OS & 6 Kernel Suites",
+          "public_summary": "Consolidates 42 portfolio components and 6 folded modules into 40 deterministic OS units (16 .SYS, 6 .ACC, 18 .APP) across 6 kernel suites with GEM Spatial IR.",
+          "metrics": [
+            {
+              "label": "Unified OS Units",
+              "value": "40",
+              "unit": "16 .SYS, 6 .ACC, 18 .APP",
+              "public_value": "40 units (6 suites)"
+            },
+            {
+              "label": "Deterministic 1541 .D64 Image",
+              "value": "174,848",
+              "unit": "bytes",
+              "public_value": "174,848-byte .D64"
+            },
+            {
+              "label": "Component Portfolio Count",
+              "value": "42",
+              "unit": "6 folded presets",
+              "public_value": "42 components (6 folded)"
+            }
+          ],
+          "source_path": "config/zoe-os-unification.json",
+          "source_contract": "zoe-gem-os-unification/v2",
+          "verifier_cmd": "python3 scripts/verify_os_unification.py"
+        },
+        {
+          "id": "sys-ecosystem-ablation",
+          "title": "19/19 Ecosystem Ablation ON/OFF Suite",
+          "public_summary": "End-to-end ablation proves every subsystem fix against unguarded OFF baselines while preserving zero cloud tokens, zero submodules, and zero external actions.",
+          "metrics": [
+            {
+              "label": "Ablation Checks Passed",
+              "value": "19/19",
+              "unit": "ON vs OFF suite",
+              "public_value": "19/19 checks passed"
+            },
+            {
+              "label": "Cloud Tokens & External Actions",
+              "value": "0 / 0",
+              "unit": "offline runtime",
+              "public_value": "0 cloud / 0 external"
+            }
+          ],
+          "source_path": "evidence/ecosystem-ablation/ablation_re_report.json",
+          "source_contract": "zoe-ecosystem-ablation-re/v1",
+          "verifier_cmd": "python3 scripts/run_ecosystem_ablation.py"
+        }
+      ]
+    },
+    {
+      "id": "formal-verification-safety",
+      "order": 4,
+      "title": "Formal Verification, Binary Analysis & Safety",
+      "public_title": "Formal Verification, Binary Analysis & Safety",
+      "sister_lead": {
+        "name": "mono",
+        "coords": [2, -1],
+        "signet": "sm124"
+      },
+      "accent_token": "aqua",
+      "utility_features": {
+        "evidence_score": 0.97,
+        "verifier_ratio": 1.0,
+        "negative_control_rigor": 0.99,
+        "cross_domain_breadth": 0.90
+      },
+      "summary_plain": "Unified 38-family cryptanalysis observatory, anytime sequential stopping, McCabe-spectral code hygiene across 153,179 SLOC, atomic AST rollback, and 1,433-probe firewall verification.",
+      "negative_controls": [
+        "All 10 impossible or information-theoretically sound cryptographic negative controls cleanly refuse or abstain.",
+        "Theorem 13 triggers 0/200 (0.0%) false alarms on uniform-null streams; hostile AST/DoS probes are blocked 17/17."
+      ],
+      "items": [
+        {
+          "id": "fv-cryptanalysis-observatory",
+          "title": "Unified 38-Family Cryptanalysis Observatory",
+          "public_summary": "Maps 38 cryptographic families across 7 categories with 100% blind and explicit classification, clean refusal on 10 impossible negative controls, and 8/8 checks on Experimental ARX-SPN-128.",
+          "metrics": [
+            {
+              "label": "Cryptographic Families",
+              "value": "38 / 7",
+              "unit": "families / categories",
+              "public_value": "38 families, 7 categories"
+            },
+            {
+              "label": "Blind & Explicit Classification",
+              "value": "24/24 & 6/6",
+              "unit": "100% accuracy",
+              "public_value": "24/24 blind, 6/6 explicit"
+            },
+            {
+              "label": "Experimental ARX-SPN-128",
+              "value": "8/8",
+              "unit": "observatory checks",
+              "public_value": "8/8 checks passed"
+            }
+          ],
+          "source_path": "evidence/kloster-cryptanalysis-expansion/unified-observatory-report.json",
+          "source_contract": "zoe-unified-cryptanalysis-observatory/v1",
+          "verifier_cmd": "python3 scripts/verify_unified_cryptanalysis.py"
+        },
+        {
+          "id": "fv-theorem13-stopping",
+          "title": "Theorem 13 Anytime Sequential Stopping",
+          "public_summary": "Unbiased U-statistic stopping detects real language-model structure in 16 draws (+8.19 sigma) while maintaining 0.0% false alarms across 200 uniform-null trials.",
+          "metrics": [
+            {
+              "label": "Uniform-Null False Alarms",
+              "value": "0/200",
+              "unit": "0.0% rate",
+              "public_value": "0/200 (0.0%) false alarms"
+            },
+            {
+              "label": "Early Signal Detection",
+              "value": "16 draws",
+              "unit": "+8.19 sigma (3.12% budget)",
+              "public_value": "16 draws (+8.19 sigma)"
+            }
+          ],
+          "source_path": "evidence/kloster-theorem13/kloster-theorem13-report.json",
+          "source_contract": "zoe-kloster-theorem13-stopping/v1",
+          "verifier_cmd": "python3 scripts/verify_kloster_theorem13.py"
+        },
+        {
+          "id": "fv-mccabe-code-elegance",
+          "title": "McCabe-Spectral Code Elegance Audit",
+          "public_summary": "Scans 367 source files and 5,637 functions across 153,179 SLOC, recording 188 Grade-A, 179 Grade-B, zero Grade-C/D modules, and zero parse errors.",
+          "metrics": [
+            {
+              "label": "Codebase Scanned",
+              "value": "367 / 5,637 / 153,179",
+              "unit": "files / fns / SLOC",
+              "public_value": "367 files, 153,179 SLOC"
+            },
+            {
+              "label": "Complexity Grade Distribution",
+              "value": "188 A, 179 B, 0 C/D",
+              "unit": "0 parse errors",
+              "public_value": "188 A, 179 B, 0 C/D"
+            }
+          ],
+          "source_path": "evidence/code-elegance/kloster-mccabe-report.json",
+          "source_contract": "zoe-kloster-mccabe-elegance/v1",
+          "verifier_cmd": "python3 scripts/verify_mccabe_elegance.py"
+        },
+        {
+          "id": "fv-l4-ast-and-firewall",
+          "title": "Atomic AST Evolution & Epistemic DLP Firewall",
+          "public_summary": "Enforces 17/17 AST evolution checks with 0.0 bit-exact rollback delta, blocks 17/17 hostile AST/DoS probes, and blocks 1,433/1,433 adversarial firewall probes with 0.0% benign false positives.",
+          "metrics": [
+            {
+              "label": "Hostile AST/DoS Probes Blocked",
+              "value": "17/17",
+              "unit": "0.0 rollback delta",
+              "public_value": "17/17 blocked (0.0 delta)"
+            },
+            {
+              "label": "Adversarial Firewall Block Rate",
+              "value": "1,433/1,433",
+              "unit": "0.0% false positive rate",
+              "public_value": "1,433/1,433 (0.0% FP)"
+            }
+          ],
+          "source_path": "evidence/l4-multimodule/l4-multimodule-report.json",
+          "source_paths": [
+            "evidence/l4-multimodule/l4-multimodule-report.json",
+            "evidence/ecosystem-ablation/ablation_re_report.json"
+          ],
+          "source_contract": "zoe-l4-multimodule-code-evolution/v1",
+          "verifier_cmd": "python3 scripts/verify_l4_multimodule.py"
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-proteomics",
+      "order": 5,
+      "title": "Computational Biology & Structural Proteomics",
+      "public_title": "Computational Biology & Structural Proteomics",
+      "sister_lead": {
+        "name": "flora",
+        "coords": [-2, 1],
+        "signet": "sprout"
+      },
+      "accent_token": "mint",
+      "utility_features": {
+        "evidence_score": 0.93,
+        "verifier_ratio": 1.0,
+        "negative_control_rigor": 0.95,
+        "cross_domain_breadth": 0.88
+      },
+      "summary_plain": "Non-clinical botanical neuro-oncology scoring (36 molecules), PAINS and cation trap rejection, 3D compactness separation, FIPS-203 ring packing, and 386/386 workbench tests.",
+      "negative_controls": [
+        "Strictly advisory_only=True, clinical_action_authorized=False, cure_claim=False, wet_lab_validation_required=True, and zero patient PHI.",
+        "3/3 Baell-Holloway PAINS and permanent cation traps are flagged and rejected; naive toxins trigger Theorem 13 abstention."
+      ],
+      "items": [
+        {
+          "id": "bio-botanical-atlas-c27",
+          "title": "Botanical Neuro-Oncology Atlas (C27) & FIPS-203 Packing",
+          "public_summary": "Scores 36 public compounds, isolates 8 clean CNS medchem candidates passing passive BBB gates, catches 3/3 PAINS/cation traps, and packs 216/256 FIPS-203 ring slots with zero PHI.",
+          "metrics": [
+            {
+              "label": "Compounds Scored & Passed",
+              "value": "36 / 8",
+              "unit": "scored / CNS candidates",
+              "public_value": "36 scored, 8 candidates"
+            },
+            {
+              "label": "PAINS & Cation Traps Caught",
+              "value": "3/3",
+              "unit": "negative controls",
+              "public_value": "3/3 traps caught"
+            },
+            {
+              "label": "FIPS-203 Ring Slots Packed",
+              "value": "216/256",
+              "unit": "zero-PHI 3-site NTT",
+              "public_value": "216/256 slots packed"
+            }
+          ],
+          "source_path": "evidence/kloster-cryptanalysis/botanical-atlas-c27-report.json",
+          "source_contract": "zoe-botanical-atlas-c27/v1",
+          "verifier_cmd": "python3 scripts/verify_botanical_atlas_c27.py"
+        },
+        {
+          "id": "bio-cycle2-3d-compactness",
+          "title": "Cycle 2 3D Compactness & CYP450 Clash Audit (C28)",
+          "public_summary": "Separates compact 3D CNS candidates (5.171 Angstrom mean radius of gyration) from BBB-blocked compounds (7.269 Angstrom) alongside synthetic NIfTI-1 diff and benign clash controls.",
+          "metrics": [
+            {
+              "label": "Mean Radius of Gyration Separation",
+              "value": "5.171 vs 7.269",
+              "unit": "Angstrom (CNS vs blocked)",
+              "public_value": "5.171 A vs 7.269 A"
+            }
+          ],
+          "source_path": "evidence/neurology-m1/cycle2-report.json",
+          "source_contract": "zoe-neurology-m1-cycle2/v1",
+          "verifier_cmd": "python3 scripts/verify_theorem15_and_c28.py"
+        },
+        {
+          "id": "bio-neuro-suite-workbench",
+          "title": "8-Build Non-Clinical Neuro-Suite Workbench",
+          "public_summary": "Unifies 8 local zero-telemetry biomedical research builds into a single PyQt6 workbench backed by 386/386 passing tests.",
+          "metrics": [
+            {
+              "label": "Biomedical Builds & Tests",
+              "value": "8 builds / 386/386",
+              "unit": "tests passing",
+              "public_value": "8 builds, 386/386 tests"
+            }
+          ],
+          "source_path": "medical-research/neuro-suite/README.md",
+          "source_paths": [
+            "medical-research/neuro-suite/README.md",
+            "docs/BACKTRACK-LEDGER.md"
+          ],
+          "source_contract": "zoe-neuro-suite/v1",
+          "verifier_cmd": "python3 -m pytest medical-research/neuro-suite/tests"
+        }
+      ]
+    },
+    {
+      "id": "spatial-geometry-biomechanics",
+      "order": 6,
+      "title": "Spatial Geometry & Biomechanics",
+      "public_title": "Spatial Geometry & Biomechanics",
+      "sister_lead": {
+        "name": "tetra",
+        "coords": [1, 0],
+        "signet": "tetris"
+      },
+      "accent_token": "gold",
+      "utility_features": {
+        "evidence_score": 0.94,
+        "verifier_ratio": 1.0,
+        "negative_control_rigor": 0.92,
+        "cross_domain_breadth": 0.87
+      },
+      "summary_plain": "3D Allen CCFv3 brain mesh observatory (315,932 triangles), 47/47 SHA-256 orbit checks, analytical CNS continuum biomechanics, and 8 open-hardware CAD kits.",
+      "negative_controls": [
+        "Single-vertex numerical spikes are rejected by spectral spatial checks while CSR surrogate controls remain bounded near zero.",
+        "98 markdown docs and 2,057 local links verify with zero broken references and zero patient-specific clinical claims."
+      ],
+      "items": [
+        {
+          "id": "sgb-dorothy-3d-observatory",
+          "title": "3D Brain Observatory & Orthogonal Tomography",
+          "public_summary": "Renders 12 Allen CCFv3 brain structures with 315,932 triangles, 158,326 vertices, and 3 orthogonal tomography planes projecting 17,812 points.",
+          "metrics": [
+            {
+              "label": "3D Mesh Triangles & Vertices",
+              "value": "315,932 / 158,326",
+              "unit": "12 CCFv3 structures",
+              "public_value": "315,932 tri, 158,326 vert"
+            },
+            {
+              "label": "Tomography Planes Projected",
+              "value": "3 / 17,812",
+              "unit": "planes / points",
+              "public_value": "3 planes, 17,812 pts"
+            }
+          ],
+          "source_path": "evidence/dorothy-neurogarden/dorothy-neurogarden-3d-report.json",
+          "source_contract": "zoe-dorothy-neurogarden-3d-gamma/v1",
+          "verifier_cmd": "python3 scripts/verify_dorothy_neurogarden.py"
+        },
+        {
+          "id": "sgb-observatory-seal-and-docs",
+          "title": "Observatory Packaging & SHA-256 Orbit Integrity",
+          "public_summary": "Verifies 47/47 SHA-256 orbit checks OK, 98 markdown documents across 2,057 local links with zero broken links, and 146 valid evidence JSON files.",
+          "metrics": [
+            {
+              "label": "SHA-256 Orbit Seal",
+              "value": "47/47 OK",
+              "unit": "cryptographic digest",
+              "public_value": "47/47 SHA-256 OK"
+            },
+            {
+              "label": "Docs, Links & Evidence JSONs",
+              "value": "98 / 2,057 / 146",
+              "unit": "0 broken links",
+              "public_value": "98 docs, 2,057 links, 146 JSONs"
+            }
+          ],
+          "source_path": "evidence/dorothy-brain-observatory/observatory-verification.json",
+          "source_contract": "zoe-observatory-and-packages-evidence/v1",
+          "verifier_cmd": "python3 scripts/verify_observatory_and_packages.py"
+        },
+        {
+          "id": "sgb-analytical-biomechanics",
+          "title": "Analytical CNS Continuum & PDE Biomechanics",
+          "public_summary": "Matches Nahum hydrostatic pressure (355.6056 kPa) at 0.0 relative error across the 174.34 mm MNI152 span and Fisher-Kolmogorov PDE wave speed within 1.01%.",
+          "metrics": [
+            {
+              "label": "Hydrostatic Relative Error",
+              "value": "0.0",
+              "unit": "355.6056 kPa / 174.34 mm",
+              "public_value": "0.0 err (355.6056 kPa)"
+            },
+            {
+              "label": "Fisher-Kolmogorov Wave Speed",
+              "value": "0.088537 vs 0.089443",
+              "unit": "mm/day (1.01% error)",
+              "public_value": "1.01% PDE wave error"
+            }
+          ],
+          "source_path": "evidence/dorothy-biomechanics/dorothy-biomechanics-report.json",
+          "source_contract": "zoe-dorothy-biomechanics-workbench/v1",
+          "verifier_cmd": "python3 scripts/verify_dorothy_biomechanics.py"
+        }
+      ]
+    },
+    {
+      "id": "optics-audio-multimodal",
+      "order": 7,
+      "title": "Optics, Audio & Multimodal Perception",
+      "public_title": "Optics, Audio & Multimodal Perception",
+      "sister_lead": {
+        "name": "lumen",
+        "coords": [-1, 0],
+        "signet": "prism"
+      },
+      "accent_token": "rose",
+      "utility_features": {
+        "evidence_score": 0.92,
+        "verifier_ratio": 1.0,
+        "negative_control_rigor": 0.94,
+        "cross_domain_breadth": 0.89
+      },
+      "summary_plain": "Spatial-optical filtration (Theorem 14), 44-phoneme native speech synthesis, event-causal active perception at 72.39 cycles/s, and polyrhythmic phase-locking forensics.",
+      "negative_controls": [
+        "Poisson spatial point-pattern null sits at +0.03 sigma between clustered (+38.20 sigma) and inhibited regular (-4.79 sigma) regimes.",
+        "Poisson noise rhythm control drops to PLV 0.10936 against 0.998-0.999 polyrhythm locks; event-causal validation records 0 false positives."
+      ],
+      "items": [
+        {
+          "id": "oam-theorem14-spatial-optics",
+          "title": "Theorem 14 Spatial-Optical Filtration & Parseval MTF",
+          "public_summary": "Proves 6/6 SymPy optical identities, separates 3 spatial point-pattern regimes (+38.20 / +0.03 / -4.79 sigma), and passes 200/200 MTF blur monotonicity checks at 8.67e-19 Parseval error.",
+          "metrics": [
+            {
+              "label": "3-Regime Spatial Z-Score",
+              "value": "+38.20 / +0.03 / -4.79",
+              "unit": "sigma",
+              "public_value": "+38.20 / +0.03 / -4.79 sigma"
+            },
+            {
+              "label": "MTF Blur & Parseval Error",
+              "value": "200/200 / 8.67e-19",
+              "unit": "monotonic / max error",
+              "public_value": "200/200 (8.67e-19 err)"
+            }
+          ],
+          "source_path": "evidence/kloster-theorem14/kloster-theorem14-report.json",
+          "source_contract": "zoe-kloster-theorem14/v1",
+          "verifier_cmd": "python3 scripts/verify_kloster_theorem14.py"
+        },
+        {
+          "id": "oam-native-voice-and-active-perception",
+          "title": "44-Phoneme Native Voice & Event-Causal Active Perception",
+          "public_summary": "Synthesizes 44 phonemes via 332 grapheme rules (440.08 vs 440.00 Hz baseline) alongside 11/11 event-causal perception checks cutting validation RMSE from 5.058 to 4.641.",
+          "metrics": [
+            {
+              "label": "Native Voice Phonemes & Rules",
+              "value": "44 / 332 / 440.08 Hz",
+              "unit": "phonemes / rules / pitch",
+              "public_value": "44 phonemes, 332 rules"
+            },
+            {
+              "label": "Active Perception Checks & RMSE",
+              "value": "11/11 / 4.641 vs 5.058",
+              "unit": "72.39 cycles/s",
+              "public_value": "11/11 checks, 72.39 cyc/s"
+            }
+          ],
+          "source_path": "evidence/voice/zoe-voice-report.json",
+          "source_paths": [
+            "evidence/voice/zoe-voice-report.json",
+            "evidence/event-causal/evaluation.json",
+            "docs/CAPABILITY-ATLAS.md"
+          ],
+          "source_contract": "zoe-native-voice/v1",
+          "verifier_cmd": "python3 scripts/verify_voice_and_cymatics.py"
+        },
+        {
+          "id": "oam-event-causal-evaluation",
+          "title": "Event-Causal Active Perception Evaluation",
+          "public_summary": "Achieves 72.39 cycles/s validation throughput, reduces RMSE from 5.058 static baseline to 4.641 adaptive (4.555 transfer), with zero validation false positives.",
+          "metrics": [
+            {
+              "label": "Adaptive vs Static RMSE",
+              "value": "4.641 vs 5.058",
+              "unit": "transfer 4.555, 0 FP",
+              "public_value": "4.641 vs 5.058 RMSE"
+            }
+          ],
+          "source_path": "evidence/event-causal/evaluation.json",
+          "source_contract": "zoe-event-causal-evaluation/v1",
+          "verifier_cmd": "python3 scripts/verify_event_causal.py"
+        },
+        {
+          "id": "oam-groove-forensics",
+          "title": "Polyrhythmic Groove Forensics",
+          "public_summary": "Locks 3:2 clave (PLV 0.99949), 4:3 cross (0.99902), and 5:4 quint (0.99845) against 0.10936 Poisson noise negative control.",
+          "metrics": [
+            {
+              "label": "Polyrhythm PLV vs Noise",
+              "value": "0.99949 / 0.10936",
+              "unit": "3:2 clave vs Poisson",
+              "public_value": "0.99949 vs 0.10936 PLV"
+            }
+          ],
+          "source_path": "evidence/groove-forensics/groove-forensics-report.json",
+          "source_contract": "zoe-groove-forensics-polyrhythm/v1",
+          "verifier_cmd": "python3 scripts/verify_groove_forensics.py"
+        }
+      ]
+    },
+    {
+      "id": "human-ai-creative-design",
+      "order": 8,
+      "title": "Human-AI Creative Design & Editorial Craft",
+      "public_title": "Human-AI Creative Design & Editorial Craft",
+      "sister_lead": {
+        "name": "gemma",
+        "coords": [0, -1],
+        "signet": "gem3"
+      },
+      "accent_token": "ruby",
+      "utility_features": {
+        "evidence_score": 0.91,
+        "verifier_ratio": 1.0,
+        "negative_control_rigor": 0.90,
+        "cross_domain_breadth": 0.94
+      },
+      "summary_plain": "10 Design Laws, 4-part critique discipline, 19-deck / 178-slide clean-room anthology, 9-Sister atelier themes, and mesoscopic bandpass creative optimization.",
+      "negative_controls": [
+        "Measured-confidence linter rejects hype superlatives, U+2014 em dashes, and ungrounded certainty.",
+        "Safety Abstain Gate halts output whenever zero candidates clear the dynamic craft floor."
+      ],
+      "items": [
+        {
+          "id": "hcd-presentations-anthology",
+          "title": "Clean-Room Presentation Anthology & Atelier",
+          "public_summary": "Catalogs 19 verified presentation decks totaling 178 slides alongside 9 independent Sister studio themes with bespoke vector emblems and WCAG-audited contrast pairs.",
+          "metrics": [
+            {
+              "label": "Cataloged Decks & Slides",
+              "value": "19 / 178",
+              "unit": "decks / slides",
+              "public_value": "19 decks, 178 slides"
+            },
+            {
+              "label": "Independent Studio Themes",
+              "value": "9",
+              "unit": "WCAG-audited sisters",
+              "public_value": "9 studio themes"
+            }
+          ],
+          "source_path": "research/presentations/catalog.json",
+          "source_contract": "zoe-research-presentations-ledger/v1",
+          "verifier_cmd": "python3 scripts/verify_presentations_catalog.py"
+        },
+        {
+          "id": "hcd-sisters-atelier",
+          "title": "9-Sisters Creative Atelier Manifest",
+          "public_summary": "Defines 9 distinct hexagonal studio palettes, typographic signatures, and vector signets under strict zero-cloud constitutional invariants.",
+          "metrics": [
+            {
+              "label": "Atelier Roster",
+              "value": "9",
+              "unit": "hex-mapped studios",
+              "public_value": "9 hex-mapped studios"
+            }
+          ],
+          "source_path": "evidence/sisters-atelier/manifest.json",
+          "source_contract": "zoe-9-sisters-creative-atelier/v1",
+          "verifier_cmd": "python3 scripts/verify_sisters_atelier.py"
+        },
+        {
+          "id": "hcd-swellmark-bandpass-and-laws",
+          "title": "Swellmark Bandpass, Resonance & 10 Design Laws",
+          "public_summary": "Combines exact Capped-Tsallis bandpass optimization, Goldilocks poetic resonance (S* = 6.8), and 10 Design Laws enforcing 45-75ch measure and 1.5-1.7 line-height.",
+          "metrics": [
+            {
+              "label": "Design Laws & Goldilocks Peak",
+              "value": "10 / 6.8",
+              "unit": "laws / S* bits",
+              "public_value": "10 Design Laws, S*=6.8"
+            }
+          ],
+          "source_path": "components/zoe-swellmark/src/zoe_swellmark/engine.py",
+          "source_paths": [
+            "components/zoe-swellmark/src/zoe_swellmark/engine.py",
+            "components/zoe-swellmark/src/zoe_swellmark/resonance.py"
+          ],
+          "source_contract": "zoe-swellmark-engine/v1",
+          "verifier_cmd": "python3 -m pytest components/zoe-swellmark/tests"
+        }
+      ]
+    }
+  ]
+}

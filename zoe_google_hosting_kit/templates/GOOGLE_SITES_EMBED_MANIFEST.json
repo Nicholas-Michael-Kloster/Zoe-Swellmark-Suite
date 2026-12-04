@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "portal_domain": "portal.nuclide-research.com",
+  "origin_domain": "nuclide-research.com",
+  "architecture_rationale": "Antigravity, Git, CLI tooling, and Playwright QA own the canonical static site on GitHub Pages and Firebase Hosting. Google Sites at portal.nuclide-research.com embeds only the seven designated interactive showcase routes once via Full page embed so subsequent CLI deploys refresh automatically without manual Sites edits, while raw CAD, SDK, firmware, and private repositories remain locked under Option A.",
+  "csp_policy": {
+    "default_frame_ancestors": "'self'",
+    "showcase_opt_in_flag": "--allow-sites-embed",
+    "showcase_frame_ancestors": "'self' https://sites.google.com https://*.google.com"
+  },
+  "embeddable_showcases": [
+    {
+      "route": "/autonomy-lab/",
+      "header_glob": "/autonomy-lab/**",
+      "url": "https://nuclide-research.com/autonomy-lab/",
+      "title": "Zoe Swellmark Autonomy Lab | Autonomy Ruler & Behavioral Tomography | NuClide Research",
+      "google_sites_embed_mode": "Full page embed",
+      "allow_sites_embed_csp": true
+    },
+    {
+      "route": "/tomography-arena/",
+      "header_glob": "/tomography-arena/**",
+      "url": "https://nuclide-research.com/tomography-arena/",
+      "title": "Zoe Swellmark Behavioral Tomography & Draughts Arena | NuClide Research",
+      "google_sites_embed_mode": "Full page embed",
+      "allow_sites_embed_csp": true
+    },
+    {
+      "route": "/poetic-resonance/",
+      "header_glob": "/poetic-resonance/**",
+      "url": "https://nuclide-research.com/poetic-resonance/",
+      "title": "Zoe Swellmark Poetic Resonance Studio | NuClide Research",
+      "google_sites_embed_mode": "Full page embed",
+      "allow_sites_embed_csp": true
+    },
+    {
+      "route": "/gam1-biomechanics/",
+      "header_glob": "/gam1-biomechanics/**",
+      "url": "https://nuclide-research.com/gam1-biomechanics/",
+      "title": "Zoe Swellmark GAM-1 Multi-Device Biomechanics Autonomy Monitor | NuClide Research",
+      "google_sites_embed_mode": "Full page embed",
+      "allow_sites_embed_csp": true
+    },
+    {
+      "route": "/edge-stack/",
+      "header_glob": "/edge-stack/**",
+      "url": "https://nuclide-research.com/edge-stack/",
+      "title": "Zoe Swellmark GAM-1 Edge Autonomy Studio | NuClide Research",
+      "google_sites_embed_mode": "Full page embed",
+      "allow_sites_embed_csp": true
+    },
+    {
+      "route": "/slides/",
+      "header_glob": "/slides/**",
+      "url": "https://nuclide-research.com/slides/",
+      "title": "Research Slides Digest | 9 Verified Decks | NuClide Research",
+      "google_sites_embed_mode": "Full page embed",
+      "allow_sites_embed_csp": true
+    },
+    {
+      "route": "/zoe/",
+      "header_glob": "/zoe/**",
+      "url": "https://nuclide-research.com/zoe/",
+      "title": "Who is Zoe | Creative Renaissance Intelligence (CRI) | NuClide Research",
+      "google_sites_embed_mode": "Full page embed",
+      "allow_sites_embed_csp": true
+    }
+  ],
+  "protected_non_embeddable_routes": [
+    {
+      "route": "/buy/",
+      "header_glob": "/buy/**",
+      "frame_ancestors": "'self'",
+      "embed_allowed": false,
+      "reason": "Option A commercial licensing route must always enforce frame-ancestors 'self' and never be framed externally."
+    },
+    {
+      "route": "/values/",
+      "header_glob": "/values/**",
+      "frame_ancestors": "'self'",
+      "embed_allowed": false,
+      "reason": "Governance and values route remains locked to same-origin framing under the default policy."
+    },
+    {
+      "route": "/",
+      "header_glob": "**",
+      "frame_ancestors": "'self'",
+      "embed_allowed": false,
+      "reason": "Root landing page and all non-showcase routes enforce strict same-origin framing."
+    }
+  ],
+  "workspace_pairing_checklist": [
+    "Share embedded Google Drive Docs, Slides, and Sheets inside portal.nuclide-research.com using curated public advisory or Workspace view-only permissions.",
+    "Never link private repositories (such as zoe-monorepo) or raw CAD, STL, DXF, SCAD, SDK, or firmware archives in Google Sites or Drive embeds.",
+    "Link outward via standard hyperlink to https://nuclide-research.com/buy/ rather than embedding the commercial licensing page.",
+    "Verify Content-Security-Policy response headers on /buy/ (frame-ancestors 'self') and showcase routes before publishing portal changes."
+  ],
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  }
+}

@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zoe-gam1-biomechanics"
+version = "0.1.0"
+description = "Zoe Swellmark GAM-1 Multi-Device Biomechanics Autonomy Monitor for computational biomechanics and assistive-robotics research instrumentation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = [
+    "biomechanics",
+    "assistive-robotics",
+    "exoskeleton",
+    "accessible-volume",
+    "layer-cake-integral",
+    "research-instrumentation",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["zoe_gam1*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

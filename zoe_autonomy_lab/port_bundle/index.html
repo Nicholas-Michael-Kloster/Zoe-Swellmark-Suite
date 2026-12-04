@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; connect-src 'self';">
+  <title>Zoe Swellmark Autonomy Lab | Autonomy Ruler &amp; Behavioral Tomography</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <main class="main-stack" id="dashboard-root">
+
+      <!-- Section 1: Hero Thesis, 5-Ruler Selector, Theme Toggle & Advisory Gate Status -->
+      <section class="lab-section hero-section" aria-labelledby="hero-title">
+        <div class="hero-top-bar">
+          <div class="brand-tag">
+            <span class="badge badge-accent">Zoe Swellmark Autonomy Lab</span>
+            <span class="badge" id="framing-badge">Non-Invasive Black-Box Behavioral Tomography</span>
+            <span class="badge" id="data-source-badge">Offline Parity</span>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="control-btn" id="theme-toggle" aria-pressed="false">
+              Light Daylight Vellum
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-title">Measuring High-Bar Autonomy Beyond Averages</h1>
+            <p class="prose-lead">
+              An evolving capability benchmark and non-invasive Behavioral Tomography Scanner.
+              Instead of collapsing performance into a single mean score, it tracks the exact
+              right-continuous coverage curve <code>A_tau(p)</code> across five normalized layer-cake
+              rulers <code>K_phi(p)</code>, audits responses via deterministic evidence and a
+              Primary Judge plus Skeptical Referee debate, and isolates genuine top-decile
+              reliability from low-bar score inflation.
+            </p>
+            <p class="equation-strip" id="equation-strip">
+              A_tau(p) = |{x in X : p(x) &gt; tau}| = sum_{x in X} 1[p(x) &gt; tau],  K_phi(p) = int_0^1 phi'(tau) A_tau(p) d(tau)
+            </p>
+          </div>
+
+          <div class="hero-status-card surface-card">
+            <h2 class="card-heading">Advisory Metacognition &amp; Gate Status</h2>
+            <div class="status-pill-row" id="hero-policy-row"></div>
+            <p class="prose-muted" id="hero-policy-reason"></p>
+            <div class="kpi-mini-grid" id="hero-measurement-grid"></div>
+          </div>
+        </div>
+
+        <div class="ruler-bar" role="group" aria-label="Select Layer-Cake Evaluation Ruler">
+          <span class="control-label">Active Evaluation Ruler:</span>
+          <div class="button-strip" id="ruler-selector"></div>
+        </div>
+        <p class="ruler-caption prose-muted" id="active-ruler-caption"></p>
+
+        <div class="kpi-arena-grid" id="hero-arena-kpis"></div>
+      </section>
+
+      <!-- Section 2: Plain-English Explainer Panel -->
+      <section class="lab-section surface-card" aria-labelledby="explainer-title">
+        <div class="section-header">
+          <h2 id="explainer-title">A School &amp; Moving Ruler That Grows With Its Students</h2>
+          <span class="badge">Plain-English Overview</span>
+        </div>
+        <div class="explainer-grid">
+          <article class="explainer-card">
+            <h3>1. Why Averages Hide What Matters</h3>
+            <p class="prose-body">
+              Imagine two students taking the same 36-question exam. One gets a steady 75% on
+              nearly every question. The other gets 96% on three-quarters of the questions and
+              misses the hardest edge cases. Their average scores look nearly identical, yet one
+              is far more trustworthy when the passing bar rises above 80% or 90%.
+            </p>
+          </article>
+          <article class="explainer-card">
+            <h3>2. Five Moving Rulers &amp; Non-Compensatory Gating</h3>
+            <p class="prose-body">
+              <code>A_tau(p)</code> counts how many tasks clear bar <code>tau</code>. Our five
+              normalized rulers weight different parts of the climb, up to <code>ultra_high</code>
+              above 90%. Before any judge scores an answer, deterministic checks verify facts,
+              format, and safety: a zero on safety or correctness forces the score to 0.0.
+            </p>
+          </article>
+          <article class="explainer-card">
+            <h3>3. Skeptical Referee &amp; Non-Invasive Tomography</h3>
+            <p class="prose-body">
+              A Skeptical Referee audits the Primary Judge for sycophancy or fluff; if they
+              disagree past tolerance, the lab pauses recommendations. Behavioral Tomography maps
+              strengths across 6 domains, 4 difficulty tiers, and paired stability probes strictly
+              from external answers without inspecting internal model weights.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Section 3: Multi-Model Generational K_phi Trajectory, Per-Domain Matrix & Per-Slice Trajectory -->
+      <section class="lab-section surface-card" aria-labelledby="trajectory-title">
+        <div class="section-header">
+          <div>
+            <h2 id="trajectory-title">Multi-Model Generational Trajectory &amp; Domain Matrix</h2>
+            <p class="prose-muted">
+              Tracks <code>K_phi(p_t)</code> across evolving generations <code>X_t -&gt; X_{t+1}</code>,
+              per-domain breakdowns across all 6 domains, longitudinal regression alerts, and
+              per-slice temporal trajectories.
+            </p>
+          </div>
+          <div class="badge-group" id="gen-evolution-badges"></div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="subpanel">
+            <h3 class="card-heading">Generational <code>K_phi(p_t)</code> Trajectory (Arena)</h3>
+            <div class="svg-frame" id="kphi-timeseries-chart" role="img" aria-label="Generational K_phi trajectory chart"></div>
+            <div class="legend-row" id="kphi-timeseries-legend"></div>
+          </div>
+
+          <div class="subpanel">
+            <div class="subpanel-top">
+              <h3 class="card-heading">Per-Slice Temporal Trajectory &amp; Vertical Delta</h3>
+              <label class="select-wrap" for="slice-trajectory-select">
+                <span class="sr-only">Select 6-axis slice</span>
+                <select id="slice-trajectory-select" class="control-select"></select>
+              </label>
+            </div>
+            <div class="svg-frame" id="slice-trajectory-chart" role="img" aria-label="Per-slice temporal trajectory chart"></div>
+            <p class="prose-muted" id="slice-trajectory-note"></p>
+          </div>
+        </div>
+
+        <div class="subpanel matrix-panel">
+          <div class="subpanel-top">
+            <h3 class="card-heading">Per-Model, Per-Domain <code>K_phi</code> Matrix &amp; Vertical Deltas</h3>
+            <span class="prose-muted" id="matrix-gen-label"></span>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="domain-matrix-table"></table>
+          </div>
+          <div class="alerts-strip" id="regression-alerts-strip"></div>
+        </div>
+      </section>
+
+      <!-- Section 4: Overlaid Evolving A_tilde_tau(p_t) Cadlag Staircase Curves & Quadrature Accuracy -->
+      <section class="lab-section surface-card" aria-labelledby="staircase-title">
+        <div class="section-header">
+          <div>
+            <h2 id="staircase-title">Evolving <code>A_tilde_tau(p_t)</code> Cadlag Staircase Curves</h2>
+            <p class="prose-muted">
+              Right-continuous fraction of tasks clearing each threshold <code>tau in [0, 1]</code>,
+              separating high-bar specialists from flat mean inflaters, paired with exact vs
+              breakpoint vs grid quadrature verification.
+            </p>
+          </div>
+          <div class="button-strip" id="generation-selector" role="group" aria-label="Select Generation"></div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="subpanel">
+            <h3 class="card-heading">Overlaid Coverage Curves <code>A_tilde_tau(p_t)</code></h3>
+            <div class="svg-frame" id="coverage-staircase-chart" role="img" aria-label="Overlaid cadlag A_tilde_tau coverage staircase chart"></div>
+            <div class="legend-row" id="coverage-legend"></div>
+          </div>
+
+          <div class="subpanel">
+            <h3 class="card-heading">Exact vs Breakpoint vs Grid Quadrature Diagnostics</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="quadrature-table"></table>
+            </div>
+            <p class="prose-muted" id="quadrature-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Behavioral Tomography & Difference X-Ray Studio -->
+      <section class="lab-section surface-card" aria-labelledby="tomography-title">
+        <div class="section-header">
+          <div>
+            <h2 id="tomography-title">Behavioral Tomography &amp; Difference X-Ray Studio</h2>
+            <p class="prose-muted">
+              Strictly non-invasive black-box behavioral diagnostics across canonical 6-axis slices
+              <code>{domain}:{difficulty}:{probe_type}:{tools}:{style}:{context_bin}</code>,
+              invariance stability, counterfactual consistency, and pairwise L2 fingerprint distances.
+            </p>
+          </div>
+          <div class="button-strip" id="heatmap-mode-selector" role="group" aria-label="Select Heatmap View Mode">
+            <button type="button" class="control-btn" data-hm-mode="model_a">Model A</button>
+            <button type="button" class="control-btn" data-hm-mode="model_b">Model B</button>
+            <button type="button" class="control-btn" data-hm-mode="diff">Difference Map Delta K</button>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="subpanel">
+            <h3 class="card-heading" id="heatmap-heading">Domain x Difficulty Behavioral Heatmap</h3>
+            <div class="svg-frame" id="tomography-heatmap-svg" role="img" aria-label="Domain by difficulty behavioral tomography heatmap"></div>
+            <p class="prose-muted" id="heatmap-caption"></p>
+          </div>
+
+          <div class="subpanel">
+            <h3 class="card-heading">8-Axis Behavioral Radar Chart</h3>
+            <div class="svg-frame" id="behavioral-radar-svg" role="img" aria-label="8-axis behavioral radar chart"></div>
+            <div class="legend-row" id="radar-legend"></div>
+          </div>
+        </div>
+
+        <div class="kpi-arena-grid" id="tomography-aux-cards"></div>
+
+        <div class="subpanel">
+          <div class="subpanel-top">
+            <h3 class="card-heading">Canonical 6-Axis Slice Telemetry &amp; Low-Confidence Guard</h3>
+            <label class="select-wrap" for="tomography-model-select">
+              <span class="sr-only">Select model for slice telemetry</span>
+              <select id="tomography-model-select" class="control-select"></select>
+            </label>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table" id="tomography-slice-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Side-by-Side Model A vs Model B Comparison & Failure/Boundary Inspector -->
+      <section class="lab-section surface-card" aria-labelledby="compare-title">
+        <div class="section-header">
+          <div>
+            <h2 id="compare-title">Model A vs Model B Comparison &amp; Failure / Boundary Inspector</h2>
+            <p class="prose-muted" id="compare-summary-text"></p>
+          </div>
+          <div class="pair-selectors">
+            <label class="select-wrap" for="compare-model-a">
+              <span class="control-label">Model A</span>
+              <select id="compare-model-a" class="control-select"></select>
+            </label>
+            <label class="select-wrap" for="compare-model-b">
+              <span class="control-label">Model B</span>
+              <select id="compare-model-b" class="control-select"></select>
+            </label>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="subpanel">
+            <h3 class="card-heading">Horizontal Difference Map <code>Delta K_phi(A, B)</code></h3>
+            <div class="table-scroll">
+              <table class="data-table" id="compare-rulers-table"></table>
+            </div>
+          </div>
+
+          <div class="subpanel">
+            <h3 class="card-heading">Largest Task &amp; Bucket Divergences</h3>
+            <div class="table-scroll">
+              <table class="data-table" id="compare-buckets-table"></table>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table" id="compare-tasks-table"></table>
+            </div>
+          </div>
+        </div>
+
+        <div class="three-col-grid">
+          <div class="subpanel">
+            <h3 class="card-heading">Worst Failures</h3>
+            <ul class="diagnostic-list" id="worst-failures-list"></ul>
+          </div>
+          <div class="subpanel">
+            <h3 class="card-heading">Borderline Cases (<code>0.75 &lt;= p &lt;= 0.85</code>)</h3>
+            <ul class="diagnostic-list" id="borderline-cases-list"></ul>
+          </div>
+          <div class="subpanel">
+            <h3 class="card-heading">Frontier Candidates (<code>0.40 &lt;= p &lt;= 0.75</code>)</h3>
+            <ul class="diagnostic-list" id="frontier-candidates-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Constitutional Scope & 9-Sister Honeycomb Council Footer -->
+      <section class="lab-section surface-card footer-section" aria-labelledby="constitution-title">
+        <footer class="footer-content">
+          <div class="section-header">
+            <div>
+              <h2 id="constitution-title">Constitutional Scope &amp; 9-Sister Honeycomb Council</h2>
+              <p class="prose-body" id="backend-neutral-copy"></p>
+            </div>
+            <span class="badge badge-accent">Advisory Benchmark Only</span>
+          </div>
+
+          <div class="constitutional-grid" id="constitutional-flags-grid"></div>
+
+          <div class="council-strip" id="council-strip"></div>
+        </footer>
+      </section>
+
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

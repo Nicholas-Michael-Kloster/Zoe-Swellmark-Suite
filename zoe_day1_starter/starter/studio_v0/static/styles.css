@@ -1,0 +1,441 @@
+:root,
+[data-theme="light"] {
+  --paper: #E8F0EC;
+  --surface: #DCE7E1;
+  --card: #F4F9F6;
+  --ink: #0E1916;
+  --ink2: #1B2B26;
+  --mute: #31453F;
+  --hair: #BCCBC5;
+  --accent: #165B47;
+  --accent-btn-text: #FFFFFF;
+  --accent-text: #0F4535;
+  --accent-2: #8E3A2A;
+  --accent-2-text: #6B281B;
+  --error-bg: #FBF1EE;
+  --track: #D0DDD7;
+  --safe-bar: #165B47;
+  --good-bar: #1E6E57;
+  --very-good-bar: #8E3A2A;
+}
+
+[data-theme="dark"] {
+  --paper: #0A1411;
+  --surface: #182B24;
+  --card: #11201B;
+  --ink: #EEF5F2;
+  --ink2: #D2E0DB;
+  --mute: #A8BFB7;
+  --hair: #29423B;
+  --accent: #349E7C;
+  --accent-btn-text: #0A1411;
+  --accent-text: #6AD7B2;
+  --accent-2: #D97562;
+  --accent-2-text: #F29C8B;
+  --error-bg: #261411;
+  --track: #1F352E;
+  --safe-bar: #349E7C;
+  --good-bar: #6AD7B2;
+  --very-good-bar: #D97562;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, "Liberation Serif", "Times New Roman", serif;
+  font-weight: 400;
+}
+
+h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.15;
+}
+
+h3 {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Liberation Sans", sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0 0 12px 0;
+  color: var(--ink2);
+}
+
+.measure {
+  max-width: 65ch;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--hair);
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-kicker {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.brand-title {
+  font-size: clamp(28px, 3.6vw, 38px);
+  line-height: 1.1;
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.status-pill,
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: var(--card);
+  color: var(--ink2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 4px 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.meta-pills,
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.narrative-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.beat-card {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.beat-card p {
+  margin-bottom: 0;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kpi-tile {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kpi-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+.kpi-value {
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.kpi-hex {
+  font-family: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--accent-text);
+  word-break: break-all;
+}
+
+.bars-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.bar-title {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.bar-pct {
+  font-family: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, Menlo, monospace;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.bar-svg {
+  width: 100%;
+  height: 16px;
+  display: block;
+}
+
+.bar-track {
+  fill: var(--track);
+}
+
+.bar-safe {
+  fill: var(--safe-bar);
+}
+
+.bar-good {
+  fill: var(--good-bar);
+}
+
+.bar-very-good {
+  fill: var(--very-good-bar);
+}
+
+.comparison-wrap {
+  border-top: 1px solid var(--hair);
+  padding-top: 20px;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.parity-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.parity-table th,
+.parity-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--hair);
+  color: var(--ink2);
+}
+
+.parity-table th {
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--surface);
+}
+
+.status-banner {
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.status-banner.status-error {
+  background: var(--error-bg);
+  border-color: var(--accent-2);
+  color: var(--accent-2-text);
+}
+
+.analyzer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.input-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.input-block label {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.text-input,
+.file-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--hair);
+  background: var(--card);
+  color: var(--ink);
+  font-family: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, Menlo, monospace;
+  font-size: 14px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-btn-text);
+}
+
+[data-theme="dark"] .btn-primary {
+  background: var(--accent-text);
+  color: var(--accent-btn-text);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--hair);
+}
+
+.btn:focus-visible,
+.text-input:focus-visible,
+.file-input:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.footer-band {
+  border-top: 1px solid var(--hair);
+  background: var(--surface);
+  padding: 12px 0 28px 0;
+}
+
+.constitution-card {
+  background: var(--card);
+  border: 1px solid var(--hair);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.constitution-card h2 {
+  margin-bottom: 10px;
+}
+
+.flag-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.flag-list li {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hair);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "DejaVu Sans Mono", "Liberation Mono", ui-monospace, Menlo, monospace;
+  font-size: 13px;
+}

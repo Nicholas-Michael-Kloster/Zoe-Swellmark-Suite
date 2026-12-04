@@ -1,0 +1,18 @@
+# AUTONOMY_P_LOG v1
+# advisory_only=true clinical_action_authorized=false
+# subject_id=subj03
+# session_id=wk1_ctrl_v4
+# p_type=ARM_REACH
+# controller_version=ctrl_v4
+# week_of_rehab=1
+# count=10
+0.4109664111569825
+0.5420888778145513
+0.5318998494791594
+0.5026363791914181
+0.4739696758846455
+0.4683312647598307
+0.4041871557623162
+0.1336752811655527
+0.5291127883886233
+0.5136051276648025

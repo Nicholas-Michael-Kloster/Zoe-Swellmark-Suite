@@ -1,0 +1,18 @@
+# AUTONOMY_P_LOG v1
+# advisory_only=true clinical_action_authorized=false
+# subject_id=subj04
+# session_id=wk1_ctrl_v4
+# p_type=KNEE_GAIT
+# controller_version=ctrl_v4
+# week_of_rehab=1
+# count=10
+0.5384787683221581
+0.6597175737720642
+0.6877952687152590
+0.6947649539421377
+0.7303957273339983
+0.7059000848421007
+0.5587000215913814
+0.1742527804746378
+0.6976550849541950
+0.7073207046357912

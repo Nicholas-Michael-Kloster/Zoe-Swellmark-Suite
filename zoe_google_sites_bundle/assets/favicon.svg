@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Zoe Faceted Ruby GEM Emblem">
+  <defs>
+    <linearGradient id="rubyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#300816"/>
+      <stop offset="100%" stop-color="#17040B"/>
+    </linearGradient>
+    <linearGradient id="rubyTop" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF758F"/>
+      <stop offset="100%" stop-color="#F43F5E"/>
+    </linearGradient>
+    <linearGradient id="rubyBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E11D48"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="24" fill="url(#rubyBg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="20" fill="none" stroke="#9F1239" stroke-width="2"/>
+  <polygon points="64,12 109,38 109,90 64,116 19,90 19,38" fill="none" stroke="#18B8BF" stroke-width="2" opacity="0.72"/>
+  <polygon points="39,34 89,34 103,54 64,99 25,54" fill="url(#rubyBody)" stroke="#FDE2E7" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="39,34 89,34 78,54 50,54" fill="url(#rubyTop)"/>
+  <polygon points="39,34 50,54 25,54" fill="#FB7185"/>
+  <polygon points="89,34 103,54 78,54" fill="#BE123C"/>
+  <polygon points="50,54 78,54 64,99" fill="#F43F5E"/>
+  <polygon points="25,54 50,54 64,99" fill="#9F1239"/>
+  <polygon points="78,54 103,54 64,99" fill="#881337"/>
+  <circle cx="64" cy="12" r="3" fill="#F8CC30"/>
+</svg>

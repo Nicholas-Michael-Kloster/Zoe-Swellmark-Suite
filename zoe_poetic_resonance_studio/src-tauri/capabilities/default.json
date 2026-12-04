@@ -1,0 +1,19 @@
+{
+  "identifier": "default",
+  "description": "Default desktop and Android capabilities for Poetic Resonance Studio",
+  "windows": [
+    "main"
+  ],
+  "platforms": [
+    "linux",
+    "macOS",
+    "windows",
+    "android",
+    "iOS"
+  ],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:default"
+  ]
+}

@@ -1,0 +1,40 @@
+# Compiled C99 / C++17 / Rust artifacts
+c99/zoe_edge_cli
+c99/autocon
+*.o
+cpp17/zoe_edge_cli
+*.rlib
+rust/libzoe_edge.rlib
+rust/zoe_edge_cli
+rust/zoe_edge_tests
+rust/target/
+*.dSYM/
+
+# Python caches, test artifacts, and packaging
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Local pseudonym vault, runtime retention stores, and temporary exports
+local_pseudonym_vault.json
+*.vault.json
+vault/
+retention_store/
+exports/
+*.pbin.tmp
+*.p.tmp
+*.tmp
+*.log
+
+# Editor / OS clutter
+.DS_Store
+*.swp
+*.swo
+*~

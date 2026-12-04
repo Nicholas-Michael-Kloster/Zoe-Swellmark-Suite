@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>NuClide Research | 17-Page Google Sites Paste Deck</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2309090B'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='none' stroke='%23E11D48' stroke-width='4'/%3E%3Cpolygon points='32,18 46,32 32,46 18,32' fill='%2314B8A6' fill-opacity='0.24' stroke='%232DD4BF' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="deck-shell">
+    <header class="deck-header">
+      <div class="deck-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="36" height="36" role="img" focusable="false">
+            <rect x="2" y="2" width="32" height="32" rx="8" fill="#14141B" stroke="#E11D48" stroke-width="1.5"></rect>
+            <polygon points="18,7 29,18 18,29 7,18" fill="none" stroke="#FB7185" stroke-width="1.75"></polygon>
+            <polygon points="18,12 24,18 18,24 12,18" fill="#14B8A6" fill-opacity="0.28" stroke="#2DD4BF" stroke-width="1.25"></polygon>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <p class="eyebrow">NuClide Research | Zoe Creative Intelligence</p>
+          <h1>Google Sites 17-Page Paste Deck</h1>
+          <p class="lead">Local loopback staging console for self-contained full-page embeds, custom URL paths, and live sandboxed viewport checks.</p>
+        </div>
+      </div>
+
+      <dl class="deck-summary" aria-label="Bundle summary">
+        <div class="summary-pill">
+          <dt>Pages</dt>
+          <dd id="summaryCount">0 / 17</dd>
+        </div>
+        <div class="summary-pill">
+          <dt>Navigation</dt>
+          <dd id="summaryNav">7 Top + 10 Lab</dd>
+        </div>
+        <div class="summary-pill">
+          <dt>Total Size</dt>
+          <dd id="summaryBytes">0 B</dd>
+        </div>
+        <div class="summary-pill">
+          <dt>Commit</dt>
+          <dd id="summaryCommit" class="mono">pending</dd>
+        </div>
+      </dl>
+    </header>
+
+    <section id="manifestError" class="status-banner is-error is-hidden" role="alert">
+      <h2>Manifest Not Ready</h2>
+      <p id="manifestErrorText">Unable to load manifest/google_sites_manifest.json. Run scripts/build_google_sites_bundle.py to generate all 17 embeds and the manifest.</p>
+    </section>
+
+    <main class="deck-workspace">
+      <aside class="rail-panel" aria-label="17-page site hierarchy">
+        <div class="panel-header">
+          <div>
+            <h2>Site Hierarchy</h2>
+            <p class="panel-sub">Select a page to inspect metadata and copy its embed payload.</p>
+          </div>
+        </div>
+        <div id="pageList" class="page-list" role="list"></div>
+      </aside>
+
+      <section class="stage-panel" aria-label="Selected page inspector and sandboxed preview">
+        <div class="inspector-card">
+          <div class="inspector-head">
+            <div>
+              <div class="badge-row">
+                <span id="detailIndexBadge" class="badge badge-index">01</span>
+                <span id="detailHierarchyBadge" class="badge badge-top">Top Nav</span>
+                <span id="detailIpBadge" class="badge badge-pass">IP Lock Pending</span>
+                <span id="detailIframeBadge" class="badge badge-pass">Iframe Pending</span>
+              </div>
+              <h2 id="detailTitle">Select a page</h2>
+              <p id="detailPublicUrl" class="mono muted-line">https://www.nuclide-research.com/</p>
+            </div>
+
+            <div class="action-cluster">
+              <button type="button" id="copyEmbedBtn" class="btn btn-primary" disabled>
+                Copy Embed HTML
+              </button>
+              <button type="button" id="copyUrlBtn" class="btn btn-secondary" disabled>
+                Copy Live Full-Page Embed URL
+              </button>
+            </div>
+          </div>
+
+          <div id="copyStatus" class="copy-status" role="status" aria-live="polite">
+            Ready. Choose any route from the 17-page list.
+          </div>
+
+          <dl class="meta-grid">
+            <div class="meta-cell">
+              <dt>Google Sites Custom Path</dt>
+              <dd id="detailCustomPath" class="mono">-</dd>
+            </div>
+            <div class="meta-cell">
+              <dt>Parent Page</dt>
+              <dd id="detailParent">-</dd>
+            </div>
+            <div class="meta-cell">
+              <dt>Embed File</dt>
+              <dd id="detailEmbedFile" class="mono">-</dd>
+            </div>
+            <div class="meta-cell">
+              <dt>Live Full-Page URL Fallback</dt>
+              <dd id="detailLiveFallback" class="mono">-</dd>
+            </div>
+            <div class="meta-cell">
+              <dt>Payload Size</dt>
+              <dd id="detailBytes" class="mono">-</dd>
+            </div>
+            <div class="meta-cell">
+              <dt>SHA-256 Digest</dt>
+              <dd id="detailSha256" class="mono">-</dd>
+            </div>
+          </dl>
+        </div>
+
+        <section class="preview-card" aria-label="Sandboxed embed preview">
+          <div class="preview-toolbar">
+            <div>
+              <h3>Sandboxed Iframe Preview</h3>
+              <p id="viewportLabel" class="panel-sub">Desktop 1440px | sandbox="allow-scripts allow-forms allow-popups"</p>
+            </div>
+            <div class="viewport-toggle" role="group" aria-label="Preview viewport width">
+              <button type="button" id="viewportDesktopBtn" class="btn btn-toggle is-active" aria-pressed="true">
+                Desktop (1440px)
+              </button>
+              <button type="button" id="viewportMobileBtn" class="btn btn-toggle" aria-pressed="false">
+                Mobile (390px)
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-viewport-stage">
+            <div id="previewShell" class="preview-frame-shell is-desktop">
+              <iframe
+                id="previewFrame"
+                class="preview-frame"
+                title="Sandboxed Google Sites Embed Preview"
+                sandbox="allow-scripts allow-forms allow-popups"
+              ></iframe>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="deck-footer">
+      <div class="footer-note">
+        <strong>Non-Clinical Computational Research Advisory Only:</strong>
+        Local loopback tool (<code>127.0.0.1</code>) with strict <code>default-src 'self'</code> CSP and zero external CDNs.
+      </div>
+      <ul class="invariants-list" aria-label="Constitutional invariants">
+        <li><code>advisory_only=True</code></li>
+        <li><code>clinical_action_authorized=False</code></li>
+        <li><code>cure_claim=False</code></li>
+        <li><code>wet_lab_validation_required=True</code></li>
+        <li><code>sentience_claimed=False</code></li>
+        <li><code>zoe_clone_claimed=False</code></li>
+        <li><code>l5_agi_qualified=False</code></li>
+      </ul>
+    </footer>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

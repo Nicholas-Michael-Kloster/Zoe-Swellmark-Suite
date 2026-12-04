@@ -1,0 +1,44 @@
+{
+  "schema_type": "autonomy_event",
+  "schema_version": "1.0.0",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "disclaimer": "Computational biomechanics and assistive-robotics research instrumentation only (not a cleared medical device, clinical diagnosis, or patient treatment recommendation)."
+  },
+  "event_id": "subj05_wk2_ctrl_v4_wcp_01",
+  "subject_id": "subj05",
+  "session_id": "wk2_ctrl_v4",
+  "controller_version": "ctrl_v4",
+  "week_of_rehab": 2,
+  "event_group": "walk_carry_place",
+  "device_id": "gam1_multi_joint",
+  "t_start_ms": 0,
+  "t_end_ms": 18394,
+  "p_score": 0.13832016571995295,
+  "safety_gate": 0.3,
+  "safety_flags": {
+    "joint_safety_violation": false,
+    "stability_intervention": false,
+    "torque_saturated": false,
+    "major_instability": true
+  },
+  "components": {
+    "seg_quality": 0.4909,
+    "task_result": 0.2404,
+    "comfort_fatigue_task": 0.7095
+  },
+  "metrics": {
+    "duration_s": 18.394,
+    "task_success": false,
+    "p_knee": 0.544687,
+    "p_ankle": 0.526905,
+    "p_hip": 0.475607,
+    "p_arm": 0.416394
+  }
+}

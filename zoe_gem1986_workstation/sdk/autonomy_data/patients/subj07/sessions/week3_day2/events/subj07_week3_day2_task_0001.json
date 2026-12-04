@@ -1,0 +1,63 @@
+{
+  "event_id": "subj07_week3_day2_task_0001",
+  "patient_id": "subj07",
+  "session_id": "week3_day2",
+  "timestamp_start": "2026-12-03T10:35:00.000Z",
+  "timestamp_end": "2026-12-03T10:35:14.200Z",
+  "environment": "clinic-floor",
+  "device_context": {
+    "devices": [
+      {
+        "device_type": "knee_exo",
+        "device_model": "KneeExo_V5",
+        "side": "left",
+        "assist_mode": "adaptive_v5"
+      },
+      {
+        "device_type": "ankle_exo",
+        "device_model": "AnkleExo_A2",
+        "side": "left",
+        "assist_mode": "dorsi_push_v2"
+      },
+      {
+        "device_type": "arm_robot",
+        "device_model": "ArmRobot_R1",
+        "side": "right",
+        "assist_mode": "assist_as_needed"
+      }
+    ]
+  },
+  "task_context": {
+    "task_type": "functional_task",
+    "task_name": "walk_carry_place",
+    "rehab_phase": "early",
+    "target_description": "Walk 6m carrying cup and place on counter target"
+  },
+  "signals_summary": {
+    "knee_p_mean": 0.831,
+    "ankle_p_mean": 0.81,
+    "arm_p_mean": 0.797,
+    "task_success": true,
+    "task_duration_s": 13.41
+  },
+  "patient_ratings": {
+    "comfort": 0.84,
+    "pain": 0.07,
+    "fatigue": 0.36
+  },
+  "safety_flags": {
+    "instability": false,
+    "aborted": false
+  },
+  "scores": {
+    "p_raw": 0.896,
+    "p_type": "task_walk_carry_place",
+    "components": {
+      "limb_coord": 0.8072,
+      "task_completion": 1.0,
+      "pacing": 1.0,
+      "comfort_pain": 0.885
+    },
+    "p_version": "exo_autonomy_task_v1"
+  }
+}

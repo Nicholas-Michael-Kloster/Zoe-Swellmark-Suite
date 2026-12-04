@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <link rel="icon" href="data:,">
+  <title>Zoe Swellmark AM-1 Autonomy Monitor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <p class="eyebrow">ZOE SWELLMARK AM-1 EDGE MONITOR (LOOPBACK 127.0.0.1)</p>
+        <h1>AM-1 Autonomy Monitor</h1>
+      </div>
+      <div class="status-pill" id="connection-status">Ready (advisory_only=True)</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card notice-banner" aria-label="Constitutional Non-Clinical Notice">
+      <strong>Non-Clinical Research &amp; Instrumentation Prototype:</strong>
+      <span>
+        advisory_only=True | clinical_action_authorized=False | cure_claim=False |
+        wet_lab_validation_required=True | sentience_claimed=False | l5_agi_qualified=False
+      </span>
+    </section>
+
+    <section class="card controls-panel" aria-label="Session Controls">
+      <div class="controls-grid">
+        <div class="field">
+          <label for="subject-select">Subject ID</label>
+          <select id="subject-select"></select>
+        </div>
+        <div class="field">
+          <label for="session-select">Session ID</label>
+          <select id="session-select"></select>
+        </div>
+        <div class="field">
+          <label for="demo-subject">New Demo Subject</label>
+          <input id="demo-subject" type="text" value="SUBJ001" maxlength="64">
+        </div>
+        <div class="field">
+          <label for="demo-session">New Demo Session</label>
+          <input id="demo-session" type="text" value="S_DEMO" maxlength="64">
+        </div>
+      </div>
+      <div class="button-row">
+        <button id="btn-run-demo" type="button" class="btn btn-primary">Run Demo Session</button>
+        <button id="btn-refresh" type="button" class="btn btn-secondary">Refresh Cartridge Data</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Session Autonomy Metrics">
+      <article class="card kpi-card">
+        <h2>Mean Autonomy p</h2>
+        <p class="kpi-value" id="kpi-mean-p">--</p>
+        <p class="kpi-sub" id="kpi-cycles">0 cycles</p>
+      </article>
+      <article class="card kpi-card">
+        <h2>Bandpass A_0.5 / A_0.7</h2>
+        <p class="kpi-value" id="kpi-a-band">--</p>
+        <p class="kpi-sub" id="kpi-a085">A_0.85: --</p>
+      </article>
+      <article class="card kpi-card">
+        <h2>K_phi Integrals</h2>
+        <p class="kpi-value" id="kpi-k-uniform">--</p>
+        <p class="kpi-sub" id="kpi-k-kernels">Early: -- | Late: --</p>
+      </article>
+      <article class="card kpi-card">
+        <h2>Instability Alerts</h2>
+        <p class="kpi-value" id="kpi-alerts">--</p>
+        <p class="kpi-sub" id="kpi-modality">Modality: KNEE_GAIT</p>
+      </article>
+    </section>
+
+    <section class="card" aria-label="Black Box FDR Rewind Timeline">
+      <div class="section-head">
+        <h2>Black Box FDR Timeline (AUTONOMY_BLACKBOX_FDR_V1)</h2>
+        <span class="meta-label" id="fdr-meta">No blackbox loaded</span>
+      </div>
+      <canvas id="fdr-canvas" width="960" height="260"></canvas>
+      <div id="marker-list" class="marker-list"></div>
+    </section>
+
+    <section class="card" aria-label="Multi-Session Autonomy Trend">
+      <div class="section-head">
+        <h2>Multi-Session Autonomy Trend</h2>
+        <span class="meta-label" id="trend-meta">0 sessions</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Session</th>
+              <th>Cycles</th>
+              <th>mean_p</th>
+              <th>A_0.5</th>
+              <th>A_0.7</th>
+              <th>A_0.85</th>
+              <th>K_uniform</th>
+              <th>Alerts</th>
+            </tr>
+          </thead>
+          <tbody id="trend-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Cycle Breakdown">
+      <div class="section-head">
+        <h2>Per-Cycle Knee Autonomy Breakdown</h2>
+        <span class="meta-label" id="cycles-meta">0 rows</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Cycle</th>
+              <th>Window (s)</th>
+              <th>p_value</th>
+              <th>A_0.5,w</th>
+              <th>A_0.7,w</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="cycles-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

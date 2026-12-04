@@ -1,0 +1,28 @@
+{
+  "name": "poetic-resonance-studio",
+  "private": true,
+  "version": "0.2.0",
+  "description": "Tauri 2.0 (Rust + WebGPU) Accessible-Volume Poetic Resonance Studio for Linux and Android",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "android:init": "tauri android init && python3 scripts/patch_android_audio.py",
+    "android:dev": "tauri android dev",
+    "android:build": "tauri android build",
+    "test:math": "node scripts/verify_math.mjs"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.8.1",
+    "@tauri-apps/api": "^2.2.0",
+    "chart.js": "^4.4.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0",
+    "vite": "^6.0.5"
+  }
+}

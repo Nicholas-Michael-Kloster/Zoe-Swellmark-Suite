@@ -1,0 +1,18 @@
+# AUTONOMY_P_LOG v1
+# advisory_only=true clinical_action_authorized=false
+# subject_id=subj04
+# session_id=wk6_ctrl_v5
+# p_type=ANKLE_GAIT
+# controller_version=ctrl_v5
+# week_of_rehab=6
+# count=10
+0.9011542076841814
+0.8648877573382010
+0.8553994407687595
+0.8951206245625065
+0.9423876601078552
+0.9332912069032511
+0.9211354036001349
+0.9446519590047078
+0.8977638517086168
+0.8527139772887452

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zoe-tomography-arena"
+version = "0.1.0"
+description = "Zoe Swellmark Behavioral Tomography and Draughts Arena: universal master A_tau(p) / K_phi ruler across 6 worlds, formal tomography theorems, cross-domain resonance bandpass, Trait Lab, and dual-evolving Draughts arena."
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+zoe-tomography-arena = "zoe_tomography_arena.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["zoe_tomography_arena*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

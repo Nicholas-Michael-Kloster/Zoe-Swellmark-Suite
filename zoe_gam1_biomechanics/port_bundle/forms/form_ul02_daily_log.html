@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'" />
+  <title>FORM UL-02 - Upper-Limb Assistive Robot Daily Session Block Checklist</title>
+  <link rel="stylesheet" href="forms.css" />
+</head>
+<body>
+  <nav class="nav-links no-print" aria-label="Form navigation">
+    <a class="nav-pill" href="form_ul01_setup.html">FORM UL-01: Setup &amp; Calibration</a>
+    <a class="nav-pill" href="form_ul02_daily_log.html">FORM UL-02: Daily Session Log</a>
+  </nav>
+
+  <main class="form-sheet">
+    <section class="const-banner" aria-label="Non-clinical constitutional framing">
+      <div class="const-title">Research Instrumentation Only - Non-Clinical Boundary</div>
+      <p class="measure">
+        Computational biomechanics and assistive-robotics research instrumentation only (not a cleared medical device, clinical diagnosis, or patient treatment recommendation). All safety drift flags are strictly advisory.
+      </p>
+      <div class="const-flags">
+        advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False
+      </div>
+    </section>
+
+    <header class="form-header">
+      <div>
+        <div class="form-kicker">Zoe Swellmark GAM-1 &middot; ArmRobot_R1 Daily Session Log</div>
+        <h1>Daily Session Block Checklist - Upper-Limb Assistive Robot</h1>
+        <p class="form-subtitle measure">
+          Per-block reach logging, subjective ratings, safety-gate checks, and post-session <span class="mono">A_tau(p)</span> / <span class="mono">K_phi</span> summary readout.
+        </p>
+      </div>
+      <div class="form-badge">FORM UL-02 &middot; Daily Log</div>
+    </header>
+
+    <section class="meta-grid" aria-label="Session metadata">
+      <div class="field-group">
+        <label class="field-label" for="ul02ParticipantCode">Participant Code (subjXX)</label>
+        <input class="text-input mono" id="ul02ParticipantCode" name="participant_code" type="text" placeholder="subj07" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="ul02SessionDate">Session Date</label>
+        <input class="text-input mono" id="ul02SessionDate" name="session_date" type="date" />
+      </div>
+      <div class="field-group">
+        <span class="field-label">Phase</span>
+        <div class="check-row" role="group" aria-label="Phase">
+          <label class="check-option"><input type="radio" name="session_phase" value="early" /> Early</label>
+          <label class="check-option"><input type="radio" name="session_phase" value="middle" /> Middle</label>
+          <label class="check-option"><input type="radio" name="session_phase" value="late" /> Late</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <span class="field-label">Robot Mode</span>
+        <div class="check-row" role="group" aria-label="Robot Mode">
+          <label class="check-option"><input type="checkbox" name="mode_assist_as_needed" /> Assist-as-needed</label>
+          <label class="check-option"><input type="checkbox" name="mode_gravity_support" /> Gravity support</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="ul02TargetPattern">Target Pattern</label>
+        <input class="text-input" id="ul02TargetPattern" name="target_pattern" type="text" placeholder="Forward 3D / Cup-lift / Grid" />
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="ul02Sec1Heading">
+      <h2 class="section-heading" id="ul02Sec1Heading">1. Reach Block Execution Log (10-15 Reaches per Block)</h2>
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th scope="col">Block ID &amp; Tablet Logging</th>
+            <th scope="col">Comfort (0-10)</th>
+            <th scope="col">Pain (0-10)</th>
+            <th scope="col">Fatigue (0-10)</th>
+            <th scope="col">Notes / Compensation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="inline-checks">
+                <strong>B1:</strong>
+                <label class="check-option"><input type="checkbox" name="b1_start" /> Start</label>
+                <label class="check-option"><input type="checkbox" name="b1_logged" /> Logged</label>
+              </div>
+            </td>
+            <td><input class="score-input" type="text" name="b1_comfort" aria-label="Block 1 comfort 0 to 10" placeholder="/10" /></td>
+            <td><input class="score-input" type="text" name="b1_pain" aria-label="Block 1 pain 0 to 10" placeholder="/10" /></td>
+            <td><input class="score-input" type="text" name="b1_fatigue" aria-label="Block 1 fatigue 0 to 10" placeholder="/10" /></td>
+            <td><input class="text-input" type="text" name="b1_notes" aria-label="Block 1 notes and compensation" /></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="inline-checks">
+                <strong>B2:</strong>
+                <label class="check-option"><input type="checkbox" name="b2_start" /> Start</label>
+                <label class="check-option"><input type="checkbox" name="b2_logged" /> Logged</label>
+              </div>
+            </td>
+            <td><input class="score-input" type="text" name="b2_comfort" aria-label="Block 2 comfort 0 to 10" placeholder="/10" /></td>
+            <td><input class="score-input" type="text" name="b2_pain" aria-label="Block 2 pain 0 to 10" placeholder="/10" /></td>
+            <td><input class="score-input" type="text" name="b2_fatigue" aria-label="Block 2 fatigue 0 to 10" placeholder="/10" /></td>
+            <td><input class="text-input" type="text" name="b2_notes" aria-label="Block 2 notes and compensation" /></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="inline-checks">
+                <strong>B3:</strong>
+                <label class="check-option"><input type="checkbox" name="b3_start" /> Start</label>
+                <label class="check-option"><input type="checkbox" name="b3_logged" /> Logged</label>
+              </div>
+            </td>
+            <td><input class="score-input" type="text" name="b3_comfort" aria-label="Block 3 comfort 0 to 10" placeholder="/10" /></td>
+            <td><input class="score-input" type="text" name="b3_pain" aria-label="Block 3 pain 0 to 10" placeholder="/10" /></td>
+            <td><input class="score-input" type="text" name="b3_fatigue" aria-label="Block 3 fatigue 0 to 10" placeholder="/10" /></td>
+            <td><input class="text-input" type="text" name="b3_notes" aria-label="Block 3 notes and compensation" /></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="inline-checks">
+                <strong>B4:</strong>
+                <label class="check-option"><input type="checkbox" name="b4_start" /> Start</label>
+                <label class="check-option"><input type="checkbox" name="b4_logged" /> Logged</label>
+              </div>
+            </td>
+            <td><input class="score-input" type="text" name="b4_comfort" aria-label="Block 4 comfort 0 to 10" placeholder="/10" /></td>
+            <td><input class="score-input" type="text" name="b4_pain" aria-label="Block 4 pain 0 to 10" placeholder="/10" /></td>
+            <td><input class="score-input" type="text" name="b4_fatigue" aria-label="Block 4 fatigue 0 to 10" placeholder="/10" /></td>
+            <td><input class="text-input" type="text" name="b4_notes" aria-label="Block 4 notes and compensation" /></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="safety-rule-box">
+        <strong>Pain / Abort Safety-Gate Rule:</strong> If normalized <span class="mono">pain_rating &gt; 0.60</span> (or &gt; 6/10), hardware torque limit trips, or <span class="mono">ADVISORY_PAUSE_REVIEW</span> triggers (rolling <span class="mono">A_0.50</span> drop &gt;= 0.15, <span class="mono">A_0.50 &lt; 0.60</span>, or &gt;= 2 safety/pain flags), pause the block immediately and flag the trial (<span class="mono">advisory_only=True</span>).
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="ul02Sec2Heading">
+      <h2 class="section-heading" id="ul02Sec2Heading">2. Research Operator Observations</h2>
+      <div class="field-group">
+        <label class="field-label" for="ul02Observations">Note overhead reach hesitation, trunk lean, shoulder hike, grip stability, or aborted trials:</label>
+        <textarea class="textarea-input" id="ul02Observations" name="operator_observations" placeholder="Document kinematic observations, compensation patterns, or E-stop/abort events..."></textarea>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="ul02Sec3Heading">
+      <h2 class="section-heading" id="ul02Sec3Heading">3. Post-Session Autonomy Pipeline &amp; Summary Readout</h2>
+      <div class="check-stack">
+        <label class="check-option">
+          <input type="checkbox" name="post_packet_integrity" />
+          <span>End tablet session logging and verify force/pose packet integrity (<span class="mono">CAN 0x100-0x103</span> + <span class="mono">SHA256SUMS.cartridge</span>)</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="post_segment_parm" />
+          <span>Segment reach episodes <span class="mono">X_arm,t</span> and compute <span class="mono">p_arm(x)</span> per episode (applying pain/abort safety gates)</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="post_compute_atau" />
+          <span>Compute normalized coverage <span class="mono">A_tilde_tau^arm</span> (<span class="mono">tau = 0.50, 0.70, 0.85</span>) and phase-weighted <span class="mono">K_phi^arm</span></span>
+        </label>
+      </div>
+
+      <div class="readout-box">
+        <div class="readout-title">Computed Session Autonomy Metrics (Sync with Body-Wide Research Card)</div>
+        <div class="readout-grid">
+          <div class="field-group">
+            <label class="field-label" for="ul02EpisodesCount">Episodes |X|</label>
+            <input class="text-input mono" id="ul02EpisodesCount" name="episodes_count" type="text" placeholder="20" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ul02MeanParm">Mean <span class="mono">p_arm</span></label>
+            <input class="text-input mono" id="ul02MeanParm" name="mean_p_arm" type="text" placeholder="0.000" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ul02KPhiArm"><span class="mono">K_phi^arm</span></label>
+            <input class="text-input mono" id="ul02KPhiArm" name="k_phi_arm" type="text" placeholder="0.000" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ul02A050"><span class="mono">A_tilde_0.50</span> (OK %)</label>
+            <input class="text-input mono" id="ul02A050" name="a_tilde_050_pct" type="text" placeholder="%" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ul02A070"><span class="mono">A_tilde_0.70</span> (Good %)</label>
+            <input class="text-input mono" id="ul02A070" name="a_tilde_070_pct" type="text" placeholder="%" />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="ul02A085"><span class="mono">A_tilde_0.85</span> (High %)</label>
+            <input class="text-input mono" id="ul02A085" name="a_tilde_085_pct" type="text" placeholder="%" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="signoff-grid" aria-label="Pipeline Log and Operator Sign-Off">
+      <div class="field-group">
+        <label class="field-label" for="ul02SignOff">Research Operator Sign-Off</label>
+        <input class="text-input" id="ul02SignOff" name="operator_signoff" type="text" placeholder="Signature / Operator ID" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="ul02LogId">Pipeline Log ID / Timestamp</label>
+        <input class="text-input mono" id="ul02LogId" name="pipeline_log_id" type="text" placeholder="SUBJ07_WEEK3_ARM_REACH" />
+      </div>
+    </section>
+
+    <footer class="form-footer">
+      <span>ArmRobot_R1 Computational Autonomy Instrumentation (Non-Clinical Research Only)</span>
+      <span>FORM UL-02 &middot; Form Page 2 of 2</span>
+    </footer>
+  </main>
+</body>
+</html>

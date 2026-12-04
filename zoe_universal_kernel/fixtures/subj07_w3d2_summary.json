@@ -1,0 +1,31 @@
+{
+  "schema_version": "zoe.swellmark.universal_kernel.v1",
+  "brand": "Zoe Swellmark Universal Autonomy Kernel",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "session": {
+    "PAT": "subj07",
+    "SES": "week3_day2",
+    "TYPE": "knee_gait"
+  },
+  "p8": {
+    "header_type": "COMPACT2",
+    "n": 184,
+    "sum_p": 31716,
+    "mean_p": 0.6759590792838874,
+    "thresholds": [128, 179, 217],
+    "counts": [118, 118, 39],
+    "fractions": [0.6413043478260869, 0.6413043478260869, 0.21195652173913043],
+    "grid_11_counts": [184, 184, 182, 182, 118, 118, 118, 118, 39, 0, 0],
+    "K_uniform": 0.6141304347826086,
+    "K_trapezoid": 0.6255434782608695
+  },
+  "micro_log": "PAT=subj07;SES=week3_day2;TYPE=knee_gait;N=184;M=0.68;G=0.64;VG=0.21;K=0.61"
+}

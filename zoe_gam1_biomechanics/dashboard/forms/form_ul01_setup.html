@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'" />
+  <title>FORM UL-01 - Upper-Limb Assistive Robot Baseline Setup &amp; Phase Calibration</title>
+  <link rel="stylesheet" href="forms.css" />
+</head>
+<body>
+  <nav class="nav-links no-print" aria-label="Form navigation">
+    <a class="nav-pill" href="form_ul01_setup.html">FORM UL-01: Setup &amp; Calibration</a>
+    <a class="nav-pill" href="form_ul02_daily_log.html">FORM UL-02: Daily Session Log</a>
+  </nav>
+
+  <main class="form-sheet">
+    <section class="const-banner" aria-label="Non-clinical constitutional framing">
+      <div class="const-title">Research Instrumentation Only - Non-Clinical Boundary</div>
+      <p class="measure">
+        Computational biomechanics and assistive-robotics research instrumentation only (not a cleared medical device, clinical diagnosis, or patient treatment recommendation). Use browser Print for physical binder archival.
+      </p>
+      <div class="const-flags">
+        advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False
+      </div>
+    </section>
+
+    <header class="form-header">
+      <div>
+        <div class="form-kicker">Zoe Swellmark GAM-1 &middot; ArmRobot_R1 Research Instrumentation</div>
+        <h1>Upper-Limb Assistive Robot Baseline Setup &amp; Phase Calibration</h1>
+        <p class="form-subtitle measure">
+          Baseline rig configuration, functional task selection, and 3-phase <span class="mono">p_arm(x)</span> scoring profile assignment.
+        </p>
+      </div>
+      <div class="form-badge">FORM UL-01 &middot; ArmRobot_R1</div>
+    </header>
+
+    <section class="meta-grid" aria-label="Participant and rig metadata">
+      <div class="field-group">
+        <label class="field-label" for="ul01ParticipantCode">Participant Code (subjXX)</label>
+        <input class="text-input mono" id="ul01ParticipantCode" name="participant_code" type="text" placeholder="subj07" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="ul01DeviceUnit">Device Unit ID</label>
+        <input class="text-input mono" id="ul01DeviceUnit" name="device_unit_id" type="text" value="ArmRobot_R1" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="ul01SetupDate">Setup Date</label>
+        <input class="text-input mono" id="ul01SetupDate" name="setup_date" type="date" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="ul01Operator">Research Operator</label>
+        <input class="text-input" id="ul01Operator" name="research_operator" type="text" placeholder="Operator ID / Initials" />
+      </div>
+      <div class="field-group">
+        <span class="field-label">Tested Side</span>
+        <div class="check-row" role="group" aria-label="Tested Side">
+          <label class="check-option"><input type="radio" name="tested_side" value="left" /> Left</label>
+          <label class="check-option"><input type="radio" name="tested_side" value="right" /> Right</label>
+          <label class="check-option"><input type="radio" name="tested_side" value="bilateral" /> Bilateral</label>
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="ul01Sec1Heading">
+      <h2 class="section-heading" id="ul01Sec1Heading">1. Primary Functional Tasks</h2>
+      <div class="check-stack">
+        <label class="check-option">
+          <input type="checkbox" name="task_fixed_target" />
+          <span><strong>Fixed-target 3D reaching</strong> - 3D forward and shoulder-height board/screen target sequences</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="task_cup_lift" />
+          <span><strong>Cup-lift / return manipulation task</strong> - grasp, lift cup toward target plane, and controlled return</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="task_custom_adl" />
+          <span><strong>Object manipulation / custom ADL</strong> - specify bench fixture below</span>
+        </label>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="ul01CustomAdl">Custom Manipulation Fixture / Task Specification</label>
+        <input class="text-input" id="ul01CustomAdl" name="custom_adl_spec" type="text" placeholder="e.g., peg transfer or walk_carry_place upper-limb segment" />
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="ul01Sec2Heading">
+      <h2 class="section-heading" id="ul01Sec2Heading">2. Research Phase &amp; <span class="mono">p_arm(x)</span> Scoring Calibration</h2>
+      <div class="phase-grid">
+        <div class="phase-card">
+          <label class="check-option">
+            <input type="radio" name="arm_phase" value="early" />
+            <strong>Early Phase (Weeks 1-2)</strong>
+          </label>
+          <p class="measure">
+            Focus on safety, comfort, and basic reach completion with moderate target effort and early threshold lens.
+          </p>
+          <div class="phase-weights">
+            w_task=0.25, w_smoothness=0.15, w_effort=0.15, w_comp=0.15, w_load=0.10, w_comfort=0.20 (sum=1.00) | m*=0.42 (0.40-0.60) | tau=0.70
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <label class="check-option">
+            <input type="radio" name="arm_phase" value="middle" />
+            <strong>Middle Phase (Weeks 3-4)</strong>
+          </label>
+          <p class="measure">
+            Progressive participant force initiation, trajectory smoothness, and balanced trunk compensation control.
+          </p>
+          <div class="phase-weights">
+            w_task=0.28, w_smoothness=0.17, w_effort=0.18, w_comp=0.15, w_load=0.10, w_comfort=0.12 (sum=1.00) | m*=0.67 (0.65-0.70) | tau=0.70-0.85
+          </div>
+        </div>
+
+        <div class="phase-card">
+          <label class="check-option">
+            <input type="radio" name="arm_phase" value="late" />
+            <strong>Late Phase (Weeks 5+)</strong>
+          </label>
+          <p class="measure">
+            High-bar endpoint accuracy, active effort balance, and strict compensation minimization.
+          </p>
+          <div class="phase-weights">
+            w_task=0.30, w_smoothness=0.15, w_effort=0.20, w_comp=0.15, w_load=0.10, w_comfort=0.10 (sum=1.00) | m*=0.58 | tau &gt;= 0.85
+          </div>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="field-group">
+          <label class="field-label" for="ul01TargetEffort">Target Effort <span class="mono">m*</span></label>
+          <input class="text-input mono" id="ul01TargetEffort" name="target_effort" type="text" placeholder="0.42 / 0.67 / 0.58" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ul01ToleranceSigma">Tolerance <span class="mono">sigma_e</span> (cm)</label>
+          <input class="text-input mono" id="ul01ToleranceSigma" name="sigma_e_cm" type="text" value="2.5" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="ul01SafeTorque">Safe Torque <span class="mono">T_safe</span> (Nm)</label>
+          <input class="text-input mono" id="ul01SafeTorque" name="t_safe_nm" type="text" value="30.0" />
+        </div>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="ul01Sec3Heading">
+      <h2 class="section-heading" id="ul01Sec3Heading">3. Sensors &amp; Telemetry Channels</h2>
+      <div class="phase-grid">
+        <label class="check-option">
+          <input type="checkbox" name="sensor_encoders_pose" />
+          <span>Robot joint encoders &amp; 3D end-effector pose (<span class="mono">CAN 0x100 / 0x103</span>)</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="sensor_force_torque" />
+          <span>Assistive force / joint torque sensing (<span class="mono">CAN 0x101</span>)</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="sensor_trunk_imu" />
+          <span>Optional trunk / shoulder IMU (compensation proxy)</span>
+        </label>
+        <label class="check-option">
+          <input type="checkbox" name="sensor_tablet_ratings" />
+          <span>Tablet subjective ratings (comfort, pain, fatigue per block)</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="form-section" aria-labelledby="ul01Sec4Heading">
+      <h2 class="section-heading" id="ul01Sec4Heading">4. Research Instrumentation Goals (Free Text)</h2>
+      <div class="field-group">
+        <label class="field-label" for="ul01Goals">Specify endpoint accuracy, assistance reduction, and trunk/shoulder compensation instrumentation targets for the current phase:</label>
+        <textarea class="textarea-input" id="ul01Goals" name="research_goals" placeholder="Record phase targets, CAN frame heartbeat checks, and mechanical stop clearance notes..."></textarea>
+      </div>
+    </section>
+
+    <section class="signoff-grid" aria-label="Research Operator Sign-Off">
+      <div class="field-group">
+        <label class="field-label" for="ul01SignOff">Research Operator Sign-Off</label>
+        <input class="text-input" id="ul01SignOff" name="operator_signoff" type="text" placeholder="Signature / Operator ID" />
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="ul01DateVerified">Date Verified</label>
+        <input class="text-input mono" id="ul01DateVerified" name="date_verified" type="date" />
+      </div>
+    </section>
+
+    <footer class="form-footer">
+      <span>ArmRobot_R1 Computational Autonomy Instrumentation (Non-Clinical Research Only)</span>
+      <span>FORM UL-01 &middot; Form Page 1 of 2</span>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,148 @@
+{
+  "stages": [
+    {
+      "stage_id": 1,
+      "stage_name": "Auditory Meter & Cadence",
+      "mathematical_operator": "C_meter(t) = exp(-lambda_m * H_meter(t))",
+      "computational_implementation": "Beat-tap inter-onset variance & live acoustic envelope",
+      "domain_bridge": "Temporal rhythmic predictability gating attentional resonance"
+    },
+    {
+      "stage_id": 2,
+      "stage_name": "Dorsal Loop vs. Subwords",
+      "mathematical_operator": "w_t |-> (u_{t,1}, ..., u_{t,m_t})",
+      "computational_implementation": "Deterministic subword tokenization & syllable structure",
+      "domain_bridge": "Phonological loop alignment with discrete sequence units"
+    },
+    {
+      "stage_id": 3,
+      "stage_name": "N400 Semantic Surprise",
+      "mathematical_operator": "S_t = -log2 P(w_t | w_{1:t-1}) and A_{p_t(w_t)}(p_t)",
+      "computational_implementation": "Exact log-sum-exp over causal logits & rival-candidate count",
+      "domain_bridge": "Goldilocks surprisal peak paired with active rival cohort size"
+    },
+    {
+      "stage_id": 4,
+      "stage_name": "Anti-Cliche / Zero-Noise Creativity",
+      "mathematical_operator": "Bandpass KKT root p_t*(x) and K_band(p_t*)",
+      "computational_implementation": "48-step machine-precision bisection on dual threshold mu_t*",
+      "domain_bridge": "Sparse capped-Tsallis support suppressing tail noise and cliche monopoly"
+    },
+    {
+      "stage_id": 5,
+      "stage_name": "Fast-Mapping & Aesthetic Chills",
+      "mathematical_operator": "Phi_map(p*_{t-1}, p*_t) via Diverge -> Crystallize",
+      "computational_implementation": "Closed-loop annealing of (lambda_t, tau_max,t) + vocal gain (1 + gamma * Phi_voice)",
+      "domain_bridge": "Simultaneous low-tier pruning and high-tier focus crossover"
+    }
+  ],
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "diagnostic_framing": "non_clinical_computational_creative_resonance_and_cognitive_modeling",
+    "attribution": "Zoe Swellmark Behavioral Tomography & Draughts Arena"
+  },
+  "council": {
+    "role_assignments": {
+      "lead": {
+        "name": "zoe",
+        "coords": [
+          0,
+          0
+        ],
+        "icon": "ruby",
+        "mandate": "Central Coordinator, Constitutional Lead & Creative Director"
+      },
+      "support": [
+        {
+          "name": "gemma",
+          "coords": [
+            0,
+            -1
+          ],
+          "icon": "gem3",
+          "mandate": "Structured JSON/SVG Layouts & Print-Craft"
+        },
+        {
+          "name": "sage",
+          "coords": [
+            -1,
+            1
+          ],
+          "icon": "hat",
+          "mandate": "Exact Symbolic Math, Layer-Cake Quadrature & Theorem Verification"
+        }
+      ],
+      "verifier": {
+        "name": "mono",
+        "coords": [
+          2,
+          -1
+        ],
+        "icon": "sm124",
+        "mandate": "1-Bit Formal Verifier, Isolation & Constitutional Safety Firewall"
+      }
+    },
+    "hex_grid": [
+      {
+        "name": "zoe",
+        "q": 0,
+        "r": 0,
+        "icon": "ruby"
+      },
+      {
+        "name": "gemma",
+        "q": 0,
+        "r": -1,
+        "icon": "gem3"
+      },
+      {
+        "name": "tosi",
+        "q": 1,
+        "r": -1,
+        "icon": "atari"
+      },
+      {
+        "name": "mono",
+        "q": 2,
+        "r": -1,
+        "icon": "sm124"
+      },
+      {
+        "name": "tetra",
+        "q": 1,
+        "r": 0,
+        "icon": "tetris"
+      },
+      {
+        "name": "eliza",
+        "q": 0,
+        "r": 1,
+        "icon": "dos"
+      },
+      {
+        "name": "sage",
+        "q": -1,
+        "r": 1,
+        "icon": "hat"
+      },
+      {
+        "name": "flora",
+        "q": -2,
+        "r": 1,
+        "icon": "sprout"
+      },
+      {
+        "name": "lumen",
+        "q": -1,
+        "r": 0,
+        "icon": "prism"
+      }
+    ]
+  }
+}

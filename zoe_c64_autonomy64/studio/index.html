@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="c64">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none';">
+  <title>Zoe Swellmark Autonomy Console 64</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2016%2016%27%3E%3Crect%20width%3D%2716%27%20height%3D%2716%27%20fill%3D%27%231b2273%27/%3E%3Ctext%20x%3D%272%27%20y%3D%2712%27%20fill%3D%27%23c9d5ff%27%20font-size%3D%2711%27%3E64%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="presets.js"></script>
+  <script defer src="c64_engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-main">
+      <div>
+        <p class="eyebrow">9-Sister Honeycomb Council: Eliza (0,1) | Zoe (0,0) | Tosi (1,-1) | Mono (2,-1)</p>
+        <h1>Zoe Swellmark Autonomy Console 64</h1>
+        <p class="subtitle">Real-hardware-ready C64 BASIC V2, MOS 6502 machine code, 1541 .D64 archival studio, and Universal Dock instrumentation.</p>
+      </div>
+      <div class="theme-switcher" role="group" aria-label="Color theme selector">
+        <button type="button" class="theme-btn" data-theme-select="c64" aria-pressed="true">Classic C64</button>
+        <button type="button" class="theme-btn" data-theme-select="nocturnal" aria-pressed="false">Dark Nocturnal</button>
+        <button type="button" class="theme-btn" data-theme-select="vellum" aria-pressed="false">Daylight Vellum</button>
+      </div>
+    </div>
+    <div class="constitution-banner" role="note" aria-label="Constitutional non-clinical notice">
+      <strong>Non-Clinical Computational Research &amp; Archival Mode:</strong>
+      advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <nav class="tab-bar" role="tablist" aria-label="Autonomy Console 64 views">
+      <button type="button" role="tab" id="tab-btn-console" aria-selected="true" aria-controls="panel-console" tabindex="0">1. Autonomy Console 64 (CRT)</button>
+      <button type="button" role="tab" id="tab-btn-6502" aria-selected="false" aria-controls="panel-6502" tabindex="-1">2. Live 6502 Proof ($C000)</button>
+      <button type="button" role="tab" id="tab-btn-dock" aria-selected="false" aria-controls="panel-dock" tabindex="-1">3. Universal Dock &amp; .D64</button>
+      <button type="button" role="tab" id="tab-btn-bridge" aria-selected="false" aria-controls="panel-bridge" tabindex="-1">4. Serial Bridge Arcade</button>
+    </nav>
+
+    <!-- TAB 1: AUTONOMY CONSOLE 64 (40x25 PETSCII CRT) -->
+    <section id="panel-console" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-console">
+      <div class="panel-header">
+        <h2>40x25 PETSCII Autonomy Console 64</h2>
+        <p>Simulates real C64 BASIC V2 programs (AUTOCON64, AUTOSMALL, AUTO8FULL) over embedded .P8/.SEQ datasets or uploaded .P8 binary buffers.</p>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-field">
+          <label for="console-program">C64 Program</label>
+          <select id="console-program">
+            <option value="AUTOSMALL" selected>AUTOSMALL (Tiny 2-byte N + .P8)</option>
+            <option value="AUTO8FULL">AUTO8FULL (16-byte P8AF + K_uniform)</option>
+            <option value="AUTOCON64">AUTOCON64 (SUBJ07W3.SEQ Blocks)</option>
+          </select>
+        </div>
+
+        <div class="control-field">
+          <label for="console-preset">Embedded Dataset</label>
+          <select id="console-preset">
+            <option value="PTEST.P8" selected>PTEST.P8 (Golden Sample, N=10)</option>
+            <option value="KNEEW3D2.P8">KNEEW3D2.P8 (P8AF knee_gait, N=184)</option>
+            <option value="STSW3D2.P8">STSW3D2.P8 (P8AF sts, N=24)</option>
+            <option value="CUSTOM">Custom Uploaded / Dock Buffer</option>
+          </select>
+        </div>
+
+        <div class="control-field">
+          <label for="seq-block-select">AUTOCON64 .SEQ Block</label>
+          <select id="seq-block-select">
+            <option value="0">Block 1: KNEE_GAIT (N=184)</option>
+            <option value="1">Block 2: STS (N=24)</option>
+            <option value="2">Block 3: FREE_GAIT (N=32)</option>
+          </select>
+        </div>
+
+        <div class="control-field">
+          <label for="p8-file-input">Upload Custom .P8 File</label>
+          <input type="file" id="p8-file-input" accept=".p8,.P8,.bin">
+        </div>
+
+        <div class="control-field">
+          <label for="compare-baseline">2-Session Compare Baseline</label>
+          <select id="compare-baseline">
+            <option value="PTEST.P8">PTEST.P8 (Golden Sample)</option>
+            <option value="KNEEW3D2.P8">KNEEW3D2.P8 (N=184)</option>
+            <option value="STSW3D2.P8">STSW3D2.P8 (N=24)</option>
+          </select>
+        </div>
+
+        <div class="control-field control-actions">
+          <button type="button" id="compare-toggle-btn" class="action-btn" aria-pressed="false">2-Session Compare: OFF</button>
+          <button type="button" id="reset-preset-btn" class="action-btn">Reset to PTEST.P8</button>
+        </div>
+      </div>
+
+      <div id="console-validation" class="validation-banner" role="status" aria-live="polite" hidden></div>
+
+      <div class="crt-wrapper">
+        <div class="crt-bezel">
+          <div class="crt-meta">
+            <span id="crt-status-left">COMMODORE 64 BASIC V2 (40x25)</span>
+            <span id="crt-status-right">RAM BUFFER: $0400..$BFFF (MAX 48128 B)</span>
+          </div>
+          <pre id="crt-screen" class="crt-screen" aria-label="40 by 25 PETSCII C64 screen output"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE 6502 MACHINE-CODE EXECUTION PROOF -->
+    <section id="panel-6502" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-6502" hidden>
+      <div class="panel-header">
+        <h2>Live MOS 6502 Machine-Code Execution Proof ($C000 / $C003)</h2>
+        <p>Executes the exact 502-byte assembled 6502 binary (auto8_6502.bin) inside a client-side JS 6502 CPU VM over the active .P8 buffer at $0400.</p>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-field control-actions">
+          <button type="button" id="run-6502-btn" class="action-btn primary-btn">Run $C000 / $C003 6502 VM</button>
+          <button type="button" id="load-ptest-6502-btn" class="action-btn">Load Golden PTEST.P8</button>
+        </div>
+
+        <div class="control-field">
+          <label for="vm-thresh-select">CountAboveThresh T ($C014)</label>
+          <select id="vm-thresh-select">
+            <option value="128" selected>128 (tau = 0.50)</option>
+            <option value="179">179 (tau = 0.70)</option>
+            <option value="217">217 (tau = 0.85)</option>
+            <option value="0">0 (tau = 0.00)</option>
+            <option value="26">26 (tau = 0.10)</option>
+            <option value="51">51 (tau = 0.20)</option>
+            <option value="77">77 (tau = 0.30)</option>
+            <option value="102">102 (tau = 0.40)</option>
+            <option value="153">153 (tau = 0.60)</option>
+            <option value="204">204 (tau = 0.80)</option>
+            <option value="230">230 (tau = 0.90)</option>
+            <option value="255">255 (tau = 1.00)</option>
+          </select>
+        </div>
+
+        <div class="control-field">
+          <label for="vm-buffer-label">Active RAM Buffer ($0400)</label>
+          <input type="text" id="vm-buffer-label" value="PTEST.P8 (N=10)" readonly>
+        </div>
+      </div>
+
+      <div id="vm-validation" class="validation-banner" role="status" aria-live="polite" hidden></div>
+
+      <div class="proof-grid">
+        <article class="card">
+          <h3>CPU Registers &amp; Execution Telemetry</h3>
+          <dl class="metric-list" id="vm-registers">
+            <div><dt>Entry Point</dt><dd id="reg-entry">$C000 / $C003</dd></div>
+            <div><dt>A / X / Y</dt><dd id="reg-axy">$00 / $00 / $00</dd></div>
+            <div><dt>PC / SP</dt><dd id="reg-pcsp">$FFFF / $FF</dd></div>
+            <div><dt>Status P</dt><dd id="reg-p">$24</dd></div>
+            <div><dt>Total Cycles</dt><dd id="reg-cycles">0</dd></div>
+            <div><dt>N ($C012/$C013)</dt><dd id="vm-n">10</dd></div>
+            <div><dt>COUNT ($C015/$C016)</dt><dd id="vm-count">0</dd></div>
+            <div><dt>K_SUM ($C017/$C018)</dt><dd id="vm-ksum">0</dd></div>
+            <div><dt>K_SCALED ($C019)</dt><dd id="vm-kscaled">0</dd></div>
+            <div><dt>K_PCT ($C01A)</dt><dd id="vm-kpct">0%</dd></div>
+          </dl>
+        </article>
+
+        <article class="card">
+          <h3>11-Point Uniform Coverage F_TABLE ($C01B..$C025)</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>k</th>
+                  <th>tau_k</th>
+                  <th>THRESH</th>
+                  <th>F_k (0..255)</th>
+                </tr>
+              </thead>
+              <tbody id="vm-ftable-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <article class="card">
+        <h3>Assembled 6502 Bytecode Hex Dump ($C000..$C1F5, 502 bytes)</h3>
+        <pre id="vm-hexdump" class="code-dump"></pre>
+      </article>
+    </section>
+
+    <!-- TAB 3: UNIVERSAL DOCK (p_sts, p_free_gait, 0/1/2 BENCH & .D64) -->
+    <section id="panel-dock" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-dock" hidden>
+      <div class="panel-header">
+        <h2>Universal Dock Non-Exo Scorers &amp; 1541 .D64 Explorer</h2>
+        <p>Exact IEEE-754 parity with Python and C99 for p_sts (Sit-to-Stand), p_free_gait (Overground Free Gait), and 0/1/2 hand micro-scoring.</p>
+      </div>
+
+      <div class="dock-grid">
+        <!-- p_sts Sit-to-Stand -->
+        <article class="card">
+          <h3>p_sts Sit-to-Stand Scorer</h3>
+          <div class="slider-stack">
+            <div class="slider-row">
+              <label for="sts-time">Time to Stand (s): <span id="sts-time-val">2.00</span></label>
+              <input type="range" id="sts-time" min="0.5" max="6.0" step="0.05" value="2.00">
+            </div>
+            <div class="slider-row">
+              <label for="sts-tref">Reference Time t_ref (s): <span id="sts-tref-val">2.00</span></label>
+              <input type="range" id="sts-tref" min="1.0" max="5.0" step="0.05" value="2.00">
+            </div>
+            <div class="slider-row">
+              <label for="sts-flex">Peak Trunk Flexion (deg): <span id="sts-flex-val">30</span></label>
+              <input type="range" id="sts-flex" min="10" max="85" step="1" value="30">
+            </div>
+            <div class="slider-row">
+              <label for="sts-sway">Sway RMS: <span id="sts-sway-val">0.15</span></label>
+              <input type="range" id="sts-sway" min="0.00" max="0.75" step="0.01" value="0.15">
+            </div>
+            <div class="slider-row">
+              <label for="sts-arms">Arms Use (0=none, 0.5=light, 1=heavy): <span id="sts-arms-val">0.00</span></label>
+              <input type="range" id="sts-arms" min="0.0" max="1.0" step="0.05" value="0.0">
+            </div>
+            <div class="slider-row">
+              <label for="sts-comfort">Comfort Rating: <span id="sts-comfort-val">0.85</span></label>
+              <input type="range" id="sts-comfort" min="0.0" max="1.0" step="0.01" value="0.85">
+            </div>
+            <div class="slider-row">
+              <label for="sts-pain">Pain Rating (Gate &gt;= 0.70): <span id="sts-pain-val">0.00</span></label>
+              <input type="range" id="sts-pain" min="0.0" max="1.0" step="0.01" value="0.00">
+            </div>
+            <div class="controls-inline">
+              <div class="control-field">
+                <label for="sts-phase">Rehab Phase</label>
+                <select id="sts-phase">
+                  <option value="early" selected>Early (Stab/Comf Focus)</option>
+                  <option value="late">Late (Speed/Arms-Free)</option>
+                </select>
+              </div>
+              <div class="control-field">
+                <label for="sts-stab">Stability Flag</label>
+                <select id="sts-stab">
+                  <option value="1" selected>1 (Stable)</option>
+                  <option value="0">0 (Safety Event)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-summary">
+            <p class="score-big">p_sts = <strong id="sts-p-out">0.906</strong> <span class="badge" id="sts-byte-out">byte 231 (0xE7)</span></p>
+            <p class="score-sub" id="sts-sub-out">p_raw=0.906 | gate=1.000 | time=1.000 | trunk=1.000 | stab=0.750 | arms=1.000</p>
+          </div>
+        </article>
+
+        <!-- p_free_gait Overground Free Gait -->
+        <article class="card">
+          <h3>p_free_gait Overground Free Gait</h3>
+          <div class="slider-stack">
+            <div class="slider-row">
+              <label for="gait-speed">Speed (m/s): <span id="gait-speed-val">0.85</span></label>
+              <input type="range" id="gait-speed" min="0.10" max="1.60" step="0.01" value="0.85">
+            </div>
+            <div class="slider-row">
+              <label for="gait-target">Target Speed (m/s): <span id="gait-target-val">1.00</span></label>
+              <input type="range" id="gait-target" min="0.30" max="1.60" step="0.05" value="1.00">
+            </div>
+            <div class="slider-row">
+              <label for="gait-paretic">Paretic Step Len (m): <span id="gait-paretic-val">0.52</span></label>
+              <input type="range" id="gait-paretic" min="0.10" max="0.90" step="0.01" value="0.52">
+            </div>
+            <div class="slider-row">
+              <label for="gait-nonparetic">Non-Paretic Step Len (m): <span id="gait-nonparetic-val">0.56</span></label>
+              <input type="range" id="gait-nonparetic" min="0.10" max="0.90" step="0.01" value="0.56">
+            </div>
+            <div class="slider-row">
+              <label for="gait-imu">IMU Stability Score: <span id="gait-imu-val">0.85</span></label>
+              <input type="range" id="gait-imu" min="0.00" max="1.00" step="0.01" value="0.85">
+            </div>
+            <div class="slider-row">
+              <label for="gait-effort">User Effort Proxy: <span id="gait-effort-val">0.25</span></label>
+              <input type="range" id="gait-effort" min="0.00" max="1.00" step="0.01" value="0.25">
+            </div>
+            <div class="slider-row">
+              <label for="gait-comfort">Comfort Rating: <span id="gait-comfort-val">0.85</span></label>
+              <input type="range" id="gait-comfort" min="0.00" max="1.00" step="0.01" value="0.85">
+            </div>
+            <div class="slider-row">
+              <label for="gait-pain">Pain Rating: <span id="gait-pain-val">0.00</span></label>
+              <input type="range" id="gait-pain" min="0.00" max="1.00" step="0.01" value="0.00">
+            </div>
+            <div class="controls-inline">
+              <div class="control-field">
+                <label for="gait-phase">Rehab Phase</label>
+                <select id="gait-phase">
+                  <option value="early" selected>Early</option>
+                  <option value="late">Late</option>
+                </select>
+              </div>
+              <div class="control-field">
+                <label for="gait-stab">Stability Flag</label>
+                <select id="gait-stab">
+                  <option value="1" selected>1 (Stable)</option>
+                  <option value="0">0 (Safety Event)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="score-summary">
+            <p class="score-big">p_free_gait = <strong id="gait-p-out">0.875</strong> <span class="badge" id="gait-byte-out">byte 223 (0xDF)</span></p>
+            <p class="score-sub" id="gait-sub-out">p_raw=0.875 | gate=1.000 | speed=0.850 | sym=0.929 | effort=0.750</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Transfer & Hand 0/1/2 Micro-Scorer + Downloads -->
+      <div class="dock-grid">
+        <article class="card">
+          <h3>Assisted Exo vs Free-Gait Autonomy Transfer</h3>
+          <div class="slider-row">
+            <label for="exo-assisted-p">Assisted KneeExo_V5 Reference p: <span id="exo-assisted-val">0.780</span></label>
+            <input type="range" id="exo-assisted-p" min="0.10" max="1.00" step="0.01" value="0.78">
+          </div>
+          <p class="score-big" id="transfer-summary">Delta Transfer: +0.095 | Transfer Ratio: 1.121x</p>
+
+          <h3>Hand-Computable 0 / 1 / 2 Micro-Scorer Bench</h3>
+          <p class="muted-note">Tap discrete levels to append samples into your custom Universal Dock .P8 buffer for download or C64 simulation.</p>
+          <div class="micro-btn-row">
+            <button type="button" class="action-btn micro-btn" data-micro-level="0">0: Needs Adj (0.25 / $40)</button>
+            <button type="button" class="action-btn micro-btn" data-micro-level="1">1: Acceptable (0.65 / $A6)</button>
+            <button type="button" class="action-btn micro-btn" data-micro-level="2">2: Very Good (0.92 / $EB)</button>
+          </div>
+          <div class="micro-btn-row">
+            <button type="button" id="dock-append-scores-btn" class="action-btn">Append p_sts &amp; p_free_gait</button>
+            <button type="button" id="dock-send-console-btn" class="action-btn">Send Buffer to Console</button>
+            <button type="button" id="dock-clear-btn" class="action-btn">Clear Buffer</button>
+          </div>
+          <p id="dock-buffer-status" class="score-sub">Session buffer: 2 samples (0.906, 0.875)</p>
+          <div class="download-row">
+            <a id="download-p8af" class="download-link" href="data:application/octet-stream;base64," download="ZOE_DOCK_P8AF.P8">Download P8AF .P8 Binary</a>
+            <a id="download-autosmall" class="download-link" href="data:application/octet-stream;base64," download="ZOE_DOCK_SMALL.P8">Download AUTOSMALL .P8 Binary</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Commodore 1541 .D64 Disk Manifest</h3>
+          <p class="muted-note" id="d64-disk-meta">Image: ZOE_AUTONOMY64.D64 | Label: SWELLMARK AM-1 | ID: 64 | 174,848 bytes (35 tracks, 683 sectors)</p>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Filename</th>
+                  <th>Type</th>
+                  <th>Track / Sector</th>
+                  <th>Sectors</th>
+                  <th>Bytes</th>
+                </tr>
+              </thead>
+              <tbody id="d64-manifest-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAB 4: LIVE SERIAL BRIDGE THERAPY ARCADE -->
+    <section id="panel-bridge" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-bridge" hidden>
+      <div class="panel-header">
+        <h2>AM-1 -&gt; Arduino -&gt; C64 User-Port Serial Bridge</h2>
+        <p>Simulates 115200-baud AM-1 USB telemetry framed into 1200-baud XOR-checksummed C64 User-Port packets ($TAG,B1,B2,B3*CHK).</p>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-field control-actions">
+          <button type="button" id="bridge-step-btn" class="action-btn primary-btn">Step Next AM-1 Frame</button>
+          <button type="button" id="bridge-stream-btn" class="action-btn" aria-pressed="false">Start Stream</button>
+        </div>
+
+        <div class="control-field">
+          <label for="bridge-custom-input">Custom AM-1 Line (&lt;TAG&gt; &lt;F1&gt; &lt;F2&gt; &lt;F3&gt;)</label>
+          <input type="text" id="bridge-custom-input" value="KNEE 0.64 0.21 0.61">
+        </div>
+
+        <div class="control-field control-actions">
+          <button type="button" id="bridge-send-btn" class="action-btn">Encode &amp; Send Line</button>
+        </div>
+      </div>
+
+      <div id="bridge-validation" class="validation-banner" role="status" aria-live="polite" hidden></div>
+
+      <div class="bridge-grid">
+        <article class="card">
+          <h3>Wire Frame &amp; Therapy Arcade Gauges</h3>
+          <p class="score-sub">Wire Packet: <code id="bridge-wire-frame">$KNEE,163,54,156*XX</code></p>
+          <div class="gauge-stack">
+            <div class="gauge-row">
+              <label for="gauge-b1">CH1 Autonomy p (B1): <span id="gauge-b1-val">163 / 255 (64%)</span></label>
+              <progress id="gauge-b1" class="arcade-progress" max="255" value="163"></progress>
+            </div>
+            <div class="gauge-row">
+              <label for="gauge-b2">CH2 Effort / Load (B2): <span id="gauge-b2-val">54 / 255 (21%)</span></label>
+              <progress id="gauge-b2" class="arcade-progress" max="255" value="54"></progress>
+            </div>
+            <div class="gauge-row">
+              <label for="gauge-b3">CH3 Stability (B3): <span id="gauge-b3-val">156 / 255 (61%)</span></label>
+              <progress id="gauge-b3" class="arcade-progress" max="255" value="156"></progress>
+            </div>
+          </div>
+          <h3>Bridge Packet Log</h3>
+          <pre id="bridge-log" class="code-dump"></pre>
+        </article>
+
+        <div class="crt-wrapper">
+          <div class="crt-bezel">
+            <div class="crt-meta">
+              <span>C64 USER-PORT 1200 BAUD RX</span>
+              <span>PINS B/C RXD | M TXD | A/N GND</span>
+            </div>
+            <pre id="bridge-crt-screen" class="crt-screen" aria-label="40 by 25 PETSCII Therapy Arcade screen"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Zoe Swellmark Autonomy Console 64 | Zero-CDN Local &amp; file:// Portable Bundle | Non-clinical computational research and archival instrumentation.</p>
+  </footer>
+</body>
+</html>

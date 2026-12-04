@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';" />
+  <title>Zoe Swellmark GAM-1 Autonomy Studio</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="engine.js"></script>
+  <script defer src="presets.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="const-banner" role="region" aria-label="Constitutional Non-Clinical Notice">
+    <div class="const-banner-inner">
+      <span>
+        <strong>Zoe Swellmark GAM-1 Computational Research Prototype</strong> - Non-clinical advisory instrumentation only. Not a cleared medical device or clinical prescription.
+      </span>
+      <div class="const-flags mono">
+        <span class="const-chip">advisory_only=True</span>
+        <span class="const-chip">clinical_action_authorized=False</span>
+        <span class="const-chip">cure_claim=False</span>
+        <span class="const-chip">actuator_command_issued=False</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="studio-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-mark mono" aria-hidden="true">GAM1</div>
+        <div>
+          <h1 class="brand-title">Zoe Swellmark Body-Wide &amp; Wheelchair Autonomy Studio</h1>
+          <p class="brand-subtitle mono">
+            KneeExo_V5 &bull; AnkleExo_A1 &bull; ArmRobot_R1 &bull; wc_drive &bull; Coupled ADL | <span class="overline">A</span><sub>&tau;</sub>(p) &amp; K<sub>&phi;</sub>(p)
+          </p>
+        </div>
+      </div>
+
+      <div class="pill-group" id="phaseBtnGroup" role="group" aria-label="Rehab Phase Selector">
+        <button type="button" data-phase="unknown" class="phase-btn">Unknown (0)</button>
+        <button type="button" data-phase="early" class="phase-btn is-active">Early (1)</button>
+        <button type="button" data-phase="middle" class="phase-btn">Middle (2)</button>
+        <button type="button" data-phase="late" class="phase-btn">Late (3)</button>
+      </div>
+
+      <div class="header-controls">
+        <button id="btnThemeToggle" type="button" class="btn" aria-pressed="false">Light Vellum</button>
+        <button id="btnOpenModal" type="button" class="btn">Import Session JSON</button>
+        <button id="btnCopyNote" type="button" class="btn">Copy Chart Note</button>
+        <button id="btnExportP" type="button" class="btn btn-primary">Export .P</button>
+        <button id="btnExportPbin" type="button" class="btn btn-primary">Export .PBIN</button>
+        <button id="btnExportCard" type="button" class="btn btn-solid">Export Autonomy Card</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <!-- Mode & 5-Domain Bar -->
+    <section class="card" aria-label="Studio Mode and Domain Navigation">
+      <div class="toolbar-row">
+        <div class="pill-group" role="tablist" aria-label="Active Modality Domain" id="domainTabGroup">
+          <button type="button" role="tab" aria-selected="false" data-domain="knee_gait" class="domain-tab">KneeExo_V5 (0)</button>
+          <button type="button" role="tab" aria-selected="false" data-domain="ankle_gait" class="domain-tab">AnkleExo_A1 (1)</button>
+          <button type="button" role="tab" aria-selected="true" data-domain="arm_reach" class="domain-tab is-active">ArmRobot_R1 (2)</button>
+          <button type="button" role="tab" aria-selected="false" data-domain="wc_drive" class="domain-tab">Wheelchair wc_drive (3)</button>
+          <button type="button" role="tab" aria-selected="false" data-domain="task_walk_carry_place" class="domain-tab">Coupled Walk+Carry (4)</button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Studio View Mode">
+          <button id="btnModeWorkbench" type="button" class="mode-btn is-active" aria-pressed="true">Clinical Workbench</button>
+          <button id="btnModeGreenTime" type="button" class="mode-btn" aria-pressed="false">Green-Time Patient Mode</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top KPI Strip -->
+    <section class="kpi-grid" aria-label="Key Autonomy Indicators">
+      <div class="kpi-card kpi-card-highlight">
+        <div class="kpi-top">
+          <span class="kpi-label" id="kpiEpisodeDomain">Active Episode p_arm(x)</span>
+          <span id="gateStatusPill" class="pill level-green mono">GATE 1.00</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpiEpisodeP" class="kpi-value mono">0.692</span>
+          <span id="kpiLinearHint" class="kpi-hint mono">pre-gate: 0.692</span>
+        </div>
+        <div class="kpi-foot mono">
+          <span>Target m*: <strong id="kpiMStar">0.50</strong></span>
+          <span>Match / Safety: <strong id="kpiEffortMatch">76%</strong></span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label" id="kpiActiveSessionTitle">ArmRobot_R1 Session</span>
+          <span id="armKernelBadge" class="pill mono">&phi;_early</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpiActiveKphi" class="kpi-value mono">0.550</span>
+          <span class="kpi-hint mono">K<sub>&phi;</sub></span>
+        </div>
+        <div class="kpi-foot mono">
+          <span><span class="overline">A</span><sub>0.70</sub>: <strong id="kpiActiveA70">49%</strong></span>
+          <span><span class="overline">A</span><sub>0.85</sub>: <strong id="kpiActiveA85">16%</strong></span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Coupled Walk + Carry</span>
+          <span id="coupledLambdaBadge" class="pill mono">&lambda; = 0.45</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpiCoupledKphi" class="kpi-value mono">0.560</span>
+          <span class="kpi-hint mono">K<sub>&phi;</sub><sup>ADL</sup></span>
+        </div>
+        <div class="kpi-foot mono">
+          <span>Weakest limb: <strong id="kpiWeakestLimb">Arm</strong></span>
+          <span><span class="overline">A</span><sub>0.70</sub>: <strong id="kpiCoupledA70">44%</strong></span>
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Conjunctive Gate Advisory</span>
+          <span id="clinicalDecisionBadge" class="pill level-yellow mono">HOLD PHASE</span>
+        </div>
+        <p id="clinicalGateShort" class="card-subtitle">
+          Requires A_0.70 &gt;= 65% (2+ sessions), mean_pain &lt;= 0.20, and 0 aborts.
+        </p>
+      </div>
+    </section>
+
+    <!-- Clinical Workbench View -->
+    <section id="workbenchView" class="studio-grid" aria-label="Clinical Workbench">
+      <!-- Left Controls Column -->
+      <div class="col-stack">
+        <!-- Cohort Archetypes -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">1. Patient Cohort Archetypes</h2>
+              <p class="card-subtitle">De-identified preset trajectories across all 5 modalities</p>
+            </div>
+            <span id="activePresetLabel" class="pill mono">SUBJ_0007 - Week 4</span>
+          </div>
+          <div class="preset-grid" id="presetBtnGroup">
+            <button type="button" data-preset="subj07" class="preset-btn is-active">
+              <span class="preset-name domain-text-arm">SUBJ_0007 - Week 4</span>
+              <span class="preset-desc">Knee strong; Ankle &amp; Arm early</span>
+            </button>
+            <button type="button" data-preset="trunk_comp" class="preset-btn">
+              <span class="preset-name domain-text-ankle">Trunk Compensator</span>
+              <span class="preset-desc">Target hit via shoulder hike</span>
+            </button>
+            <button type="button" data-preset="over_assisted" class="preset-btn">
+              <span class="preset-name domain-text-knee">Passive Assist Drag</span>
+              <span class="preset-desc">Low user force share (0.14)</span>
+            </button>
+            <button type="button" data-preset="wc_cautious" class="preset-btn">
+              <span class="preset-name domain-text-wc">Wheelchair Corridor</span>
+              <span class="preset-desc">Middle-phase wc_drive navigation</span>
+            </button>
+            <button type="button" data-preset="late_ready" class="preset-btn">
+              <span class="preset-name domain-text-coupled">ADL Mastery Ready</span>
+              <span class="preset-desc">All limbs &gt; 65% at tau = 0.70</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Domain 2: ArmRobot_R1 Controls -->
+        <div id="panel_arm_reach" class="card domain-panel">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2. ArmRobot_R1 Reach Parameters (p_type=2)</h2>
+              <p class="card-subtitle">Tunes representative reach episode &amp; 24-reach block</p>
+            </div>
+            <div class="btn-row">
+              <button id="btnTaskSuccess" type="button" class="btn btn-good">Target Hit</button>
+              <button id="btnArmAbort" type="button" class="btn">Abort: Off</button>
+            </div>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slErrorCm">Endpoint Error e (cm) [sigma_e = 2.0 cm]</label>
+              <span id="valErrorCm" class="slider-val mono">2.8 cm</span>
+            </div>
+            <input id="slErrorCm" type="range" min="0.0" max="8.0" step="0.1" value="2.8" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slSmooth">Movement Smoothness (Spectral Arc)</label>
+              <span id="valSmooth" class="slider-val mono">0.64</span>
+            </div>
+            <input id="slSmooth" type="range" min="0.10" max="0.99" step="0.01" value="0.64" />
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slUserShare">Patient Force Share</label>
+                <span id="valUserShare" class="slider-val mono">0.44</span>
+              </div>
+              <input id="slUserShare" type="range" min="0.00" max="1.00" step="0.01" value="0.44" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slMStar">Target Share m*</label>
+                <span id="valMStar" class="slider-val mono">0.50</span>
+              </div>
+              <input id="slMStar" type="range" min="0.05" max="0.95" step="0.01" value="0.50" />
+            </div>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slComp">Trunk / Shoulder Compensation (0 = clean, 1 = severe)</label>
+              <span id="valComp" class="slider-val mono">0.38</span>
+            </div>
+            <input id="slComp" type="range" min="0.00" max="0.95" step="0.01" value="0.38" />
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slTorque">Assist Torque T_norm</label>
+                <span id="valTorque" class="slider-val mono">0.46</span>
+              </div>
+              <input id="slTorque" type="range" min="0.05" max="1.00" step="0.01" value="0.46" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slComfort">Comfort (0-1)</label>
+                <span id="valComfort" class="slider-val mono">0.76</span>
+              </div>
+              <input id="slComfort" type="range" min="0.00" max="1.00" step="0.02" value="0.76" />
+            </div>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slPain">Pain Rating (0-1)</label>
+              <span id="valPain" class="slider-val mono">0.14</span>
+            </div>
+            <input id="slPain" type="range" min="0.00" max="1.00" step="0.02" value="0.14" />
+          </div>
+
+          <div class="switch-row">
+            <div>
+              <div class="card-title">Non-Compensatory Pain &amp; Torque Gate</div>
+              <div class="card-subtitle">Gates down painful (&gt; 0.60) or overloaded (&gt; 0.65) reaches</div>
+            </div>
+            <button type="button" id="btnSafetyGate" role="switch" aria-checked="true" class="toggle-switch is-on">Gate ON</button>
+          </div>
+        </div>
+
+        <!-- Domain 0: KneeExo_V5 Controls -->
+        <div id="panel_knee_gait" class="card domain-panel is-hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2. KneeExo_V5 Gait Parameters (p_type=0)</h2>
+              <p class="card-subtitle">Stance stability, swing flexion, symmetry &amp; stumble gate</p>
+            </div>
+            <button id="btnKneeStumble" type="button" class="btn">Stumble: Off</button>
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slKneeStance">Stance Stability</label>
+                <span id="valKneeStance" class="slider-val mono">0.82</span>
+              </div>
+              <input id="slKneeStance" type="range" min="0.10" max="0.99" step="0.01" value="0.82" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slKneeFlexion">Swing Flexion Score</label>
+                <span id="valKneeFlexion" class="slider-val mono">0.78</span>
+              </div>
+              <input id="slKneeFlexion" type="range" min="0.10" max="0.99" step="0.01" value="0.78" />
+            </div>
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slKneeShare">User Torque Share</label>
+                <span id="valKneeShare" class="slider-val mono">0.54</span>
+              </div>
+              <input id="slKneeShare" type="range" min="0.00" max="1.00" step="0.01" value="0.54" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slKneeSymmetry">Gait Symmetry</label>
+                <span id="valKneeSymmetry" class="slider-val mono">0.76</span>
+              </div>
+              <input id="slKneeSymmetry" type="range" min="0.10" max="0.99" step="0.01" value="0.76" />
+            </div>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slKneeTorque">Max Assist Torque</label>
+              <span id="valKneeTorque" class="slider-val mono">0.38</span>
+            </div>
+            <input id="slKneeTorque" type="range" min="0.05" max="1.00" step="0.01" value="0.38" />
+          </div>
+        </div>
+
+        <!-- Domain 1: AnkleExo_A1 Controls -->
+        <div id="panel_ankle_gait" class="card domain-panel is-hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2. AnkleExo_A1 Gait Parameters (p_type=1)</h2>
+              <p class="card-subtitle">Toe clearance, push-off timing &amp; drop-foot catch gate</p>
+            </div>
+            <button id="btnAnkleDropFoot" type="button" class="btn">Drop-Foot: Off</button>
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slAnkleClearance">Toe Clearance Score</label>
+                <span id="valAnkleClearance" class="slider-val mono">0.71</span>
+              </div>
+              <input id="slAnkleClearance" type="range" min="0.10" max="0.99" step="0.01" value="0.71" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slAnklePushoff">Push-Off Timing</label>
+                <span id="valAnklePushoff" class="slider-val mono">0.68</span>
+              </div>
+              <input id="slAnklePushoff" type="range" min="0.10" max="0.99" step="0.01" value="0.68" />
+            </div>
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slAnkleShare">User Torque Share</label>
+                <span id="valAnkleShare" class="slider-val mono">0.46</span>
+              </div>
+              <input id="slAnkleShare" type="range" min="0.00" max="1.00" step="0.01" value="0.46" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slAnkleLoad">Joint Load Norm</label>
+                <span id="valAnkleLoad" class="slider-val mono">0.42</span>
+              </div>
+              <input id="slAnkleLoad" type="range" min="0.05" max="1.00" step="0.01" value="0.42" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain 3: Powered Wheelchair (wc_drive) Controls -->
+        <div id="panel_wc_drive" class="card domain-panel is-hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2. Powered Wheelchair wc_drive (p_type=3)</h2>
+              <p class="card-subtitle">Non-compensatory collision gate (collisions &gt; 0 =&gt; safety=0, p=0)</p>
+            </div>
+            <button id="btnWcSuccess" type="button" class="btn btn-good">Route Done</button>
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcDistance">Distance (m)</label>
+                <span id="valWcDistance" class="slider-val mono">35.0 m</span>
+              </div>
+              <input id="slWcDistance" type="range" min="5" max="100" step="1" value="35" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcDuration">Duration (s)</label>
+                <span id="valWcDuration" class="slider-val mono">95 s</span>
+              </div>
+              <input id="slWcDuration" type="range" min="20" max="240" step="5" value="95" />
+            </div>
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcPathDev">Path Deviation (m)</label>
+                <span id="valWcPathDev" class="slider-val mono">0.22 m</span>
+              </div>
+              <input id="slWcPathDev" type="range" min="0.00" max="1.50" step="0.02" value="0.22" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcCollisions">Collisions (Gate)</label>
+                <span id="valWcCollisions" class="slider-val mono">0</span>
+              </div>
+              <input id="slWcCollisions" type="range" min="0" max="3" step="1" value="0" />
+            </div>
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcStops">Stops</label>
+                <span id="valWcStops" class="slider-val mono">3</span>
+              </div>
+              <input id="slWcStops" type="range" min="0" max="15" step="1" value="3" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcJerks">Jerky Events</label>
+                <span id="valWcJerks" class="slider-val mono">2</span>
+              </div>
+              <input id="slWcJerks" type="range" min="0" max="12" step="1" value="2" />
+            </div>
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcNear">Near Collisions</label>
+                <span id="valWcNear" class="slider-val mono">1</span>
+              </div>
+              <input id="slWcNear" type="range" min="0" max="6" step="1" value="1" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcInterventions">Therapist Interv.</label>
+                <span id="valWcInterventions" class="slider-val mono">0</span>
+              </div>
+              <input id="slWcInterventions" type="range" min="0" max="6" step="1" value="0" />
+            </div>
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcAvoidance">Avoidance Triggers</label>
+                <span id="valWcAvoidance" class="slider-val mono">1</span>
+              </div>
+              <input id="slWcAvoidance" type="range" min="0" max="8" step="1" value="1" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcComfort">Comfort (0-1)</label>
+                <span id="valWcComfort" class="slider-val mono">0.82</span>
+              </div>
+              <input id="slWcComfort" type="range" min="0.00" max="1.00" step="0.02" value="0.82" />
+            </div>
+          </div>
+
+          <div class="slider-grid-2">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcAnxiety">Anxiety (0-1)</label>
+                <span id="valWcAnxiety" class="slider-val mono">0.16</span>
+              </div>
+              <input id="slWcAnxiety" type="range" min="0.00" max="1.00" step="0.02" value="0.16" />
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="slWcFatigue">Fatigue (0-1)</label>
+                <span id="valWcFatigue" class="slider-val mono">0.20</span>
+              </div>
+              <input id="slWcFatigue" type="range" min="0.00" max="1.00" step="0.02" value="0.20" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Domain 4: Coupled Walk + Carry Controls -->
+        <div id="panel_task_walk_carry_place" class="card domain-panel is-hidden">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">2. Coupled Walk + Carry (p_type=4)</h2>
+              <p class="card-subtitle">Weakest-link geometric coupling (min p_j)^lambda * (prod p_j^(1/3))^(1-lambda)</p>
+            </div>
+            <span class="pill mono">lambda=0.45</span>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slDaysNoInstab">Days Without Major Instability (P3 requires &gt;= 14)</label>
+              <span id="valDaysNoInstab" class="slider-val mono">10 days</span>
+            </div>
+            <input id="slDaysNoInstab" type="range" min="0" max="30" step="1" value="10" />
+          </div>
+        </div>
+
+        <!-- Card 3: Body-Wide Session & Threshold Probe -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">3. Body-Wide Coupling &amp; Threshold Probe</h2>
+            <span class="pill mono">24-Cycle Synth</span>
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slCouplingLambda">Walk+Carry Weakest-Link Coupling &lambda;</label>
+              <span id="valCouplingLambda" class="slider-val mono">0.45</span>
+            </div>
+            <input id="slCouplingLambda" type="range" min="0.00" max="1.00" step="0.05" value="0.45" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-label-row">
+              <label for="slProbeTau">Interactive Threshold Probe &tau;* (or drag on curve)</label>
+              <span id="valProbeTau" class="slider-val mono">0.70</span>
+            </div>
+            <input id="slProbeTau" type="range" min="0.10" max="0.98" step="0.01" value="0.70" />
+          </div>
+        </div>
+
+        <!-- Card 4: Live Sliding-Window Alert Simulator -->
+        <div class="card" id="liveSimulatorCard">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">4. Live Sliding-Window Alert Simulator</h2>
+              <p class="card-subtitle">Ring buffer (W=20 gait/ADL, W=10 arm/wc) + S1-P3 Advisory Rules</p>
+            </div>
+            <span id="ringWarmupPill" class="pill mono">0 / 10</span>
+          </div>
+
+          <div class="btn-row">
+            <button id="btnPushGood" type="button" class="btn btn-good">Push Good Cycle</button>
+            <button id="btnPushComp" type="button" class="btn btn-warn">Push Compensatory</button>
+            <button id="btnPushInstab" type="button" class="btn btn-danger">Push Instability / Collision</button>
+            <button id="btnPushIncomplete" type="button" class="btn">Push Incomplete Sensor</button>
+            <button id="btnResetRing" type="button" class="btn">Reset Window</button>
+          </div>
+
+          <div class="alert-banners" role="status" aria-live="polite">
+            <div id="bannerSafety" class="alert-banner level-green">
+              <span class="alert-banner-title">SAFETY</span>
+              <span class="alert-banner-state mono" id="stateSafety">GREEN</span>
+              <span class="alert-banner-detail" id="detailSafety">Immediate monitoring active</span>
+            </div>
+            <div id="bannerQuality" class="alert-banner level-green">
+              <span class="alert-banner-title">QUALITY</span>
+              <span class="alert-banner-state mono" id="stateQuality">GREEN</span>
+              <span class="alert-banner-detail" id="detailQuality">Warm-up gated</span>
+            </div>
+            <div id="bannerProgression" class="alert-banner level-green">
+              <span class="alert-banner-title">PROGRESSION</span>
+              <span class="alert-banner-state mono" id="stateProgression">GREEN</span>
+              <span class="alert-banner-detail" id="detailProgression">Warm-up gated</span>
+            </div>
+          </div>
+
+          <div class="ring-metrics-row mono" id="ringMetricsRow">
+            <span class="ring-metric-chip">A_0.5,w: <strong id="ringA50">0%</strong></span>
+            <span class="ring-metric-chip">A_0.7,w: <strong id="ringA70">0%</strong></span>
+            <span class="ring-metric-chip">A_0.85,w: <strong id="ringA85">0%</strong></span>
+            <span class="ring-metric-chip">Instab(10): <strong id="ringInst10">0</strong></span>
+            <span class="ring-metric-chip">Incomplete: <strong id="ringIncomplete">0</strong></span>
+          </div>
+
+          <div class="rule-badges-grid mono" aria-label="S1-P3 Advisory Rule Engine Badges">
+            <div id="badgeS1" class="rule-badge"><span>S1 Acute Drop</span><span>OFF</span></div>
+            <div id="badgeS2" class="rule-badge"><span>S2 Low Safety</span><span>OFF</span></div>
+            <div id="badgeQ1" class="rule-badge"><span>Q1 Early Low</span><span>OFF</span></div>
+            <div id="badgeQ2" class="rule-badge"><span>Q2 Late Plateau</span><span>OFF</span></div>
+            <div id="badgeP1" class="rule-badge"><span>P1 Device Prog</span><span>OFF</span></div>
+            <div id="badgeP2" class="rule-badge"><span>P2 Phase Shift</span><span>OFF</span></div>
+            <div id="badgeP3" class="rule-badge"><span>P3 Walk+Carry</span><span>OFF</span></div>
+            <div id="badgeGate" class="rule-badge"><span>Conj Gate</span><span>HOLD</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visuals Column -->
+      <div class="col-stack">
+        <!-- Main Body-Wide Curve -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Body-Wide Autonomy Curves <span class="overline">A</span><sub>&tau;</sub>(p) &amp; Phase Weight &phi;&prime;(&tau;)</h2>
+              <p class="card-subtitle">Comparing all 5 modalities across 0.50 (OK), 0.70 (Good), 0.85 (High) bars</p>
+            </div>
+            <div class="legend-row mono">
+              <span class="legend-item domain-text-knee"><span class="legend-swatch swatch-knee"></span>Knee</span>
+              <span class="legend-item domain-text-ankle"><span class="legend-swatch swatch-ankle"></span>Ankle</span>
+              <span class="legend-item domain-text-arm"><span class="legend-swatch swatch-arm"></span>Arm</span>
+              <span class="legend-item domain-text-wc"><span class="legend-swatch swatch-wc"></span>Wheelchair</span>
+              <span class="legend-item domain-text-coupled"><span class="legend-swatch swatch-coupled"></span>Walk+Carry</span>
+            </div>
+          </div>
+
+          <div class="canvas-box-main">
+            <canvas id="canvasBodyCurves" aria-label="Body-Wide Autonomy Step Curves"></canvas>
+          </div>
+
+          <div id="probeReadoutBar" class="probe-grid mono"></div>
+        </div>
+
+        <!-- Dual Sub-Charts -->
+        <div class="subchart-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" id="subchartDomainTitle">Active Domain Breakdown</h3>
+                <p class="card-subtitle">Sub-score contributions for the currently selected modality</p>
+              </div>
+            </div>
+            <div class="canvas-box-sub">
+              <canvas id="canvasDomainComponents" aria-label="Active Domain Component Breakdown"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">5-Domain Autonomy Card Spectrum</h3>
+                <p class="card-subtitle">Comparing <span class="overline">A</span><sub>0.70</sub>, <span class="overline">A</span><sub>0.85</sub>, and K<sub>&phi;</sub> across all 5 modalities</p>
+              </div>
+            </div>
+            <div class="canvas-box-sub">
+              <canvas id="canvasDeviceBars" aria-label="Five Domain Spectrum Bars"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Conjunctive Advancement Gate Panel -->
+        <div class="card" id="conjunctiveGateCard">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Conjunctive Advancement Gate (Pilot Protocol Criteria)</h3>
+              <p class="card-subtitle">All 3 criteria must hold simultaneously across 2 consecutive sessions with !S1 &amp;&amp; !S2</p>
+            </div>
+            <span id="conjunctiveGateVerdict" class="pill level-yellow mono">HOLD PHASE</span>
+          </div>
+
+          <div class="gate-checklist">
+            <div id="gateCheckA70" class="gate-item is-unmet">
+              <strong>1. Good Coverage Bar</strong>
+              <div class="mono" id="gateValA70">A_0.70 &gt;= 65% (2+ sessions)</div>
+            </div>
+            <div id="gateCheckPain" class="gate-item is-met">
+              <strong>2. Pain Safety Cap</strong>
+              <div class="mono" id="gateValPain">mean_pain &lt;= 0.20</div>
+            </div>
+            <div id="gateCheckAborts" class="gate-item is-met">
+              <strong>3. Zero Safety Aborts</strong>
+              <div class="mono" id="gateValAborts">0 aborts &amp; !S1/!S2</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Card Table & Advisory Notes -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Combined 5-Domain Autonomy Card &amp; Advisory Summary</h3>
+            <span id="wholeBodyBarycenterReadout" class="pill mono">Body Mean K_phi: 0.560</span>
+          </div>
+
+          <div class="table-wrap">
+            <table class="summary-table mono">
+              <thead>
+                <tr>
+                  <th>Domain / Device</th>
+                  <th>Phase</th>
+                  <th class="num">Mean p</th>
+                  <th class="num"><span class="overline">A</span><sub>0.50</sub></th>
+                  <th class="num"><span class="overline">A</span><sub>0.70</sub></th>
+                  <th class="num"><span class="overline">A</span><sub>0.85</sub></th>
+                  <th class="num">K<sub>&phi;</sub></th>
+                </tr>
+              </thead>
+              <tbody id="summaryCardTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="clinicalNotesBox" class="notes-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Green-Time Patient Tracker Mode -->
+    <section id="greenTimeView" class="card is-hidden" aria-label="Green-Time Patient Tracker Mode">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Green-Time Patient Tracker Mode: &ldquo;More Green Over Time&rdquo;</h2>
+          <p class="card-subtitle">Plain-language patient dial, weekly Rehab Vital Sign, and therapist micro-scripts 1-3 (advisory only)</p>
+        </div>
+        <span id="greenTimeBadge" class="pill level-green mono">GREEN TIME 0%</span>
+      </div>
+
+      <div class="green-time-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">More Green Over Time Dial</h3>
+            <span id="greenDialDomainLabel" class="pill mono">ArmRobot_R1</span>
+          </div>
+          <div class="canvas-box-dial">
+            <canvas id="canvasGreenDial" aria-label="More Green Over Time Dial"></canvas>
+          </div>
+          <div class="notes-box" id="rehabVitalSignSummary"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Therapist Micro-Scripts (1-3)</h3>
+            <span class="pill mono">Human-Factors Advisory</span>
+          </div>
+          <div id="microScriptsContainer"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="footer-box mono">
+      <strong>Constitutional Guardrails:</strong> advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False | actuator_command_issued=False. Zero-CDN offline static bundle; all exports (.P, .PBIN APBF v1, JSON) execute locally in-browser.
+    </div>
+  </footer>
+
+  <!-- Import Session JSON Modal -->
+  <div id="importModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="card-header">
+        <div>
+          <h2 id="modalTitle" class="card-title">Import Session / Episode JSON</h2>
+          <p class="card-subtitle">Paste an ArmEpisode, WheelchairEpisode, or Autonomy Card JSON payload.</p>
+        </div>
+        <button type="button" id="btnCloseModal" class="btn">Close</button>
+      </div>
+      <textarea id="textareaImportJson" class="modal-textarea mono" aria-label="Session JSON Input"></textarea>
+      <p id="modalError" class="modal-error is-hidden"></p>
+      <div class="btn-row">
+        <button type="button" id="btnApplyJson" class="btn btn-solid">Load into Studio</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+</body>
+</html>

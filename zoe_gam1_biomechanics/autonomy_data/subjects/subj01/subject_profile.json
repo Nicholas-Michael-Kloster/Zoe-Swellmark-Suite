@@ -1,0 +1,84 @@
+{
+  "schema_type": "subject_profile",
+  "schema_version": "1.0.0",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "disclaimer": "Computational biomechanics and assistive-robotics research instrumentation only (not a cleared medical device, clinical diagnosis, or patient treatment recommendation)."
+  },
+  "subject_id": "subj01",
+  "mass_kg": 75.0,
+  "height_m": 1.72,
+  "sessions": [
+    {
+      "session_id": "wk1_ctrl_v4",
+      "controller_version": "ctrl_v4",
+      "week_of_rehab": 1,
+      "summary_relpath": "sessions/wk1_ctrl_v4/summary.json",
+      "overall_mean_p": 0.5846290842490726,
+      "overall_k_phi_late": 0.01923813774986699,
+      "event_groups": [
+        "ankle",
+        "arm",
+        "hip",
+        "knee",
+        "walk_carry_place"
+      ]
+    },
+    {
+      "session_id": "wk2_ctrl_v4",
+      "controller_version": "ctrl_v4",
+      "week_of_rehab": 2,
+      "summary_relpath": "sessions/wk2_ctrl_v4/summary.json",
+      "overall_mean_p": 0.5891531164698738,
+      "overall_k_phi_late": 0.020477262878117523,
+      "event_groups": [
+        "ankle",
+        "arm",
+        "hip",
+        "knee",
+        "walk_carry_place"
+      ]
+    },
+    {
+      "session_id": "wk4_ctrl_v5",
+      "controller_version": "ctrl_v5",
+      "week_of_rehab": 4,
+      "summary_relpath": "sessions/wk4_ctrl_v5/summary.json",
+      "overall_mean_p": 0.8864486862949436,
+      "overall_k_phi_late": 0.6823477774563722,
+      "event_groups": [
+        "ankle",
+        "arm",
+        "hip",
+        "knee",
+        "walk_carry_place"
+      ]
+    },
+    {
+      "session_id": "wk6_ctrl_v5",
+      "controller_version": "ctrl_v5",
+      "week_of_rehab": 6,
+      "summary_relpath": "sessions/wk6_ctrl_v5/summary.json",
+      "overall_mean_p": 0.8933632876136968,
+      "overall_k_phi_late": 0.7096051351868775,
+      "event_groups": [
+        "ankle",
+        "arm",
+        "hip",
+        "knee",
+        "walk_carry_place"
+      ]
+    }
+  ],
+  "longitudinal_delta": {
+    "n_sessions": 4,
+    "latest_minus_earliest_mean_p": 0.3087342033646242,
+    "latest_minus_earliest_k_phi_late": 0.6903669974370106
+  }
+}

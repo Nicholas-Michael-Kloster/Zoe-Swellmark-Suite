@@ -1,0 +1,12 @@
+# AUTONOMY_SESSION_SUMMARY v1
+# advisory_only=true clinical_action_authorized=false
+subject_id: subj05
+session_id: wk1_ctrl_v4
+controller_version: ctrl_v4
+week_of_rehab: 1
+p_type: ANKLE_GAIT | n=10 | mean=0.522594 | median=0.536972 | p25=0.512116 | p75=0.588181 | a050=0.900000 | a070=0.000000 | a085=0.000000 | k_uniform=0.522594 | k_early=0.106148 | k_late=0.006618
+p_type: ARM_REACH | n=10 | mean=0.457769 | median=0.497513 | p25=0.433044 | p75=0.531421 | a050=0.500000 | a070=0.000000 | a085=0.000000 | k_uniform=0.457769 | k_early=0.025930 | k_late=0.000410
+p_type: HIP_GAIT | n=10 | mean=0.527958 | median=0.574938 | p25=0.503524 | p75=0.593148 | a050=0.700000 | a070=0.000000 | a085=0.000000 | k_uniform=0.527958 | k_early=0.112798 | k_late=0.005604
+p_type: KNEE_GAIT | n=10 | mean=0.603437 | median=0.665874 | p25=0.566836 | p75=0.695781 | a050=0.900000 | a070=0.200000 | a085=0.000000 | k_uniform=0.603437 | k_early=0.313653 | k_late=0.038744
+p_type: WALK_CARRY_PLACE | n=2 | mean=0.402234 | median=0.402234 | p25=0.272285 | p75=0.532184 | a050=0.500000 | a070=0.000000 | a085=0.000000 | k_uniform=0.402234 | k_early=0.176473 | k_late=0.016152
+p_type: OVERALL | n=42 | mean=0.521954 | median=0.540942 | p25=0.495068 | p75=0.633073 | a050=0.738095 | a070=0.047619 | a085=0.000000 | k_uniform=0.521954 | k_early=0.141387 | k_late=0.013002

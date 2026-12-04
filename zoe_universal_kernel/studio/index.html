@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+  <title>Zoe Swellmark Universal Autonomy Kernel - Cross-Platform Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header card">
+      <div class="header-main">
+        <div class="brand-block">
+          <p class="eyebrow">iPhone to Commodore 64 - Zero-CDN Offline Studio</p>
+          <h1>Zoe Swellmark Universal Autonomy Kernel</h1>
+          <p class="subtitle">Bit-exact 6-runtime IEEE-754 parity with .P8 binary, .LOG micro-summary, and C64 BASIC V2 PETSCII views</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle" class="btn btn-secondary" aria-pressed="false">
+            Theme: Dark Nocturnal
+          </button>
+        </div>
+      </div>
+      <div class="constitutional-banner" role="note" aria-label="Constitutional non-clinical research notice">
+        <span class="badge badge-info">NON-CLINICAL COMPUTATIONAL RESEARCH</span>
+        <span>advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True</span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section id="controls-panel" class="card panel" aria-labelledby="controls-heading">
+        <div class="panel-header">
+          <h2 id="controls-heading">Lockstep Input Controls</h2>
+          <span id="active-source-badge" class="badge badge-accent">Preset: subj07_w3d2</span>
+        </div>
+
+        <div class="controls-grid">
+          <div class="control-group">
+            <label for="preset-select" class="control-label">Dataset Preset</label>
+            <select id="preset-select" class="control-input">
+              <option value="subj07_w3d2">subj07_w3d2 (N=184, knee_gait)</option>
+              <option value="golden_10">golden_10 (N=10, Canonical Addendum #1)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <span class="control-heading-text">Custom .P8 Binary Import</span>
+            <div class="file-row">
+              <input type="file" id="p8-file-input" class="file-input-hidden" accept=".p8,application/octet-stream">
+              <label for="p8-file-input" class="btn btn-primary file-trigger-label" id="p8-file-label">Import Custom .P8</label>
+              <span id="p8-file-status" class="status-pill status-idle">Using embedded preset</span>
+            </div>
+          </div>
+
+          <div class="control-group control-wide">
+            <label for="log-line-input" class="control-label">Custom .LOG Micro-Summary Line</label>
+            <div class="input-action-row">
+              <input type="text" id="log-line-input" class="control-input mono-input" value="PAT=subj07;SES=week3_day2;TYPE=knee_gait;N=184;M=0.68;G=0.64;VG=0.21;K=0.61" spellcheck="false" autocomplete="off">
+              <button type="button" id="apply-log-btn" class="btn btn-primary">Apply / Validate .LOG</button>
+            </div>
+          </div>
+
+          <div class="control-group control-wide">
+            <label for="float-csv-input" class="control-label">Float Vector CSV [0.0..1.0]</label>
+            <div class="input-action-row">
+              <input type="text" id="float-csv-input" class="control-input mono-input" value="0.2,0.4,0.5,0.65,0.7,0.8,0.9,0.1,0.6,0.75" spellcheck="false" autocomplete="off">
+              <button type="button" id="apply-float-btn" class="btn btn-secondary">Apply Float CSV</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="devices-section" aria-labelledby="devices-heading">
+        <div class="section-title-row">
+          <h2 id="devices-heading">Synchronized 4-Device Live View</h2>
+          <span class="muted-note">All 4 targets update in lockstep from the active kernel state</span>
+        </div>
+
+        <div id="devices-grid" class="devices-grid">
+          <!-- 1. iPhone / iOS SwiftUI Card -->
+          <article id="device-ios" class="card device-card" aria-labelledby="ios-heading">
+            <div class="device-header">
+              <div>
+                <h3 id="ios-heading">1. iPhone / iOS SwiftUI</h3>
+                <p class="device-sub">am1.local &amp; Offline .P8 Importer</p>
+              </div>
+              <span class="badge badge-accent">Swift 5</span>
+            </div>
+
+            <div class="ios-visual-row">
+              <div class="donut-wrap">
+                <svg id="ios-donut-svg" class="donut-svg" viewBox="0 0 120 120" role="img" aria-label="iOS Coverage Donut for K uniform">
+                  <circle class="donut-track" cx="60" cy="60" r="42"></circle>
+                  <circle id="ios-donut-arc" class="donut-fill" cx="60" cy="60" r="42" stroke-dasharray="263.89" stroke-dashoffset="101.8" transform="rotate(-90 60 60)"></circle>
+                  <text id="ios-donut-label" class="donut-text" x="60" y="57" text-anchor="middle">61.4%</text>
+                  <text class="donut-subtext" x="60" y="74" text-anchor="middle">K_uniform</text>
+                </svg>
+              </div>
+
+              <div class="ios-gauges">
+                <div class="gauge-item">
+                  <div class="gauge-label-row">
+                    <span>Good (tau=0.70 / &gt;179)</span>
+                    <strong id="ios-good-pct">64.1%</strong>
+                  </div>
+                  <svg class="gauge-svg" viewBox="0 0 200 14" role="img" aria-label="Good threshold gauge">
+                    <rect class="gauge-track" x="0" y="0" width="200" height="14" rx="7"></rect>
+                    <rect id="ios-gauge-good" class="gauge-fill gauge-good" x="0" y="0" width="128.3" height="14" rx="7"></rect>
+                  </svg>
+                </div>
+
+                <div class="gauge-item">
+                  <div class="gauge-label-row">
+                    <span>Very Good (tau=0.85 / &gt;217)</span>
+                    <strong id="ios-vg-pct">21.2%</strong>
+                  </div>
+                  <svg class="gauge-svg" viewBox="0 0 200 14" role="img" aria-label="Very Good threshold gauge">
+                    <rect class="gauge-track" x="0" y="0" width="200" height="14" rx="7"></rect>
+                    <rect id="ios-gauge-vg" class="gauge-fill gauge-vg" x="0" y="0" width="42.4" height="14" rx="7"></rect>
+                  </svg>
+                </div>
+
+                <div class="gauge-item">
+                  <div class="gauge-label-row">
+                    <span>Mean p (sum / 255N)</span>
+                    <strong id="ios-mean-pct">67.6%</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="ios-p8-preview" class="subpanel">
+              <div class="kv-grid">
+                <div><span class="kv-k">Session</span><strong id="ios-session-id" class="kv-v">subj07 / week3_day2</strong></div>
+                <div><span class="kv-k">Header</span><strong id="ios-header-type" class="kv-v">COMPACT2 (N=184)</strong></div>
+              </div>
+              <p id="ios-micro-log" class="mono-line">PAT=subj07;SES=week3_day2;TYPE=knee_gait;N=184;M=0.68;G=0.64;VG=0.21;K=0.61</p>
+            </div>
+          </article>
+
+          <!-- 2. Android Cart Tablet -->
+          <article id="device-android" class="card device-card" aria-labelledby="android-heading">
+            <div class="device-header">
+              <div>
+                <h3 id="android-heading">2. Android Cart Tablet</h3>
+                <p class="device-sub">Glove-Friendly Compose Control</p>
+              </div>
+              <div class="am1-status-wrap">
+                <span id="android-quality-dot" class="status-dot dot-good" aria-hidden="true"></span>
+                <span id="android-quality-text" class="status-pill status-good">GOOD</span>
+              </div>
+            </div>
+
+            <div class="android-telemetry subpanel">
+              <div class="phase-row">
+                <span class="kv-k">Phase</span>
+                <span id="android-phase-label" class="badge badge-good">ACTIVE_SESSION</span>
+              </div>
+              <div class="counters-row">
+                <div class="counter-box">
+                  <span class="kv-k">Sessions</span>
+                  <strong id="android-session-count" class="counter-num">1</strong>
+                </div>
+                <div class="counter-box">
+                  <span class="kv-k">Blocks</span>
+                  <strong id="android-block-count" class="counter-num">0</strong>
+                </div>
+                <div class="counter-box">
+                  <span class="kv-k">Instability</span>
+                  <strong id="android-instability-count" class="counter-num">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="glove-buttons">
+              <button type="button" id="btn-start-session" class="btn btn-glove btn-primary">Start Session</button>
+              <button type="button" id="btn-end-block" class="btn btn-glove btn-secondary">End Block</button>
+              <button type="button" id="btn-end-session" class="btn btn-glove btn-secondary">End Session</button>
+              <button type="button" id="btn-instability" class="btn btn-glove btn-warn">Instability</button>
+            </div>
+
+            <p id="android-snapshot" class="mono-line">Snapshot: subj07 / week3_day2 | N=184 | G=0.64 | K=0.61</p>
+          </article>
+
+          <!-- 3. Desktop / Browser Dashboard -->
+          <article id="device-desktop" class="card device-card" aria-labelledby="desktop-heading">
+            <div class="device-header">
+              <div>
+                <h3 id="desktop-heading">3. Desktop / Browser Dashboard</h3>
+                <p class="device-sub">Session Trend Curve &amp; Live JSON</p>
+              </div>
+              <span class="badge badge-accent">Web / Python</span>
+            </div>
+
+            <div class="subpanel">
+              <div class="trend-legend">
+                <span class="legend-item"><span class="legend-swatch swatch-k"></span>K_uniform</span>
+                <span class="legend-item"><span class="legend-swatch swatch-g"></span>Good (tau=0.70)</span>
+                <span id="desktop-trend-count" class="muted-note">4 sessions plotted</span>
+              </div>
+              <svg id="desktop-trend-svg" class="trend-svg" viewBox="0 0 320 130" role="img" aria-label="Session trend curve for K uniform and Good fraction">
+                <line class="trend-grid" x1="30" y1="15" x2="305" y2="15"></line>
+                <line class="trend-grid" x1="30" y1="60" x2="305" y2="60"></line>
+                <line class="trend-grid" x1="30" y1="105" x2="305" y2="105"></line>
+                <text class="trend-axis-label" x="4" y="19">1.0</text>
+                <text class="trend-axis-label" x="4" y="64">0.5</text>
+                <text class="trend-axis-label" x="4" y="109">0.0</text>
+                <polyline id="desktop-trend-g" class="trend-line-g" fill="none" points=""></polyline>
+                <polyline id="desktop-trend-k" class="trend-line-k" fill="none" points=""></polyline>
+                <g id="desktop-trend-points"></g>
+              </svg>
+            </div>
+
+            <pre id="desktop-json-preview" class="code-box" aria-label="Desktop live JSON summary preview"></pre>
+          </article>
+
+          <!-- 4. Commodore 64 PETSCII Console -->
+          <article id="device-c64" class="card device-card" aria-labelledby="c64-heading">
+            <div class="device-header">
+              <div>
+                <h3 id="c64-heading">4. Commodore 64 PETSCII Console</h3>
+                <p class="device-sub">BASIC V2 - 40x25 CRT (ST check, MBF note)</p>
+              </div>
+              <span class="badge badge-accent">40x25 CRT</span>
+            </div>
+
+            <pre id="c64-crt-screen" class="c64-crt" aria-label="Commodore 64 40 by 25 PETSCII console screen"></pre>
+          </article>
+        </div>
+      </section>
+
+      <section id="parity-section" class="card panel" aria-labelledby="parity-heading">
+        <div class="panel-header">
+          <h2 id="parity-heading">6-Runtime Parity Proof Matrix &amp; Format Converter</h2>
+          <div id="parity-badges" class="parity-badges" aria-label="Verified runtimes">
+            <span class="badge badge-good">C99</span>
+            <span class="badge badge-good">C++17</span>
+            <span class="badge badge-good">Rust</span>
+            <span class="badge badge-good">JVM</span>
+            <span class="badge badge-good">JS</span>
+            <span class="badge badge-good">Python</span>
+          </div>
+        </div>
+
+        <div class="parity-grid">
+          <div class="subpanel">
+            <h3>Addendum #1 Canonical 10-Value Vector</h3>
+            <p class="muted-note">Float: [0.2, 0.4, 0.5, 0.65, 0.7, 0.8, 0.9, 0.1, 0.6, 0.75]</p>
+            <p class="muted-note">.P8 Bytes: [51, 102, 128, 166, 179, 204, 230, 26, 153, 191]</p>
+            <div id="canonical-proof-status" class="status-pill status-good">Canonical Check: PASS (0-ULP JS Kernel)</div>
+            <pre id="canonical-output" class="code-box"></pre>
+          </div>
+
+          <div class="subpanel">
+            <h3>Active Dataset Kernel Outputs</h3>
+            <div id="active-metrics-grid" class="metrics-grid">
+              <div class="metric-tile"><span class="kv-k">N</span><strong id="metric-n">184</strong></div>
+              <div class="metric-tile"><span class="kv-k">sum_p</span><strong id="metric-sum-p">31716</strong></div>
+              <div class="metric-tile"><span class="kv-k">mean_p</span><strong id="metric-mean-p">0.675959</strong></div>
+              <div class="metric-tile"><span class="kv-k">A_frac [0.5,0.7,0.85]</span><strong id="metric-fractions">0.6413, 0.6413, 0.2120</strong></div>
+              <div class="metric-tile"><span class="kv-k">K_uniform</span><strong id="metric-k-uniform">0.614130</strong></div>
+              <div class="metric-tile"><span class="kv-k">K_trapezoid</span><strong id="metric-k-trap">0.625543</strong></div>
+            </div>
+            <pre id="active-grid-output" class="code-box"></pre>
+          </div>
+
+          <div class="subpanel">
+            <h3>Interactive .P8 Hex Inspector</h3>
+            <div id="p8-header-decode" class="mono-line">header_type=COMPACT2 | len=186 | payload_n=184</div>
+            <pre id="p8-hex-dump" class="code-box"></pre>
+          </div>
+
+          <div class="subpanel">
+            <h3>Interactive .LOG Micro-Summary Validator</h3>
+            <div class="validator-header-row">
+              <span id="log-validation-badge" class="status-pill status-good">VALID .LOG</span>
+              <span class="muted-note">Strict 8-key PII-firewalled parser</span>
+            </div>
+            <pre id="log-validation-detail" class="code-box"></pre>
+            <div class="quick-log-list" aria-label="Embedded sessions.log presets">
+              <button type="button" class="btn btn-secondary quick-log-btn" data-log-idx="0">Load W1D1</button>
+              <button type="button" class="btn btn-secondary quick-log-btn" data-log-idx="1">Load W2D1</button>
+              <button type="button" class="btn btn-secondary quick-log-btn" data-log-idx="2">Load W3D2</button>
+              <button type="button" class="btn btn-secondary quick-log-btn" data-log-idx="3">Load Golden10</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="subpanel json-full-panel">
+          <h3>Standardized JSON Summary (zoe.swellmark.universal_kernel.v1)</h3>
+          <pre id="full-json-summary" class="code-box"></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer id="constitutional-footer" class="card footer-panel">
+      <h3>Constitutional Guardrails (Non-Clinical Research Instrumentation)</h3>
+      <p class="footer-flags">
+        advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False
+      </p>
+      <p class="muted-note">
+        Strictly synthetic de-identified telemetry identifiers only. Zero external network requests; zero inline styles or event handlers; offline file:// identical to http://.
+      </p>
+    </footer>
+  </div>
+
+  <script src="autonomy_kernel.js"></script>
+  <script src="presets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

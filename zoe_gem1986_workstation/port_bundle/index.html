@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Zoe Swellmark GEM (1986) Autonomy Workstation - Computational Biomechanics Research Prototype</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="gem_engine.js"></script>
+<script defer src="presets.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body data-theme="gem-color">
+
+<!-- DRI GEM Top Menu Bar -->
+<header class="gem-menubar" id="gemMenuBar">
+  <div class="gem-menus-left">
+    <div class="gem-menu-group" data-menu="desk">
+      <button type="button" class="gem-menu-title" aria-haspopup="true" aria-expanded="false">Desk</button>
+      <div class="gem-dropdown" role="menu">
+        <button type="button" class="gem-menu-item" id="menuAbout" role="menuitem"><span>About AUTONOMY.APP...</span><span>^I</span></button>
+        <div class="gem-menu-sep"></div>
+        <button type="button" class="gem-menu-item" id="menuOverlapDemo" role="menuitem"><span>Verify Dirty-Rect Clip List</span><span>^R</span></button>
+        <button type="button" class="gem-menu-item" id="menuResetDefault" role="menuitem"><span>Reset Default Cartridge Slice</span><span>^D</span></button>
+      </div>
+    </div>
+
+    <div class="gem-menu-group" data-menu="file">
+      <button type="button" class="gem-menu-title" aria-haspopup="true" aria-expanded="false">File</button>
+      <div class="gem-dropdown" role="menu">
+        <button type="button" class="gem-menu-item" id="menuMountP" role="menuitem"><span>fsel_input: Open A:\*.P...</span><span>^O</span></button>
+        <button type="button" class="gem-menu-item" id="menuLoadVector10" role="menuitem"><span>Load Canonical 10-Value Vector</span><span>^V</span></button>
+        <div class="gem-menu-sep"></div>
+        <button type="button" class="gem-menu-item" id="menuExportP" role="menuitem"><span>Export Active Slice (*.P)</span><span>^S</span></button>
+        <button type="button" class="gem-menu-item" id="menuExportJson" role="menuitem"><span>Export Session Summary (.JSON)</span><span>^J</span></button>
+      </div>
+    </div>
+
+    <div class="gem-menu-group" data-menu="lenses">
+      <button type="button" class="gem-menu-title" aria-haspopup="true" aria-expanded="false">Lenses</button>
+      <div class="gem-dropdown" role="menu">
+        <button type="button" class="gem-menu-item" data-set-phase="early" role="menuitem"><span>Early Phase Lens (Safety / Comfort)</span><span>L1</span></button>
+        <button type="button" class="gem-menu-item" data-set-phase="late" role="menuitem"><span>Late Phase Lens (Effort / Mastery)</span><span>L2</span></button>
+        <div class="gem-menu-sep"></div>
+        <button type="button" class="gem-menu-item" data-set-domain="knee_gait" role="menuitem"><span>Knee Exo (knee_gait)</span><span>F1</span></button>
+        <button type="button" class="gem-menu-item" data-set-domain="ankle_gait" role="menuitem"><span>Ankle Exo (ankle_gait)</span><span>F2</span></button>
+        <button type="button" class="gem-menu-item" data-set-domain="arm_reach" role="menuitem"><span>Upper-Limb Robot (arm_reach)</span><span>F3</span></button>
+        <button type="button" class="gem-menu-item" data-set-domain="task_walk_carry_place" role="menuitem"><span>Coupled Walk-Carry-Place</span><span>F4</span></button>
+      </div>
+    </div>
+
+    <div class="gem-menu-group" data-menu="cartridge">
+      <button type="button" class="gem-menu-title" aria-haspopup="true" aria-expanded="false">Cartridge</button>
+      <div class="gem-dropdown" role="menu">
+        <button type="button" class="gem-menu-item" data-set-session="week2_day1" role="menuitem"><span>Session W2D1 (week2_day1)</span><span>1</span></button>
+        <button type="button" class="gem-menu-item" data-set-session="week2_day3" role="menuitem"><span>Session W2D3 (week2_day3)</span><span>2</span></button>
+        <button type="button" class="gem-menu-item" data-set-session="week3_day2" role="menuitem"><span>Session W3D2 (week3_day2)</span><span>3</span></button>
+        <button type="button" class="gem-menu-item" data-set-session="week4_day1" role="menuitem"><span>Session W4D1 (week4_day1)</span><span>4</span></button>
+        <div class="gem-menu-sep"></div>
+        <button type="button" class="gem-menu-item" id="menuFireS1" role="menuitem"><span>Test Rule S1 (Acute Safety STOP)</span><span>S1</span></button>
+        <button type="button" class="gem-menu-item" id="menuFireQ1" role="menuitem"><span>Test Rule Q1 (Early Low A_0.70 WAIT)</span><span>Q1</span></button>
+        <button type="button" class="gem-menu-item" id="menuFireQ2" role="menuitem"><span>Test Rule Q2 (Late Plateau WAIT)</span><span>Q2</span></button>
+        <button type="button" class="gem-menu-item" id="menuFireP1" role="menuitem"><span>Test Rule P1/P2 (Progression NOTE)</span><span>P1</span></button>
+      </div>
+    </div>
+
+    <div class="gem-menu-group" data-menu="view">
+      <button type="button" class="gem-menu-title" aria-haspopup="true" aria-expanded="false">View</button>
+      <div class="gem-dropdown" role="menu">
+        <button type="button" class="gem-menu-item" data-set-theme="gem-color" role="menuitem"><span>Theme: GEM Color / Light Vellum</span><span>T1</span></button>
+        <button type="button" class="gem-menu-item" data-set-theme="sm124-mono" role="menuitem"><span>Theme: Atari SM124 1-Bit Mono</span><span>T2</span></button>
+        <button type="button" class="gem-menu-item" data-set-theme="dark-nocturnal" role="menuitem"><span>Theme: Dark Nocturnal</span><span>T3</span></button>
+        <div class="gem-menu-sep"></div>
+        <button type="button" class="gem-menu-item" data-set-layout="single" role="menuitem"><span>Layout: Single Window</span><span>^1</span></button>
+        <button type="button" class="gem-menu-item" data-set-layout="tiled" role="menuitem"><span>Layout: Tiled 2x2 Windows</span><span>^2</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gem-menubar-right">
+    <button type="button" class="gem-pill-btn" id="btnOpenFsel">A:\AUTONOMY\*.P</button>
+    <button type="button" class="gem-pill-btn" id="btnCycleTheme">THEME: GEM COLOR</button>
+    <button type="button" class="gem-pill-btn" id="btnLayoutToggle">LAYOUT: SINGLE</button>
+  </div>
+</header>
+
+<div class="gem-shell">
+  <!-- Non-Clinical Research Governance & 9-Sister Council Header -->
+  <section class="research-banner" aria-label="Research Prototype Notice">
+    <div class="research-banner-top">
+      <h1 class="research-title">Zoe Swellmark GEM (1986) Autonomy Workstation - Computational Biomechanics Research Prototype</h1>
+      <span class="council-tag">9-Sister Council | Lead: Gemma (0,-1) | Support: Mono (2,-1) | Verifier: Sage (-1,1) | Coordinator: Zoe (0,0)</span>
+    </div>
+    <div class="research-notice">
+      <span>Advisory only. Not a cleared medical device. Non-clinical computational research prototype requiring wet-lab and human-factors validation.</span>
+      <span id="constitutionSummaryTag">advisory_only=true | clinical_action_authorized=false | wet_lab_validation_required=true</span>
+    </div>
+  </section>
+
+  <!-- Shared Workstation Tab, Layout, Theme & Cartridge Controls -->
+  <section class="gem-master-controls" aria-label="Workstation Controls">
+    <div class="gem-toolbar">
+      <div class="gem-tabs" role="tablist" aria-label="AES Windows">
+        <button type="button" class="gem-tab active" role="tab" aria-selected="true" data-tab="vdi" data-active="true">1. VDI Autonomy Plotter</button>
+        <button type="button" class="gem-tab" role="tab" aria-selected="false" data-tab="live" data-active="false">2. Live Ring-Buffer (W=20)</button>
+        <button type="button" class="gem-tab" role="tab" aria-selected="false" data-tab="cpm" data-active="false">3. CP/M 8.3 *.P &amp; TTY</button>
+        <button type="button" class="gem-tab" role="tab" aria-selected="false" data-tab="inspector" data-active="false">4. Vector &amp; Schema Inspector</button>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">AES Layout:</span>
+        <button type="button" class="gem-btn selected" data-layout-btn="single">Single</button>
+        <button type="button" class="gem-btn" data-layout-btn="tiled">Tiled 2x2</button>
+      </div>
+    </div>
+
+    <div class="gem-controls-row">
+      <div class="ctrl-group">
+        <span class="ctrl-label">Cartridge Session:</span>
+        <button type="button" class="gem-btn" data-session="week2_day1">W2D1 (Early)</button>
+        <button type="button" class="gem-btn" data-session="week2_day3">W2D3 (Early)</button>
+        <button type="button" class="gem-btn selected" data-session="week3_day2">W3D2 (Early)</button>
+        <button type="button" class="gem-btn" data-session="week4_day1">W4D1 (Late)</button>
+        <button type="button" class="gem-btn" id="btnLoadVector10Preset">Vector10 Parity</button>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">Slice:</span>
+        <button type="button" class="gem-btn selected" data-domain="knee_gait">Knee Exo</button>
+        <button type="button" class="gem-btn" data-domain="ankle_gait">Ankle Exo</button>
+        <button type="button" class="gem-btn" data-domain="arm_reach">Upper-Limb Robot</button>
+        <button type="button" class="gem-btn" data-domain="task_walk_carry_place">Walk-Carry-Place</button>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">Lens:</span>
+        <button type="button" class="gem-btn selected" data-lens="early">phi_early (1-(1-u)^2)</button>
+        <button type="button" class="gem-btn" data-lens="late">phi_late (u^2.5)</button>
+      </div>
+
+      <div class="ctrl-group">
+        <span class="ctrl-label">Theme:</span>
+        <button type="button" class="gem-btn selected" data-theme-btn="gem-color">GEM Color</button>
+        <button type="button" class="gem-btn" data-theme-btn="sm124-mono">SM124 Mono</button>
+        <button type="button" class="gem-btn" data-theme-btn="dark-nocturnal">Dark Nocturnal</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Named AES Windows (Single / Tiled 2x2 + Drag-and-Snap Slots) -->
+  <main class="gem-desktop" id="gemDesktop" data-aes-layout="single">
+
+    <!-- AES WINDOW 0: VDI Autonomy Plotter -->
+    <section class="gem-window" id="win-vdi" data-aes-window="vdi" data-aes-slot="0" data-active="true">
+      <div class="gem-titlebar" draggable="true" data-drag-window="vdi">
+        <button type="button" class="gem-gadget closer" id="btnWinCloserVdi" aria-label="Reset VDI to default cartridge slice" title="Reset to Default Cartridge Slice">&#9632;</button>
+        <div class="gem-title-stripes">
+          <span class="gem-title-text" id="winTitleText">AUTONOMY.APP | subj07 | week3_day2 (knee_gait) [S07W3D2K.P]</span>
+        </div>
+        <button type="button" class="gem-gadget fuller" id="btnWinFullerVdi" aria-label="Toggle Single or Tiled layout" title="Toggle Single / Tiled 2x2 Layout">&#9670;</button>
+      </div>
+
+      <div class="gem-infobar">
+        <span id="winInfoLeft">N=60 | Lens=EARLY | A.50=100.0% | A.70=100.0% | A.85=16.7% | K_phi=0.8372</span>
+        <span id="winInfoRight">Cartridge v1: MOUNTED (Air-Gapped Offline | Strict p &gt; tau)</span>
+      </div>
+
+      <div class="gem-workarea">
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-title">Safety Floor A_0.50(p)</div>
+            <div class="kpi-val" id="kpiA50">--</div>
+            <div class="kpi-sub" id="kpiA50Sub">Frac episodes p(x) &gt; 0.50</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-title">Target Quality A_0.70(p)</div>
+            <div class="kpi-val" id="kpiA70">--</div>
+            <div class="kpi-sub" id="kpiA70Sub">Frac episodes p(x) &gt; 0.70</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-title">High Mastery A_0.85(p)</div>
+            <div class="kpi-val" id="kpiA85">--</div>
+            <div class="kpi-sub" id="kpiA85Sub">Frac episodes p(x) &gt; 0.85</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-title">Layer-Cake K_phi(p)</div>
+            <div class="kpi-val" id="kpiKphi">--</div>
+            <div class="kpi-sub" id="kpiKphiSub">Uniform / Early / Late</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-title">Distribution Median [IQR]</div>
+            <div class="kpi-val" id="kpiMedian">--</div>
+            <div class="kpi-sub" id="kpiIqrSub">p25 - p75 spread</div>
+          </div>
+        </div>
+
+        <div class="vdi-grid">
+          <div class="vdi-frame">
+            <div class="vdi-frame-header">
+              <span>VDI WORKSTATION #101: v_bar() Hatch &amp; v_pline() Survival Profile</span>
+              <span id="vdiHoverReadout">Hover curve for exact (tau, A_tau)</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="vdiMainCanvas" class="vdi-surface"></canvas>
+            </div>
+          </div>
+
+          <div class="vdi-frame">
+            <div class="vdi-frame-header">
+              <span>LONGITUDINAL CARTRIDGE TRAJECTORY (SUBJ07: W2D1 -&gt; W4D1)</span>
+              <span id="trendDomainTag">knee_gait</span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="vdiTrendCanvas" class="vdi-surface"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="vdi-frame">
+          <div class="vdi-frame-header">
+            <span>ADVISORY RESEARCH PROTOCOL ENGINE (COMPUTATIONAL SIMULATION)</span>
+            <span id="activeRulesSummary">Evaluating S1-P3...</span>
+          </div>
+          <div class="rules-strip" id="rulesMatrixContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AES WINDOW 1: Live Ring-Buffer & Protocol Monitor (W=20) -->
+    <section class="gem-window" id="win-live" data-aes-window="live" data-aes-slot="1" data-active="false">
+      <div class="gem-titlebar" draggable="true" data-drag-window="live">
+        <button type="button" class="gem-gadget closer" id="btnWinCloserLive" aria-label="Reset Live Ring Buffer" title="Clear Ring Buffer">&#9632;</button>
+        <div class="gem-title-stripes">
+          <span class="gem-title-text">LIVE RING-BUFFER &amp; PROTOCOL MONITOR (W=20)</span>
+        </div>
+        <button type="button" class="gem-gadget fuller" id="btnWinFullerLive" aria-label="Toggle Single or Tiled layout" title="Toggle Single / Tiled 2x2 Layout">&#9670;</button>
+      </div>
+
+      <div class="gem-infobar">
+        <span id="ringHeaderTitle">SLIDING WINDOW MONITOR (W=20 CYCLES)</span>
+        <span id="ringWindowStats">Count: 0/20 | Instab: 0</span>
+      </div>
+
+      <div class="gem-workarea">
+        <div class="live-layout">
+          <div class="vdi-frame">
+            <div class="vdi-frame-header">
+              <span id="liveGeneratorTitle">ZERO-MALLOC C99 EPISODE SCORER</span>
+              <span id="livePreviewScore">p(x) = 0.8000</span>
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-top">
+                <label for="rngParam1" id="lblParam1">Gait Speed / Target Ratio</label>
+                <span id="valParam1">0.61 m/s</span>
+              </div>
+              <input type="range" id="rngParam1" min="0.25" max="0.90" step="0.01" value="0.61">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-top">
+                <label for="rngParam2" id="lblParam2">Subject Effort / Force Share (m)</label>
+                <span id="valParam2">0.50 (m*=0.45)</span>
+              </div>
+              <input type="range" id="rngParam2" min="0.05" max="0.95" step="0.01" value="0.50">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-top">
+                <label for="rngParam3" id="lblParam3">Asymmetry / Trunk Compensation</label>
+                <span id="valParam3">0.08</span>
+              </div>
+              <input type="range" id="rngParam3" min="0.00" max="0.65" step="0.01" value="0.08">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-top">
+                <label for="rngParam4" id="lblParam4">Assist Phase Error / Jerk Penalty</label>
+                <span id="valParam4">0.05</span>
+              </div>
+              <input type="range" id="rngParam4" min="0.00" max="0.35" step="0.01" value="0.05">
+            </div>
+
+            <div class="slider-row">
+              <div class="slider-top">
+                <label for="rngParam5">Comfort vs Discomfort Rating</label>
+                <span id="valParam5">Comfort 0.84 / Discomfort 0.08</span>
+              </div>
+              <input type="range" id="rngParam5" min="0.10" max="1.00" step="0.02" value="0.84">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="gem-btn" id="btnPushOne">+1 Push Episode</button>
+              <button type="button" class="gem-btn success" id="btnPushMastery">+5 Mastery Streak (P1)</button>
+              <button type="button" class="gem-btn" id="btnPushStruggle">+5 Low-Mid Batch (Q1)</button>
+              <button type="button" class="gem-btn danger" id="btnPushInstab">Inject Instability (S1)</button>
+              <button type="button" class="gem-btn" id="btnToggleStream">Auto-Stream: OFF</button>
+              <button type="button" class="gem-btn" id="btnResetWindow">Clear Ring Buffer</button>
+            </div>
+          </div>
+
+          <div class="vdi-frame">
+            <div class="vdi-frame-header">
+              <span>WINDOW COVERAGE &amp; AES FORM_ALERT() LOG</span>
+              <span id="ringLensTag">EARLY LENS</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-title">Window A_0.50,w</div>
+                <div class="kpi-val" id="winA50">--</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-title">Window A_0.70,w</div>
+                <div class="kpi-val" id="winA70">--</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-title">Window A_0.85,w</div>
+                <div class="kpi-val" id="winA85">--</div>
+              </div>
+            </div>
+
+            <div class="ctrl-label">Circular Buffer Slots (Oldest -&gt; Newest):</div>
+            <div class="ring-cells" id="ringCellsGrid"></div>
+
+            <div class="canvas-wrap-spark">
+              <canvas id="liveSparkCanvas" class="vdi-surface"></canvas>
+            </div>
+
+            <div class="ctrl-label">AES form_alert() &amp; Advisory Action Log:</div>
+            <div class="log-list" id="liveAlertLog"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AES WINDOW 2: CP/M 8.3 *.P & TTY Console -->
+    <section class="gem-window" id="win-cpm" data-aes-window="cpm" data-aes-slot="2" data-active="false">
+      <div class="gem-titlebar" draggable="true" data-drag-window="cpm">
+        <button type="button" class="gem-gadget closer" id="btnWinCloserCpm" aria-label="Reset CP/M buffer" title="Reload Active Slice into CP/M Buffer">&#9632;</button>
+        <div class="gem-title-stripes">
+          <span class="gem-title-text">CP/M 8.3 *.P &amp; TTY CONSOLE (AUTONOMY.COM)</span>
+        </div>
+        <button type="button" class="gem-gadget fuller" id="btnWinFullerCpm" aria-label="Toggle Single or Tiled layout" title="Toggle Single / Tiled 2x2 Layout">&#9670;</button>
+      </div>
+
+      <div class="gem-infobar">
+        <span id="cpmInfoLeft">80-Col ANSI/VT52 Console | 8.3 CP/M Flat Scalar Format</span>
+        <span id="cpmInfoRight">Zero Dynamic Allocation Parser</span>
+      </div>
+
+      <div class="gem-workarea">
+        <div class="tty-grid">
+          <div>
+            <div class="row-between">
+              <strong>CP/M-80 / Z80 &amp; DOS CLI (AUTONOMY.COM Output)</strong>
+              <button type="button" class="gem-btn" id="btnCopyTty">Copy ASCII Report</button>
+            </div>
+            <div class="cpm-screen" id="cpmTtyOutput"></div>
+          </div>
+
+          <div>
+            <div class="row-between">
+              <strong>Flat Cartridge *.P File Buffer (Editable)</strong>
+              <div class="btn-row">
+                <button type="button" class="gem-btn" id="btnApplyCustomP">Parse &amp; Plot Buffer</button>
+                <button type="button" class="gem-btn" id="btnDownloadP">Download .P</button>
+              </div>
+            </div>
+            <textarea class="gem-textarea" id="rawPTextarea" aria-label="Editable CP/M .P file buffer" spellcheck="false"></textarea>
+            <div class="muted-note">
+              Reads # metadata headers plus one scalar p(x) per line in O(1) RAM. Edit lines above and select Parse &amp; Plot Buffer to recompute A_tau(p), K_phi(p), and K_uniform_21pt live.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AES WINDOW 3: Canonical Vector & Schema Inspector -->
+    <section class="gem-window" id="win-inspector" data-aes-window="inspector" data-aes-slot="3" data-active="false">
+      <div class="gem-titlebar" draggable="true" data-drag-window="inspector">
+        <button type="button" class="gem-gadget closer" id="btnWinCloserInspector" aria-label="Reset Inspector view" title="Reset Inspector to Session Summary">&#9632;</button>
+        <div class="gem-title-stripes">
+          <span class="gem-title-text">CANONICAL VECTOR &amp; SCHEMA INSPECTOR</span>
+        </div>
+        <button type="button" class="gem-gadget fuller" id="btnWinFullerInspector" aria-label="Toggle Single or Tiled layout" title="Toggle Single / Tiled 2x2 Layout">&#9670;</button>
+      </div>
+
+      <div class="gem-infobar">
+        <span>Canonical 10-Value Cross-Platform Vector &amp; 21-Point Kernel K_uniform_21pt</span>
+        <span>Schema: urn:zoe-swellmark:schemas:exo-autonomy-v1</span>
+      </div>
+
+      <div class="gem-workarea">
+        <div class="inspector-grid">
+          <!-- Canonical 10-Value Vector + 21-Point Autonomy Kernel -->
+          <div class="vdi-frame">
+            <div class="vdi-frame-header">
+              <span>CANONICAL 10-VALUE TEST VECTOR &amp; 21-POINT AUTONOMY KERNEL</span>
+              <button type="button" class="gem-btn" id="btnPlotVector10">Plot Vector10 in VDI</button>
+            </div>
+
+            <div class="vector-chip-row" id="vec10InputChips"></div>
+
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-title">n / meanP</div>
+                <div class="kpi-val" id="vec10Mean">0.560000</div>
+                <div class="kpi-sub" id="vec10Count">n = 10</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-title">Strict A_tau (p &gt; tau)</div>
+                <div class="kpi-val" id="vec10ATau">0.6 / 0.3 / 0.1</div>
+                <div class="kpi-sub">A[0.50] / A[0.70] / A[0.85]</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-title">K_uniform (Exact)</div>
+                <div class="kpi-val" id="vec10KUniform">0.560000</div>
+                <div class="kpi-sub">Choquet layer-cake integral</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-title">K_uniform_21pt</div>
+                <div class="kpi-val" id="vec10K21">0.560000</div>
+                <div class="kpi-sub">0.05 * sum_{k=0}^{19} A_{0.05k}</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-title">.P8 Quantized (round(v*255))</div>
+                <div class="kpi-val" id="vec10P8Count">10 bytes</div>
+                <div class="kpi-sub" id="vec10P8Array">[51,102,128,166,179,204,230,26,153,191]</div>
+              </div>
+            </div>
+
+            <div class="table-scroll">
+              <table class="kernel-table" aria-label="21-Point Autonomy Kernel Quadrature Table">
+                <thead>
+                  <tr>
+                    <th>k</th>
+                    <th>tau_k</th>
+                    <th>Count (p &gt; tau)</th>
+                    <th>A_tau(p)</th>
+                    <th>Weight</th>
+                    <th>Contribution</th>
+                  </tr>
+                </thead>
+                <tbody id="vec10KernelTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Constitutional Invariants -->
+          <div class="vdi-frame">
+            <div class="vdi-frame-header">
+              <span>CONSTITUTIONAL GUARDRAILS (NON-CLINICAL ADVISORY PROTOTYPE)</span>
+              <span>Enforced Across C99 / Python / JS</span>
+            </div>
+            <div class="constitution-grid" id="constitutionGrid"></div>
+          </div>
+
+          <!-- Cartridge JSON & gem_autonomy.c Viewer -->
+          <div class="vdi-frame">
+            <div class="row-between">
+              <div class="ctrl-group">
+                <span class="ctrl-label">Inspect Artifact:</span>
+                <button type="button" class="gem-btn selected" data-docview="summary">session_summary.json</button>
+                <button type="button" class="gem-btn" data-docview="event">autonomy_event.json</button>
+                <button type="button" class="gem-btn" data-docview="profile">patient_profile.json</button>
+                <button type="button" class="gem-btn" data-docview="schema">autonomy_schema_v1.json</button>
+                <button type="button" class="gem-btn" data-docview="vector10">vector10_parity.json</button>
+                <button type="button" class="gem-btn" data-docview="gemc">gem_autonomy.c</button>
+              </div>
+              <div class="ctrl-group">
+                <button type="button" class="gem-btn" id="btnCopyDoc">Copy View</button>
+                <button type="button" class="gem-btn" id="btnDownloadJson">Download View</button>
+              </div>
+            </div>
+            <pre class="code-viewer" id="sdkCodeViewer"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="gem-desktop-footer">
+    <span id="statusLeft">VDI Handle #101 (RC=2) | Clip Rectangles: Clean | Strict CSP 'self' | Zero Network Dependencies</span>
+    <span id="statusRight">Drag any AES title bar to snap slots | Balma &amp; Fitler (SYBEX 1986) VDI/AES Compliant</span>
+  </footer>
+</div>
+
+<!-- Authentic DRI GEM form_alert() Modal Dialog -->
+<div class="gem-modal-backdrop" id="gemAlertBackdrop" role="dialog" aria-modal="true" aria-labelledby="gemAlertLines">
+  <div class="gem-dialog">
+    <div class="gem-alert-body">
+      <canvas id="gemAlertIconCanvas" width="40" height="40"></canvas>
+      <div class="gem-alert-lines" id="gemAlertLines"></div>
+    </div>
+    <div class="modal-preview-line" id="gemRawStringPreview"></div>
+    <div class="gem-alert-buttons" id="gemAlertButtons"></div>
+  </div>
+</div>
+
+<!-- Authentic DRI GEM fsel_input() Item Selector Modal -->
+<div class="gem-modal-backdrop" id="gemFselBackdrop" role="dialog" aria-modal="true" aria-labelledby="fselHeading">
+  <div class="gem-dialog">
+    <div class="modal-heading" id="fselHeading">ITEM SELECTOR - fsel_input()</div>
+    <div class="modal-section-label"><label for="fselPathInput">Directory:</label></div>
+    <input type="text" class="gem-input" id="fselPathInput" value="A:\AUTONOMY_DATA\CPM_GEM\*.P" readonly>
+
+    <div class="modal-section-label">Cartridge Files (subj07 8.3 *.P + Vector10):</div>
+    <div class="fsel-list" id="fselFileList"></div>
+
+    <div class="modal-section-label"><label for="fselSelInput">Selection:</label></div>
+    <input type="text" class="gem-input" id="fselSelInput" value="S07W3D2K.P" readonly>
+
+    <div class="fsel-footer-row">
+      <label class="gem-alert-btn file-upload-label">
+        Import Local .P/.JSON
+        <input type="file" id="localFileUpload" class="visually-hidden" accept=".p,.P,.json,.txt">
+      </label>
+      <div class="btn-row">
+        <button type="button" class="gem-alert-btn default-btn" id="btnFselOk">OK</button>
+        <button type="button" class="gem-alert-btn" id="btnFselCancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

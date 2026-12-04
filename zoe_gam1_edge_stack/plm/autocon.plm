@@ -1,0 +1,461 @@
+/*
+ * Zoe Swellmark GAM-1 Production Autonomy Edge Stack
+ * Authentic Intel PL/M-80 Forever-Compatibility Layer for CP/M 2.2
+ * Module: AUTOCON
+ * Implements: PARSE$SCALED, SUMMARY, HIST, COMPUTE$K$UNIFORM
+ * Consumes: # AUTONOMY_P_LOG v1 (.P) files in 0..10000 fixed-point scaling
+ *
+ * Non-clinical computational research & instrumentation prototype.
+ * Constitutional invariants:
+ *   ADVISORY_ONLY = 1
+ *   CLINICAL_ACTION_AUTHORIZED = 0
+ *   CURE_CLAIM = 0
+ *   ACTUATOR_COMMAND_ISSUED = 0
+ */
+
+AUTOCON:
+DO;
+
+DECLARE FOREVER LITERALLY 'WHILE 1';
+DECLARE TRUE    LITERALLY '0FFH';
+DECLARE FALSE   LITERALLY '000H';
+DECLARE CR      LITERALLY '0DH';
+DECLARE LF      LITERALLY '0AH';
+DECLARE TAB     LITERALLY '09H';
+DECLARE SPACE   LITERALLY '20H';
+DECLARE EOFCHAR LITERALLY '1AH';
+
+/* CP/M 2.2 BDOS Entry Points & Default Buffers */
+MON1: PROCEDURE(FUNC, PARM) EXTERNAL;
+    DECLARE FUNC BYTE, PARM ADDRESS;
+END MON1;
+
+MON2: PROCEDURE(FUNC, PARM) BYTE EXTERNAL;
+    DECLARE FUNC BYTE, PARM ADDRESS;
+END MON2;
+
+DECLARE BDOS$CONOUT  LITERALLY '2';
+DECLARE BDOS$PRTSTR  LITERALLY '9';
+DECLARE BDOS$OPEN    LITERALLY '15';
+DECLARE BDOS$READSEQ LITERALLY '20';
+DECLARE BDOS$SETDMA  LITERALLY '26';
+
+DECLARE FCB$ADDR LITERALLY '005CH';
+DECLARE DMA$ADDR LITERALLY '0080H';
+
+DECLARE FCB(36) BYTE AT (FCB$ADDR);
+DECLARE DMA(128) BYTE AT (DMA$ADDR);
+
+/* Fixed Buffers & Fixed-Point Accumulators (Zero Dynamic Allocation) */
+DECLARE LINE$BUF(128) BYTE;
+DECLARE LINE$LEN      BYTE;
+DECLARE DMA$POS       BYTE;
+DECLARE FILE$EOF      BYTE;
+
+DECLARE N$COUNT       ADDRESS;
+DECLARE SUM$HI        ADDRESS;
+DECLARE SUM$LO        ADDRESS;
+DECLARE CNT$050       ADDRESS;
+DECLARE CNT$070       ADDRESS;
+DECLARE CNT$085       ADDRESS;
+DECLARE MIN$P         ADDRESS;
+DECLARE MAX$P         ADDRESS;
+DECLARE MEAN$P        ADDRESS;
+DECLARE A$050         ADDRESS;
+DECLARE A$070         ADDRESS;
+DECLARE A$085         ADDRESS;
+DECLARE HIST$BINS(10) ADDRESS;
+
+DECLARE DIV$Q$HI      ADDRESS;
+DECLARE DIV$Q$LO      ADDRESS;
+DECLARE MUL$HI        ADDRESS;
+DECLARE MUL$LO        ADDRESS;
+
+/* Console Output Helpers */
+PUT$CHAR: PROCEDURE(CH);
+    DECLARE CH BYTE;
+    CALL MON1(BDOS$CONOUT, CH);
+END PUT$CHAR;
+
+PUT$CRLF: PROCEDURE;
+    CALL PUT$CHAR(CR);
+    CALL PUT$CHAR(LF);
+END PUT$CRLF;
+
+PRINT$STR: PROCEDURE(STR$PTR);
+    DECLARE STR$PTR ADDRESS;
+    CALL MON1(BDOS$PRTSTR, STR$PTR);
+END PRINT$STR;
+
+PRINT$NUM: PROCEDURE(VAL);
+    DECLARE VAL ADDRESS;
+    DECLARE DIGITS(6) BYTE;
+    DECLARE (I, K) BYTE;
+    DECLARE Q ADDRESS;
+    IF VAL = 0 THEN DO;
+        CALL PUT$CHAR('0');
+        RETURN;
+    END;
+    I = 0;
+    DO WHILE VAL > 0;
+        Q = VAL / 10;
+        DIGITS(I) = (VAL - Q * 10) + '0';
+        VAL = Q;
+        I = I + 1;
+    END;
+    K = I;
+    DO WHILE K > 0;
+        K = K - 1;
+        CALL PUT$CHAR(DIGITS(K));
+    END;
+END PRINT$NUM;
+
+/* 32-Bit Unsigned Arithmetic Helpers */
+ADD32$16: PROCEDURE(VAL);
+    DECLARE VAL ADDRESS;
+    DECLARE NEW$LO ADDRESS;
+    NEW$LO = SUM$LO + VAL;
+    IF NEW$LO < SUM$LO THEN
+        SUM$HI = SUM$HI + 1;
+    SUM$LO = NEW$LO;
+END ADD32$16;
+
+MUL16$32: PROCEDURE(A, B);
+    DECLARE (A, B) ADDRESS;
+    DECLARE (BIT, HI, LO, NEW$LO) ADDRESS;
+    DECLARE TOP$BIT ADDRESS;
+    HI = 0;
+    LO = 0;
+    BIT = 0;
+    DO WHILE BIT < 16;
+        /* Shift 32-bit (HI, LO) left by 1 */
+        TOP$BIT = SHR(LO, 15);
+        LO = SHL(LO, 1);
+        HI = SHL(HI, 1) OR TOP$BIT;
+        IF (A AND 8000H) <> 0 THEN DO;
+            NEW$LO = LO + B;
+            IF NEW$LO < LO THEN
+                HI = HI + 1;
+            LO = NEW$LO;
+        END;
+        A = SHL(A, 1);
+        BIT = BIT + 1;
+    END;
+    MUL$HI = HI;
+    MUL$LO = LO;
+END MUL16$32;
+
+DIV32$16: PROCEDURE(HI, LO, DIVISOR) ADDRESS;
+    DECLARE (HI, LO, DIVISOR) ADDRESS;
+    DECLARE (REM, BIT, TOP$HI, TOP$LO, OVERFLOW) ADDRESS;
+    IF DIVISOR = 0 THEN DO;
+        DIV$Q$HI = 0;
+        DIV$Q$LO = 0;
+        RETURN 0;
+    END;
+    REM = 0;
+    BIT = 0;
+    DO WHILE BIT < 32;
+        OVERFLOW = SHR(REM, 15);
+        TOP$HI = SHR(HI, 15);
+        TOP$LO = SHR(LO, 15);
+        REM = SHL(REM, 1) OR TOP$HI;
+        HI = SHL(HI, 1) OR TOP$LO;
+        LO = SHL(LO, 1);
+        IF (OVERFLOW <> 0) OR (REM >= DIVISOR) THEN DO;
+            REM = REM - DIVISOR;
+            LO = LO OR 1;
+        END;
+        BIT = BIT + 1;
+    END;
+    DIV$Q$HI = HI;
+    DIV$Q$LO = LO;
+    RETURN LO;
+END DIV32$16;
+
+/* Reset Accumulators */
+RESET$STATS: PROCEDURE;
+    DECLARE I BYTE;
+    N$COUNT = 0;
+    SUM$HI = 0;
+    SUM$LO = 0;
+    CNT$050 = 0;
+    CNT$070 = 0;
+    CNT$085 = 0;
+    MIN$P = 10000;
+    MAX$P = 0;
+    MEAN$P = 0;
+    A$050 = 0;
+    A$070 = 0;
+    A$085 = 0;
+    I = 0;
+    DO WHILE I < 10;
+        HIST$BINS(I) = 0;
+        I = I + 1;
+    END;
+END RESET$STATS;
+
+/*
+ * PARSE$SCALED:
+ * Parses one .P line in LINE$BUF(0..LINE$LEN-1) into 0..10000 integer.
+ * Returns status code:
+ *   0 = valid parsed value stored at OUT$PTR
+ *   1 = skipped blank or '#' comment line
+ *   2 = syntax or range error
+ */
+PARSE$SCALED: PROCEDURE(OUT$PTR) BYTE;
+    DECLARE OUT$PTR ADDRESS;
+    DECLARE OUT$VAL BASED OUT$PTR ADDRESS;
+    DECLARE (IDX, END$IDX, CH, INT$CH, D5) BYTE;
+    DECLARE (V, FRAC, FRAC$DIGITS, TOTAL$FRAC) ADDRESS;
+
+    IDX = 0;
+    END$IDX = LINE$LEN;
+
+    /* Trim leading spaces and tabs */
+    DO WHILE (IDX < END$IDX) AND ((LINE$BUF(IDX) = SPACE) OR (LINE$BUF(IDX) = TAB));
+        IDX = IDX + 1;
+    END;
+
+    /* Trim trailing CR, spaces, and tabs */
+    DO WHILE (END$IDX > IDX) AND ((LINE$BUF(END$IDX - 1) = CR) OR
+            (LINE$BUF(END$IDX - 1) = SPACE) OR (LINE$BUF(END$IDX - 1) = TAB));
+        END$IDX = END$IDX - 1;
+    END;
+
+    /* Skip blank and '#' comment lines */
+    IF IDX >= END$IDX THEN
+        RETURN 1;
+    IF LINE$BUF(IDX) = '#' THEN
+        RETURN 1;
+
+    INT$CH = LINE$BUF(IDX);
+    IDX = IDX + 1;
+    IF (INT$CH <> '0') AND (INT$CH <> '1') THEN
+        RETURN 2;
+
+    IF INT$CH = '1' THEN
+        V = 10000;
+    ELSE
+        V = 0;
+
+    IF IDX < END$IDX THEN DO;
+        IF LINE$BUF(IDX) <> '.' THEN
+            RETURN 2;
+        IDX = IDX + 1;
+        FRAC = 0;
+        FRAC$DIGITS = 0;
+        TOTAL$FRAC = 0;
+        D5 = '0';
+
+        DO WHILE IDX < END$IDX;
+            CH = LINE$BUF(IDX);
+            IDX = IDX + 1;
+            IF (CH < '0') OR (CH > '9') THEN
+                RETURN 2;
+            IF (INT$CH = '1') AND (CH <> '0') THEN
+                RETURN 2;
+            IF TOTAL$FRAC < 4 THEN DO;
+                FRAC = FRAC * 10 + (CH - '0');
+                FRAC$DIGITS = FRAC$DIGITS + 1;
+            END;
+            ELSE IF TOTAL$FRAC = 4 THEN DO;
+                D5 = CH;
+            END;
+            TOTAL$FRAC = TOTAL$FRAC + 1;
+        END;
+        IF TOTAL$FRAC = 0 THEN
+            RETURN 2;
+
+        DO WHILE FRAC$DIGITS < 4;
+            FRAC = FRAC * 10;
+            FRAC$DIGITS = FRAC$DIGITS + 1;
+        END;
+
+        IF INT$CH = '0' THEN DO;
+            V = FRAC;
+            IF (D5 >= '5') AND (V < 10000) THEN
+                V = V + 1;
+        END;
+    END;
+
+    OUT$VAL = V;
+    RETURN 0;
+END PARSE$SCALED;
+
+/* Feed one scaled value 0..10000 into SUMMARY and HIST */
+FEED$VALUE: PROCEDURE(VAL);
+    DECLARE VAL ADDRESS;
+    DECLARE BIN BYTE;
+
+    IF (N$COUNT = 0) OR (VAL < MIN$P) THEN
+        MIN$P = VAL;
+    IF (N$COUNT = 0) OR (VAL > MAX$P) THEN
+        MAX$P = VAL;
+
+    N$COUNT = N$COUNT + 1;
+    CALL ADD32$16(VAL);
+
+    IF VAL > 5000 THEN
+        CNT$050 = CNT$050 + 1;
+    IF VAL > 7000 THEN
+        CNT$070 = CNT$070 + 1;
+    IF VAL > 8500 THEN
+        CNT$085 = CNT$085 + 1;
+
+    IF VAL >= 10000 THEN
+        BIN = 9;
+    ELSE
+        BIN = VAL / 1000;
+    HIST$BINS(BIN) = HIST$BINS(BIN) + 1;
+END FEED$VALUE;
+
+/* Compute finalized fixed-point ratios using truncated integer division */
+FINALIZE$STATS: PROCEDURE;
+    IF N$COUNT = 0 THEN DO;
+        MIN$P = 0;
+        MAX$P = 0;
+        MEAN$P = 0;
+        A$050 = 0;
+        A$070 = 0;
+        A$085 = 0;
+        RETURN;
+    END;
+    MEAN$P = DIV32$16(SUM$HI, SUM$LO, N$COUNT);
+    CALL MUL16$32(CNT$050, 10000);
+    A$050 = DIV32$16(MUL$HI, MUL$LO, N$COUNT);
+    CALL MUL16$32(CNT$070, 10000);
+    A$070 = DIV32$16(MUL$HI, MUL$LO, N$COUNT);
+    CALL MUL16$32(CNT$085, 10000);
+    A$085 = DIV32$16(MUL$HI, MUL$LO, N$COUNT);
+END FINALIZE$STATS;
+
+/* COMPUTE$K$UNIFORM: returns uniform Stieltjes functional K_uniform = MEAN$P */
+COMPUTE$K$UNIFORM: PROCEDURE ADDRESS;
+    IF N$COUNT = 0 THEN
+        RETURN 0;
+    RETURN MEAN$P;
+END COMPUTE$K$UNIFORM;
+
+/* SUMMARY Report Output */
+SUMMARY: PROCEDURE;
+    CALL PRINT$STR(.('SUMMARY N=$'));
+    CALL PRINT$NUM(N$COUNT);
+    CALL PRINT$STR(.(' MEAN_P=$'));
+    CALL PRINT$NUM(MEAN$P);
+    CALL PRINT$STR(.(' A_050=$'));
+    CALL PRINT$NUM(A$050);
+    CALL PRINT$STR(.(' A_070=$'));
+    CALL PRINT$NUM(A$070);
+    CALL PRINT$STR(.(' A_085=$'));
+    CALL PRINT$NUM(A$085);
+    CALL PRINT$STR(.(' MIN_P=$'));
+    CALL PRINT$NUM(MIN$P);
+    CALL PRINT$STR(.(' MAX_P=$'));
+    CALL PRINT$NUM(MAX$P);
+    CALL PRINT$STR(.(' ADVISORY_ONLY=1 CLINICAL_ACTION_AUTHORIZED=0$'));
+    CALL PUT$CRLF;
+END SUMMARY;
+
+/* HIST Report Output */
+HIST: PROCEDURE;
+    DECLARE I BYTE;
+    CALL PRINT$STR(.('HIST$'));
+    I = 0;
+    DO WHILE I < 10;
+        CALL PUT$CHAR(SPACE);
+        CALL PUT$CHAR('B');
+        CALL PUT$CHAR('0' + I);
+        CALL PUT$CHAR('=');
+        CALL PRINT$NUM(HIST$BINS(I));
+        I = I + 1;
+    END;
+    CALL PRINT$STR(.(' ADVISORY_ONLY=1 CLINICAL_ACTION_AUTHORIZED=0$'));
+    CALL PUT$CRLF;
+END HIST;
+
+/* PRINT$K$UNIFORM Report Output */
+PRINT$K$UNIFORM: PROCEDURE;
+    DECLARE K$VAL ADDRESS;
+    K$VAL = COMPUTE$K$UNIFORM;
+    CALL PRINT$STR(.('K_UNIFORM=$'));
+    CALL PRINT$NUM(K$VAL);
+    CALL PRINT$STR(.(' ADVISORY_ONLY=1 CLINICAL_ACTION_AUTHORIZED=0$'));
+    CALL PUT$CRLF;
+END PRINT$K$UNIFORM;
+
+/* CP/M Sequential File Line Reader */
+READ$NEXT$BYTE: PROCEDURE BYTE;
+    DECLARE RES BYTE;
+    IF FILE$EOF <> 0 THEN
+        RETURN EOFCHAR;
+    IF DMA$POS >= 128 THEN DO;
+        RES = MON2(BDOS$READSEQ, FCB$ADDR);
+        IF RES <> 0 THEN DO;
+            FILE$EOF = TRUE;
+            RETURN EOFCHAR;
+        END;
+        DMA$POS = 0;
+    END;
+    RES = DMA(DMA$POS);
+    DMA$POS = DMA$POS + 1;
+    IF RES = EOFCHAR THEN
+        FILE$EOF = TRUE;
+    RETURN RES;
+END READ$NEXT$BYTE;
+
+READ$LINE: PROCEDURE BYTE;
+    DECLARE CH BYTE;
+    LINE$LEN = 0;
+    IF FILE$EOF <> 0 THEN
+        RETURN FALSE;
+    DO FOREVER;
+        CH = READ$NEXT$BYTE;
+        IF CH = EOFCHAR THEN DO;
+            IF LINE$LEN = 0 THEN
+                RETURN FALSE;
+            RETURN TRUE;
+        END;
+        IF CH = LF THEN
+            RETURN TRUE;
+        IF LINE$LEN < 127 THEN DO;
+            LINE$BUF(LINE$LEN) = CH;
+            LINE$LEN = LINE$LEN + 1;
+        END;
+    END;
+END READ$LINE;
+
+/* Main CP/M Entry Point */
+DECLARE (OPEN$RES, PARSE$RES) BYTE;
+DECLARE SCALED$VAL ADDRESS;
+
+MAIN:
+    CALL RESET$STATS;
+    CALL MON1(BDOS$SETDMA, DMA$ADDR);
+    OPEN$RES = MON2(BDOS$OPEN, FCB$ADDR);
+    IF OPEN$RES = 0FFH THEN DO;
+        CALL PRINT$STR(.('AUTOCON ERROR: CANNOT OPEN FILE$'));
+        CALL PUT$CRLF;
+        STOP;
+    END;
+
+    DMA$POS = 128;
+    FILE$EOF = FALSE;
+
+    DO WHILE READ$LINE;
+        PARSE$RES = PARSE$SCALED(.SCALED$VAL);
+        IF PARSE$RES = 0 THEN
+            CALL FEED$VALUE(SCALED$VAL);
+        ELSE IF PARSE$RES = 2 THEN DO;
+            CALL PRINT$STR(.('AUTOCON ERROR: INVALID SCALED VALUE$'));
+            CALL PUT$CRLF;
+            STOP;
+        END;
+    END;
+
+    CALL FINALIZE$STATS;
+    CALL SUMMARY;
+    CALL HIST;
+    CALL PRINT$K$UNIFORM;
+
+END AUTOCON;

@@ -1,0 +1,17 @@
+# Patient: subj07
+# Session: week3_day2
+# p_type: task_walk_carry_place
+# phase: early
+# N: 12
+0.8960
+0.9012
+0.9006
+0.6268
+0.9067
+0.8882
+0.8789
+0.8928
+0.8970
+0.8949
+0.8605
+0.9139

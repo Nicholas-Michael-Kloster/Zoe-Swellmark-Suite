@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'" />
+  <title>Zoe Swellmark GAM-1 Multi-Device Biomechanics Autonomy Monitor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Constitutional Banner & Theme / Print Actions -->
+  <div class="const-banner">
+    <div class="const-disclaimer">
+      <span class="const-kicker">Research Instrumentation Only</span>
+      <span id="constitutionalDisclaimer">
+        Computational biomechanics and assistive-robotics research instrumentation only (not a cleared medical device, clinical diagnosis, or patient treatment recommendation).
+      </span>
+    </div>
+    <div class="top-actions">
+      <button type="button" id="themeToggleBtn" class="btn" aria-pressed="false" aria-label="Toggle Light Daylight Vellum and Dark Nocturnal theme">
+        Dark Nocturnal
+      </button>
+      <button type="button" id="printReportBtn" class="btn btn-primary" aria-label="Print one-page research report card">
+        Print Report Card
+      </button>
+    </div>
+  </div>
+
+  <main id="mainContent">
+    <!-- Three-Face Switcher Bar -->
+    <nav class="face-switcher no-print" aria-label="Three-Face Interface Switcher">
+      <div class="face-switcher-meta">
+        <span class="filter-label">Three-Face View Switcher</span>
+        <span class="face-switcher-note">Unified <span class="mono">p(x) / A<sub>&tau;</sub>(p) / K<sub>&phi;</sub>(p)</span> data across Web, GEMZ VDI/AES, and CP/M AUTOCON</span>
+      </div>
+      <div class="seg-row" id="faceSwitcherGroup" role="group" aria-label="Switch dashboard interface face">
+        <button type="button" id="faceBtnDashboard" class="btn btn-seg is-active" data-face="dashboard" aria-pressed="true">
+          Fine-Press Web Dashboard
+        </button>
+        <button type="button" id="faceBtnGemz" class="btn btn-seg" data-face="gemz" aria-pressed="false">
+          GEMZ VDI/AES Tiled Desk
+        </button>
+        <button type="button" id="faceBtnAutocon" class="btn btn-seg" data-face="autocon" aria-pressed="false">
+          CP/M AUTOCON Console
+        </button>
+      </div>
+    </nav>
+
+    <!-- Answer-First Split Hero -->
+    <header class="grid-12 hero-head">
+      <div class="hero-main">
+        <div class="eyebrow">Zoe Swellmark GAM-1 &middot; Body-Wide Accessible Volume Ruler</div>
+        <h1>One Layer-Cake Ruler Unifies Knee, Ankle, Hip, and Upper-Limb Autonomy Telemetry</h1>
+        <p class="deck measure">
+          Across 480 simulated cycles per device and four longitudinal blocks (wk1 to wk6), non-compensatory safety gating and normalized threshold lenses <span class="mono">K<sub>&phi;</sub>(p)</span> separate high-precision controller mastery (<span class="mono">ctrl_v5</span>) from early baseline drift (<span class="mono">ctrl_v4</span>) while exposing weakest-link body-wide bottlenecks.
+        </p>
+      </div>
+      <div class="hero-stat">
+        <div class="big-num" id="heroBigNum">+0.407</div>
+        <p class="big-num-caption measure" id="heroBigCaption">
+          Mean body-wide <span class="mono">K<sub>&phi;</sub></span> gain (<span class="mono">ctrl_v5</span> minus <span class="mono">ctrl_v4</span>) under the selected lens across all four devices.
+        </p>
+      </div>
+    </header>
+
+    <!-- Signature Full-Bleed Equation Band -->
+    <section class="full-band" aria-label="Universal Accessible Volume Equations">
+      <div class="grid-12">
+        <div class="split-left">
+          <h2>Exact Layer-Cake Identity Across Every Joint and Reach Fiber</h2>
+          <p class="measure">
+            Every device scorer maps cycle kinematics, normalized <span class="mono">BW*H</span> load safety, and non-compensatory safety gates onto <span class="mono">p(x) &isin; [0, 1]</span>, evaluated without midpoint bin drift.
+          </p>
+        </div>
+        <div class="split-right">
+          <div class="eq-display">
+            <div class="eq-row">
+              <div class="eq-term">
+                <var>A</var><sub>&tau;</sub>(<var>p</var>) = |{<var>x</var> &isin; <var>X</var> : <var>p</var>(<var>x</var>) &gt; &tau;}| = &sum;<sub><var>x</var>&isin;<var>X</var></sub> <strong>1</strong>[<var>p</var>(<var>x</var>) &gt; &tau;]
+              </div>
+              <div class="eq-term">
+                <span class="overline"><var>K</var></span><sub>&phi;</sub>(<var>p</var>) = &int;<sub>0</sub><sup>1</sup> &phi;&prime;(&tau;) <span class="overline"><var>A</var></span><sub>&tau;</sub>(<var>p</var>) d&tau; = |<var>X</var>|<sup>&minus;1</sup> &sum;<sub><var>x</var>&isin;<var>X</var></sub> &phi;(<var>p</var>(<var>x</var>))
+              </div>
+            </div>
+          </div>
+          <div class="cols-3">
+            <div class="col-item">
+              <h3>Strictly Normalized Lenses</h3>
+              <p class="measure">All kernels enforce <span class="mono">&phi;(0) = 0</span> and <span class="mono">&phi;(1) = 1</span> (&lt; <span class="mono">1e-12</span>) across <span class="mono">uniform</span>, <span class="mono">early</span>, <span class="mono">late</span>, and <span class="mono">luxury</span> profiles.</p>
+            </div>
+            <div class="col-item">
+              <h3>Non-Compensatory Safety Gates</h3>
+              <p class="measure">Joint safety violations, instability interventions, torque saturation, and Ankle <span class="mono">MTC &le; 0</span> clamp scores deterministically.</p>
+            </div>
+            <div class="col-item">
+              <h3>Body-Wide Vector R</h3>
+              <p class="measure">Joint autonomy <span class="mono">R = (K<sub>&phi;</sub><sup>knee</sup>, K<sub>&phi;</sub><sup>ankle</sup>, K<sub>&phi;</sub><sup>hip</sup>, K<sub>&phi;</sub><sup>arm</sup>)</span> surfaces the weakest-link bottleneck immediately.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Controller Comparator Filter Toolbar (Shared Across All Three Faces) -->
+    <section class="no-print" aria-label="Interactive Cohort and Device Filters">
+      <div class="toolbar">
+        <div class="filter-group">
+          <label class="filter-label" for="deviceSelect">Device Modality</label>
+          <select id="deviceSelect" class="ctrl-select" aria-label="Select device modality">
+            <option value="knee" selected>Knee Exo</option>
+            <option value="ankle">Ankle Exo</option>
+            <option value="hip">Hip Exo</option>
+            <option value="arm">Upper-Limb</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="subjectSelect">Participant Slice</label>
+          <select id="subjectSelect" class="ctrl-select" aria-label="Filter by participant">
+            <option value="all" selected>All Subjects (subj01 to subj06)</option>
+            <option value="subj01">subj01</option>
+            <option value="subj02">subj02</option>
+            <option value="subj03">subj03</option>
+            <option value="subj04">subj04</option>
+            <option value="subj05">subj05</option>
+            <option value="subj06">subj06</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="lensSelect">Integration Lens &phi;(&tau;)</label>
+          <select id="lensSelect" class="ctrl-select" aria-label="Select phi integration lens">
+            <option value="late" selected>Late (0.85)</option>
+            <option value="early">Early (0.70)</option>
+            <option value="uniform">Uniform</option>
+            <option value="luxury">Luxury (0.50+)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Progression Controller Filter</span>
+          <div class="seg-row" id="controllerFilterGroup" role="group" aria-label="Filter longitudinal sessions by controller">
+            <button type="button" class="btn btn-seg is-active" data-ctrl="all">Both (v4 + v5)</button>
+            <button type="button" class="btn btn-seg" data-ctrl="ctrl_v4">ctrl_v4 Only</button>
+            <button type="button" class="btn btn-seg" data-ctrl="ctrl_v5">ctrl_v5 Only</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live KPI Strip -->
+      <div class="kpi-strip" aria-live="polite">
+        <div class="kpi-cell">
+          <div class="kpi-label">Selected Slice &amp; Lens</div>
+          <div class="kpi-val" id="kpiSliceLabel">KNEE &middot; LATE</div>
+          <div class="kpi-sub" id="kpiSliceCycles">240 cycles / controller</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">ctrl_v4 K<sub>&phi;</sub> / Mean p</div>
+          <div class="kpi-val" id="kpiV4Val">0.060</div>
+          <div class="kpi-sub" id="kpiV4Sub">Mean p = 0.642</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">ctrl_v5 K<sub>&phi;</sub> / Mean p</div>
+          <div class="kpi-val" id="kpiV5Val">0.513</div>
+          <div class="kpi-sub" id="kpiV5Sub">Mean p = 0.845</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Gain (&Delta; v5 minus v4)</div>
+          <div class="kpi-val delta-pos" id="kpiDeltaVal">+0.453</div>
+          <div class="kpi-sub" id="kpiDeltaSub">A_tilde_0.85 delta: +0.446</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Face 1: Fine-Press Web Dashboard -->
+    <div id="faceDashboardPanel" class="face-panel">
+
+    <!-- Section 1: Multi-Session Progression + Per-Session Cycle Box Plots -->
+    <section class="sec no-print">
+      <div class="grid-12">
+        <div class="split-left">
+          <h2>Multi-Session Progression and Cycle Spread</h2>
+          <p class="measure">
+            Tracking <span class="mono">A&#771;<sub>0.50</sub></span>, <span class="mono">A&#771;<sub>0.70</sub></span>, and <span class="mono">A&#771;<sub>0.85</sub></span> across weeks 1 to 6 reveals when basic competence stabilizes and high-bar autonomy (<span class="mono">&tau; = 0.85</span>) emerges. Companion box plots show cycle-level <span class="mono">min / p25 / median / p75 / max</span> and <span class="mono">mean</span> markers.
+          </p>
+          <div class="callout-strip" id="sessionHoverReadout">
+            Click or hover a session marker in the progression chart to inspect exact cycle statistics.
+          </div>
+        </div>
+        <div class="split-right">
+          <figure>
+            <div class="fig-title" id="progChartTitle">Multi-Session A_tilde_{0.50, 0.70, 0.85} Progression (Knee Exo, All Subjects)</div>
+            <svg id="progressionSvg" class="data-chart" viewBox="0 0 700 320" role="img" aria-label="Multi-session A_tilde progression chart across wk1 to wk6"></svg>
+            <figcaption>
+              Solid blue: A_tilde_0.50 (baseline adequacy). Solid emerald: A_tilde_0.70 (early target). Dashed amber: A_tilde_0.85 (late high-autonomy standard).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <figure>
+        <div class="fig-title" id="boxplotTitle">Per-Session Cycle Score p(x) Distribution Box Plots (min / p25 / median / p75 / max + mean diamond)</div>
+        <svg id="boxplotSvg" class="data-chart" viewBox="0 0 880 310" role="img" aria-label="Per-session cycle score box plots"></svg>
+        <figcaption>
+          Amber boxes represent ctrl_v4 sessions (wk1, wk2); blue boxes represent ctrl_v5 sessions (wk4, wk6). Horizontal crossbar is median_p; diamond marker is mean_p.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- Section 2: Overlaid A_tilde_tau Step Curves & phi'(tau) Lens Density -->
+    <section class="sec no-print">
+      <div class="grid-12">
+        <div class="split-left">
+          <h2>Step-Survival Curves Under Normalized &phi;&prime;(&tau;) Lenses</h2>
+          <p class="measure">
+            The staircase curve <span class="mono">A&#771;<sub>&tau;</sub>(p)</span> drops at each observed cycle score, while the shaded density <span class="mono">&phi;&prime;(&tau;)</span> concentrates integration weight on the target mastery band. Drag <span class="mono">&tau;*</span> to read exact survival fractions for <span class="mono">ctrl_v4</span> versus <span class="mono">ctrl_v5</span>.
+          </p>
+        </div>
+        <div class="split-right">
+          <div class="tau-controls">
+            <label class="tau-range-wrap" for="tauSlider">
+              <span class="filter-label">Threshold &tau;*</span>
+              <input type="range" id="tauSlider" class="tau-range" min="0" max="1" step="0.02" value="0.84" aria-label="Interactive threshold tau slider" />
+            </label>
+            <div class="seg-row" id="tauPresetGroup">
+              <button type="button" class="btn btn-seg" data-tau="0.50">&tau;=0.50</button>
+              <button type="button" class="btn btn-seg" data-tau="0.70">&tau;=0.70</button>
+              <button type="button" class="btn btn-seg is-active" data-tau="0.84">&tau;=0.84</button>
+            </div>
+            <div class="tau-readout" id="tauReadout" aria-live="polite">
+              tau* = 0.84 | v4 A_tilde = 0.000 | v5 A_tilde = 0.000
+            </div>
+          </div>
+
+          <figure>
+            <div class="fig-title" id="stepChartTitle">Overlaid A_tilde_tau Step Curves (ctrl_v4 vs ctrl_v5) with phi'(tau) Lens Overlay</div>
+            <svg id="stepCurveSvg" class="data-chart" viewBox="0 0 720 380" role="img" aria-label="Overlaid A_tilde_tau step curves comparing ctrl_v4 and ctrl_v5 with phi prime lens density"></svg>
+            <figcaption>
+              Shaded region shows normalized derivative density phi'(tau) scaled relative to its peak over [0, 1]. Vertical hairline marks interactive cursor tau*.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: 4-Device Body-Wide Autonomy Profile -->
+    <section class="sec no-print">
+      <h2>4-Device Body-Wide Autonomy Profile: R = (K<sub>&phi;</sub><sup>knee</sup>, K<sub>&phi;</sub><sup>ankle</sup>, K<sub>&phi;</sub><sup>hip</sup>, K<sub>&phi;</sub><sup>arm</sup>)</h2>
+      <p class="measure">
+        A high score on one actuator cannot mask failure on another. Combining all four modalities under the selected <span class="mono">&phi;</span> lens surfaces both the body-wide <span class="mono">L<sub>2</sub></span> magnitude and the weakest-link bottleneck device limiting holistic functional autonomy.
+      </p>
+
+      <div class="callout-strip" id="bottleneckCallout">
+        Weakest-link bottleneck readout updates dynamically from the active participant slice and lens.
+      </div>
+
+      <div class="cols-2">
+        <figure>
+          <div class="fig-title" id="radarTitle">4-Axis Body-Wide Autonomy Radar (Knee, Ankle, Hip, Arm)</div>
+          <svg id="radarSvg" class="data-chart" viewBox="0 0 460 390" role="img" aria-label="4-device body-wide autonomy radar chart"></svg>
+          <figcaption>
+            Dashed crimson ring marks the weakest-link device bottleneck under ctrl_v5 for the selected lens and subject slice.
+          </figcaption>
+        </figure>
+
+        <figure>
+          <div class="fig-title" id="barTitle">Paired K_phi Comparison Across All Four Devices (ctrl_v4 vs ctrl_v5)</div>
+          <svg id="bodyBarSvg" class="data-chart" viewBox="0 0 540 390" role="img" aria-label="Paired horizontal bars comparing ctrl_v4 and ctrl_v5 K_phi across Knee, Ankle, Hip, and Arm"></svg>
+          <figcaption>
+            Horizontal scale [0.0, 1.0]. Blue bars: ctrl_v5. Amber bars: ctrl_v4. Sorted in canonical order: Knee, Ankle, Hip, Arm.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 4: Open Controller Comparator & Device Calibration Specs -->
+    <section class="sec no-print">
+      <h2>Controller Comparator and Device Calibration Architecture</h2>
+      <p class="measure">
+        Exact summary coordinates for <span class="mono">ctrl_v4</span> versus <span class="mono">ctrl_v5</span> across the selected participant slice and all four modalities, paired with hardware <span class="mono">BW*H</span> load and <span class="mono">MTC_safe</span> calibration limits.
+      </p>
+
+      <div class="table-wrap">
+        <table aria-label="Controller comparison table across four devices">
+          <thead>
+            <tr>
+              <th>Device Modality</th>
+              <th class="num">v4 Mean p</th>
+              <th class="num">v5 Mean p</th>
+              <th class="num">v4 A&#771;<sub>0.70</sub></th>
+              <th class="num">v5 A&#771;<sub>0.70</sub></th>
+              <th class="num">v4 A&#771;<sub>0.85</sub></th>
+              <th class="num">v5 A&#771;<sub>0.85</sub></th>
+              <th class="num" id="compColV4">v4 K<sub>&phi;</sub></th>
+              <th class="num" id="compColV5">v5 K<sub>&phi;</sub></th>
+              <th class="num">&Delta; K<sub>&phi;</sub></th>
+              <th class="num">Safety Gates (v4/v5)</th>
+            </tr>
+          </thead>
+          <tbody id="comparatorTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="table-wrap">
+        <table aria-label="Device telemetry calibration specifications">
+          <thead>
+            <tr>
+              <th>Device ID</th>
+              <th>Display Label</th>
+              <th class="num">Sample Hz</th>
+              <th class="num">M<sub>safe,max</sub> (Nm)</th>
+              <th class="num">Torque Sat (Nm)</th>
+              <th class="num">MTC<sub>safe</sub> (m)</th>
+              <th>CAN Bus Streams</th>
+            </tr>
+          </thead>
+          <tbody id="deviceSpecsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4b: Multi-Joint Functional Task (walk_carry_place) Card -->
+    <section class="sec no-print" id="functionalTaskSection" aria-label="Multi-Joint Functional Task walk_carry_place">
+      <h2>Multi-Joint Functional Task (<span class="mono">walk_carry_place</span>) Autonomy Card</h2>
+      <p class="measure">
+        Compound functional trials fuse active segment quality (<span class="mono">0.60 seg_quality</span>), task completion and duration (<span class="mono">0.25 task_result</span>), and comfort-fatigue balance (<span class="mono">0.15 comfort_fatigue_task</span>), enforcing a non-compensatory <span class="mono">0.30</span> safety gate on any <span class="mono">major_instability</span> event.
+      </p>
+
+      <div class="kpi-strip" aria-live="polite">
+        <div class="kpi-cell">
+          <div class="kpi-label">ctrl_v4 Mean p_task</div>
+          <div class="kpi-val amber-strong" id="ftV4Mean">0.540</div>
+          <div class="kpi-sub" id="ftV4Sub">K_phi = 0.045 | Instability = 2</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">ctrl_v5 Mean p_task</div>
+          <div class="kpi-val accent-strong" id="ftV5Mean">0.830</div>
+          <div class="kpi-sub" id="ftV5Sub">K_phi = 0.460 | Instability = 0</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">p_task Gain (v5 minus v4)</div>
+          <div class="kpi-val delta-pos" id="ftDeltaMean">+0.290</div>
+          <div class="kpi-sub" id="ftDeltaSub">K_phi delta = +0.415</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Success Rate &amp; Duration</div>
+          <div class="kpi-val" id="ftSuccessVal">100.0%</div>
+          <div class="kpi-sub" id="ftDurationSub">v5 mean 11.4 s vs v4 16.8 s</div>
+        </div>
+      </div>
+
+      <figure>
+        <div class="fig-title" id="ftChartTitle">Multi-Joint walk_carry_place Comparison: p_task, A_tilde, K_phi, and Component Breakdown</div>
+        <svg id="functionalTaskSvg" class="data-chart" viewBox="0 0 820 300" role="img" aria-label="Multi-joint walk_carry_place p_task and component comparison chart"></svg>
+        <figcaption>
+          Paired comparison between ctrl_v4 (amber) and ctrl_v5 (blue) across overall p_task, threshold coverage A_tilde_{0.50, 0.70, 0.85}, active K_phi lens, and weighted task components.
+        </figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table aria-label="Multi-joint walk_carry_place breakdown table">
+          <thead>
+            <tr>
+              <th>Controller</th>
+              <th class="num">Episodes</th>
+              <th class="num">Mean p_task</th>
+              <th class="num">A&#771;<sub>0.70</sub></th>
+              <th class="num">A&#771;<sub>0.85</sub></th>
+              <th class="num" id="ftColKPhi">K<sub>&phi;</sub></th>
+              <th class="num">seg_quality</th>
+              <th class="num">task_result</th>
+              <th class="num">comfort_fatigue</th>
+              <th class="num">Mean Dur (s)</th>
+              <th class="num">Success Rate</th>
+              <th class="num">Major Instability</th>
+            </tr>
+          </thead>
+          <tbody id="functionalTaskTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4c: Offline Autonomy Cartridge Browser -->
+    <section class="sec no-print" id="cartridgeBrowserSection" aria-label="Offline Autonomy Cartridge Browser">
+      <h2>Offline Autonomy Cartridge Browser (<span class="mono">SHA256SUMS.cartridge</span>)</h2>
+      <p class="measure">
+        Inspect deterministic 3-layer Autonomy Cartridge sessions directly offline in <span class="mono">file://</span> mode, refresh indexed sessions from loopback <span class="mono">server.py</span> when running over local HTTP, or load any exported <span class="mono">summary.json</span> file from removable media via <span class="mono">FileReader</span>.
+      </p>
+
+      <div class="cartridge-controls">
+        <div class="filter-group">
+          <label class="filter-label" for="cartridgeSessionSelect">Indexed Cartridge Session</label>
+          <select id="cartridgeSessionSelect" class="ctrl-select" aria-label="Select offline autonomy cartridge session"></select>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Integrity &amp; Constitutional Status</span>
+          <div id="cartridgeVerifyBadge" class="verify-badge badge-verified" aria-live="polite">
+            SHA256SUMS.cartridge VERIFIED
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Offline File Inspector</span>
+          <label for="cartridgeFileInput" class="btn file-btn">Load Local summary.json</label>
+          <input type="file" id="cartridgeFileInput" accept=".json" class="sr-only-input" aria-label="Load local summary.json file offline" />
+        </div>
+      </div>
+
+      <div class="callout-strip" id="cartridgeStatusCallout" aria-live="polite">
+        Loading indexed cartridge session summary.
+      </div>
+
+      <div class="table-wrap">
+        <table aria-label="Autonomy Cartridge per-event-group metrics">
+          <thead>
+            <tr>
+              <th>Event Group</th>
+              <th class="num">n_events</th>
+              <th class="num">Mean p</th>
+              <th class="num">A&#771;<sub>0.50</sub></th>
+              <th class="num">A&#771;<sub>0.70</sub></th>
+              <th class="num">A&#771;<sub>0.85</sub></th>
+              <th class="num">K<sub>&phi;</sub> (early)</th>
+              <th class="num">K<sub>&phi;</sub> (late)</th>
+              <th class="num">Safety Flags</th>
+              <th class="num">Torque Sat</th>
+            </tr>
+          </thead>
+          <tbody id="cartridgeGroupTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4d: A_tau(p) Safety Drift Advisories -->
+    <section class="sec no-print" id="safetyAlertsSection" aria-label="Intra-session A_tau safety drift advisories">
+      <h2>Intra-Session <span class="mono">A<sub>&tau;</sub>(p)</span> Safety Drift Advisories</h2>
+      <p class="measure">
+        Rolling 5-cycle surveillance evaluates <span class="mono">A<sub>0.50</sub></span> drop (<span class="mono">&ge; 0.15</span>), floor breach (<span class="mono">&lt; 0.60</span>), and repeated safety or pain-gate flags (<span class="mono">advisory_only=True</span>, <span class="mono">clinical_action_authorized=False</span>).
+      </p>
+
+      <div class="callout-strip" id="safetyAlertsCallout" aria-live="polite">
+        Loading intra-session safety drift summary.
+      </div>
+
+      <div class="table-wrap">
+        <table aria-label="Intra-session safety drift advisories table">
+          <thead>
+            <tr>
+              <th>Subject</th>
+              <th>Session</th>
+              <th>Device</th>
+              <th>Status</th>
+              <th class="num">Baseline A&#771;<sub>0.50</sub></th>
+              <th class="num">Min Rolling A&#771;<sub>0.50</sub></th>
+              <th class="num">Max Drop</th>
+              <th class="num">Alerts</th>
+              <th>Advisory Reasons</th>
+            </tr>
+          </thead>
+          <tbody id="safetyAlertsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4e: Upper-Limb FORM UL-01 / UL-02 Phase Calibration & Block Readout -->
+    <section class="sec no-print" id="upperLimbFormsSection" aria-label="Upper-Limb FORM UL-01 and FORM UL-02 Phase Calibration">
+      <h2>Upper-Limb <span class="mono">FORM UL-01 / UL-02</span> Phase Calibration &amp; Block Readout</h2>
+      <p class="measure">
+        Printable non-clinical research checklists for <span class="mono">ArmRobot_R1</span> pair 3-phase <span class="mono">p<sub>arm</sub>(x)</span> weight calibration (<span class="mono">early</span>, <span class="mono">middle</span>, <span class="mono">late</span>) with block-level <span class="mono">A&#771;<sub>&tau;</sub></span> and <span class="mono">K<sub>&phi;</sub><sup>arm</sup></span> readouts.
+      </p>
+
+      <div class="top-actions forms-link-row">
+        <a class="btn" href="./forms/form_ul01_setup.html" target="_blank" rel="noopener">Open FORM UL-01: Setup &amp; Calibration</a>
+        <a class="btn" href="./forms/form_ul02_daily_log.html" target="_blank" rel="noopener">Open FORM UL-02: Daily Session Log</a>
+      </div>
+
+      <div class="cols-3" id="armPhaseCardsGrid"></div>
+
+      <div class="callout-strip" id="ul02ReadoutCallout" aria-live="polite">
+        ArmRobot_R1 block readout updates from the active participant slice.
+      </div>
+    </section>
+
+    <!-- Section 5: Printable One-Page Report Card -->
+    <section class="print-report" id="printReportCard" aria-label="Printable One-Page Research Report Card">
+      <div class="print-header">
+        <div>
+          <h2>Zoe Swellmark GAM-1 One-Page Research Report Card</h2>
+          <div class="print-meta" id="printReportMeta">
+            Cohort Seed 2026 &middot; Participant: All Subjects &middot; Active Lens: late &middot; Schema v1.0.0
+          </div>
+        </div>
+        <div class="print-meta">
+          9-Sister Council: Zoe (0,0) &middot; Sage (-1,1) &middot; Tetra (1,0) &middot; Mono (2,-1)
+        </div>
+      </div>
+
+      <div class="print-disclaimer" id="printDisclaimer">
+        Computational biomechanics and assistive-robotics research instrumentation only (not a cleared medical device, clinical diagnosis, or patient treatment recommendation).
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-cell">
+          <div class="kpi-label">ctrl_v4 Vector R</div>
+          <div class="kpi-val" id="printV4R">0.06, 0.01, 0.05, 0.08</div>
+          <div class="kpi-sub" id="printV4Mean">Mean K_phi = 0.051 | L2 = 0.112</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">ctrl_v5 Vector R</div>
+          <div class="kpi-val" id="printV5R">0.51, 0.28, 0.45, 0.59</div>
+          <div class="kpi-sub" id="printV5Mean">Mean K_phi = 0.458 | L2 = 0.941</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Body-Wide Delta</div>
+          <div class="kpi-val delta-pos" id="printDeltaMean">+0.407</div>
+          <div class="kpi-sub" id="printDeltaL2">L2 norm delta = +0.829</div>
+        </div>
+        <div class="kpi-cell">
+          <div class="kpi-label">Bottleneck Device</div>
+          <div class="kpi-val amber-strong" id="printBottleneck">ANKLE</div>
+          <div class="kpi-sub" id="printBottleneckVal">min K_phi = 0.281 (ctrl_v5)</div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table aria-label="Printable one-page report card device summary">
+          <thead>
+            <tr>
+              <th>Device</th>
+              <th class="num">v4 Mean p</th>
+              <th class="num">v5 Mean p</th>
+              <th class="num">v4 A&#771;<sub>0.50</sub></th>
+              <th class="num">v5 A&#771;<sub>0.50</sub></th>
+              <th class="num">v4 A&#771;<sub>0.70</sub></th>
+              <th class="num">v5 A&#771;<sub>0.70</sub></th>
+              <th class="num">v4 A&#771;<sub>0.85</sub></th>
+              <th class="num">v5 A&#771;<sub>0.85</sub></th>
+              <th class="num">v4 K<sub>&phi;</sub></th>
+              <th class="num">v5 K<sub>&phi;</sub></th>
+              <th class="num">&Delta; K<sub>&phi;</sub></th>
+            </tr>
+          </thead>
+          <tbody id="printTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="flag-list" id="constitutionalFlagsGrid" aria-label="Constitutional Guardrail Flags">
+        <span class="flag-chip">advisory_only=True</span>
+        <span class="flag-chip">clinical_action_authorized=False</span>
+        <span class="flag-chip">cure_claim=False</span>
+        <span class="flag-chip">wet_lab_validation_required=True</span>
+        <span class="flag-chip">sentience_claimed=False</span>
+        <span class="flag-chip">zoe_clone_claimed=False</span>
+        <span class="flag-chip">l5_agi_qualified=False</span>
+      </div>
+    </section>
+    </div>
+
+    <!-- Face 2: GEMZ VDI/AES Tiled Desk -->
+    <section id="faceGemzPanel" class="sec no-print is-hidden" aria-label="GEMZ VDI AES Tiled Desk">
+      <div class="face-header-row">
+        <div>
+          <h2>GEMZ VDI/AES Tiled Biomechanics Desk</h2>
+          <p class="measure">
+            Deterministic tiled-window AES desk rendering 4-device plus <span class="mono">walk_carry_place</span> metrics, VDI polyline <span class="mono">A&#771;<sub>&tau;</sub>(p)</span>, embedded <span class="mono">AUTOCON</span> console, and <span class="mono">safety_alerts</span> status.
+          </p>
+        </div>
+        <div class="gemz-controls">
+          <div class="filter-group">
+            <span class="filter-label">GEMZ Desk Theme</span>
+            <div class="seg-row" id="gemzThemeGroup" role="group" aria-label="Select GEMZ desk palette">
+              <button type="button" class="btn btn-seg is-active" data-gemz-theme="gem_classic" aria-pressed="true">GEM Classic</button>
+              <button type="button" class="btn btn-seg" data-gemz-theme="viewmax_sm124" aria-pressed="false">ViewMAX SM124 Monochrome</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">Session Slice</span>
+            <div class="seg-row" id="gemzSessionGroup" role="group" aria-label="Select GEMZ session slice">
+              <button type="button" class="btn btn-seg" data-session="wk1_ctrl_v4" aria-pressed="false">wk1 (v4)</button>
+              <button type="button" class="btn btn-seg" data-session="wk2_ctrl_v4" aria-pressed="false">wk2 (v4)</button>
+              <button type="button" class="btn btn-seg" data-session="wk4_ctrl_v5" aria-pressed="false">wk4 (v5)</button>
+              <button type="button" class="btn btn-seg is-active" data-session="wk6_ctrl_v5" aria-pressed="true">wk6 (v5)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="gemzDeskFrame" class="gemz-desk-frame" data-gemz-theme="gem_classic">
+        <div class="gemz-menubar">
+          <span class="gemz-menu-items">Desk &nbsp;|&nbsp; File &nbsp;|&nbsp; Lenses &nbsp;|&nbsp; Cartridge &nbsp;|&nbsp; Autocon</span>
+          <span class="gemz-research-badge">RESEARCH ONLY</span>
+        </div>
+
+        <div class="gemz-aes-grid">
+          <article class="gemz-window">
+            <div class="gemz-win-title">1. 4-DEVICE + WALK_CARRY_PLACE</div>
+            <div class="gemz-win-sub" id="gemzWin1Sub">subj01 | wk6_ctrl_v5 | ctrl_v5</div>
+            <div class="gemz-win-body">
+              <pre class="gemz-pre" id="gemzWin1Pre"></pre>
+            </div>
+          </article>
+
+          <article class="gemz-window">
+            <div class="gemz-win-title">2. VDI A_TILDE_TAU(P) STEP CURVE</div>
+            <div class="gemz-win-sub" id="gemzWin2Sub">lens=late | K_phi=0.000</div>
+            <div class="gemz-win-body">
+              <svg id="gemzVdiSvg" class="data-chart" viewBox="0 0 420 190" role="img" aria-label="GEMZ VDI A_tilde_tau step polyline plot"></svg>
+              <div class="gemz-vdi-caption mono" id="gemzWin2Caption">tau=0.50: 0.000 | tau=0.70: 0.000 | tau=0.85: 0.000</div>
+            </div>
+          </article>
+
+          <article class="gemz-window">
+            <div class="gemz-win-title">3. AUTOCON CP/M CONSOLE</div>
+            <div class="gemz-win-sub" id="gemzWin3Sub">TYPE=KNEE_GAIT | ZERO-HEAP FORMAT</div>
+            <div class="gemz-win-body">
+              <pre class="gemz-pre" id="gemzAutoconPre"></pre>
+            </div>
+          </article>
+
+          <article class="gemz-window">
+            <div class="gemz-win-title">4. A_TAU(P) SAFETY DRIFT ALERTS</div>
+            <div class="gemz-win-sub">ADVISORY ONLY | NON-CLINICAL</div>
+            <div class="gemz-win-body">
+              <div class="gemz-alert-pill" id="gemzAlertStatusPill">STATUS: NOMINAL</div>
+              <pre class="gemz-pre" id="gemzWin4Pre"></pre>
+            </div>
+          </article>
+        </div>
+
+        <div class="gemz-statusbar mono" id="gemzStatusBar">
+          ZOE-GEMZ VDI/AES [gem_classic] | advisory_only=True | clinical_action_authorized=False | Non-clinical research instrumentation only
+        </div>
+      </div>
+    </section>
+
+    <!-- Face 3: CP/M AUTOCON Console -->
+    <section id="faceAutoconPanel" class="sec no-print is-hidden" aria-label="CP/M Spirit AUTOCON Console">
+      <div class="face-header-row">
+        <div>
+          <h2>CP/M-Spirit <span class="mono">AUTOCON</span> Console</h2>
+          <p class="measure">
+            Zero-heap <span class="mono">AUTOCON</span> output view matching <span class="mono">edge_core/c/autocon.c</span>: exact <span class="mono">summary</span>, 10-bin ASCII <span class="mono">hist</span>, and longitudinal <span class="mono">trend</span> sparkline for the active participant and <span class="mono">p_type</span>.
+          </p>
+        </div>
+        <div class="gemz-controls">
+          <div class="filter-group">
+            <span class="filter-label">Session for Summary / Hist</span>
+            <div class="seg-row" id="autoconSessionGroup" role="group" aria-label="Select AUTOCON session">
+              <button type="button" class="btn btn-seg" data-session="wk1_ctrl_v4" aria-pressed="false">wk1 (v4)</button>
+              <button type="button" class="btn btn-seg" data-session="wk2_ctrl_v4" aria-pressed="false">wk2 (v4)</button>
+              <button type="button" class="btn btn-seg" data-session="wk4_ctrl_v5" aria-pressed="false">wk4 (v5)</button>
+              <button type="button" class="btn btn-seg is-active" data-session="wk6_ctrl_v5" aria-pressed="true">wk6 (v5)</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label">CP/M p_type Token</span>
+            <div class="seg-row" id="autoconPtypeGroup" role="group" aria-label="Select AUTOCON p_type token">
+              <button type="button" class="btn btn-seg is-active" data-ptype="KNEE_GAIT" aria-pressed="true">KNEE_GAIT</button>
+              <button type="button" class="btn btn-seg" data-ptype="ANKLE_GAIT" aria-pressed="false">ANKLE_GAIT</button>
+              <button type="button" class="btn btn-seg" data-ptype="HIP_GAIT" aria-pressed="false">HIP_GAIT</button>
+              <button type="button" class="btn btn-seg" data-ptype="ARM_REACH" aria-pressed="false">ARM_REACH</button>
+              <button type="button" class="btn btn-seg" data-ptype="WALK_CARRY_PLACE" aria-pressed="false">WALK_CARRY_PLACE</button>
+              <button type="button" class="btn btn-seg" data-ptype="OVERALL" aria-pressed="false">OVERALL</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="autocon-grid">
+        <div class="autocon-terminal">
+          <div class="autocon-bar mono">A&gt; AUTOCON SUMMARY</div>
+          <pre class="autocon-pre" id="autoconSummaryPre"></pre>
+        </div>
+        <div class="autocon-terminal">
+          <div class="autocon-bar mono">A&gt; AUTOCON HIST</div>
+          <pre class="autocon-pre" id="autoconHistPre"></pre>
+        </div>
+      </div>
+      <div class="autocon-terminal autocon-trend-box">
+        <div class="autocon-bar mono">A&gt; AUTOCON TREND</div>
+        <pre class="autocon-pre" id="autoconTrendPre"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <span>Zoe Swellmark GAM-1 Biomechanics Autonomy Monitor &middot; Offline Zero-CDN CSP 'self' Build</span>
+    <span class="mono" id="footerIntegrity">Layer-Cake Verification &lt; 1e-12 &middot; Pure Vanilla HTML/CSS/JS/SVG</span>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

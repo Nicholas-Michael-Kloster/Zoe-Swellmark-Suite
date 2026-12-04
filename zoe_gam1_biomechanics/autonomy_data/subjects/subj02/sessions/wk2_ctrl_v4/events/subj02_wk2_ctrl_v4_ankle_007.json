@@ -1,0 +1,48 @@
+{
+  "schema_type": "autonomy_event",
+  "schema_version": "1.0.0",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "disclaimer": "Computational biomechanics and assistive-robotics research instrumentation only (not a cleared medical device, clinical diagnosis, or patient treatment recommendation)."
+  },
+  "event_id": "subj02_wk2_ctrl_v4_ankle_007",
+  "subject_id": "subj02",
+  "session_id": "wk2_ctrl_v4",
+  "controller_version": "ctrl_v4",
+  "week_of_rehab": 2,
+  "event_group": "ankle",
+  "device_id": "ankle_exo_a1",
+  "t_start_ms": 6240,
+  "t_end_ms": 7320,
+  "p_score": 0.546313912017761,
+  "safety_gate": 0.8,
+  "safety_flags": {
+    "joint_safety_violation": false,
+    "stability_intervention": false,
+    "torque_saturated": true,
+    "major_instability": false
+  },
+  "components": {
+    "mtc_score": 1.0,
+    "push_off_score": 0.5051,
+    "timing_score": 0.2082,
+    "load_safety_score": 1.0,
+    "symmetry_score": 0.879,
+    "effort_score": 0.3165,
+    "comfort_pain_score": 0.7493
+  },
+  "metrics": {
+    "mtc_m": 0.01904,
+    "push_off_power_ratio": 0.7634,
+    "dorsi_phase_error_norm": 0.1293,
+    "plantar_phase_error_norm": 0.1399,
+    "step_len_paretic_m": 0.3999,
+    "step_len_nonparetic_m": 0.51
+  }
+}

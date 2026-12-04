@@ -1,0 +1,106 @@
+{
+  "patient_id": "subj07",
+  "session_id": "week4_day1",
+  "date": "2026-12-10",
+  "devices_used": [
+    "KneeExo_V5",
+    "AnkleExo_A2",
+    "ArmRobot_R1"
+  ],
+  "rehab_phase": "late",
+  "per_event_group": [
+    {
+      "p_type": "knee_gait",
+      "n_events": 60,
+      "p_stats": {
+        "mean": 0.8766,
+        "median": 0.8821,
+        "p25": 0.8545,
+        "p75": 0.9065
+      },
+      "A_tau": {
+        "0.50": 1.0,
+        "0.70": 1.0,
+        "0.85": 0.7833
+      },
+      "K_phi": {
+        "uniform": 0.8766,
+        "early": 0.8965,
+        "late": 0.8507
+      }
+    },
+    {
+      "p_type": "ankle_gait",
+      "n_events": 50,
+      "p_stats": {
+        "mean": 0.8509,
+        "median": 0.8558,
+        "p25": 0.8339,
+        "p75": 0.8729
+      },
+      "A_tau": {
+        "0.50": 1.0,
+        "0.70": 1.0,
+        "0.85": 0.56
+      },
+      "K_phi": {
+        "uniform": 0.8509,
+        "early": 0.8714,
+        "late": 0.8243
+      }
+    },
+    {
+      "p_type": "arm_reach",
+      "n_events": 30,
+      "p_stats": {
+        "mean": 0.8622,
+        "median": 0.87,
+        "p25": 0.8385,
+        "p75": 0.8902
+      },
+      "A_tau": {
+        "0.50": 1.0,
+        "0.70": 1.0,
+        "0.85": 0.6333
+      },
+      "K_phi": {
+        "uniform": 0.8622,
+        "early": 0.8804,
+        "late": 0.8383
+      }
+    },
+    {
+      "p_type": "task_walk_carry_place",
+      "n_events": 12,
+      "p_stats": {
+        "mean": 0.9157,
+        "median": 0.9163,
+        "p25": 0.914,
+        "p75": 0.9187
+      },
+      "A_tau": {
+        "0.50": 1.0,
+        "0.70": 1.0,
+        "0.85": 1.0
+      },
+      "K_phi": {
+        "uniform": 0.9157,
+        "early": 0.9182,
+        "late": 0.9125
+      }
+    }
+  ],
+  "triggered_rules": [
+    "P1",
+    "P3"
+  ],
+  "constitution": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  }
+}

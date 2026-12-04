@@ -1,0 +1,22 @@
+#include "scoring/sit_to_stand.h"
+
+#include <vector>
+
+namespace zoe::am1 {
+
+AutonomyScore score_sit_to_stand(const SitToStandInput& input) {
+    const double c0 = clamp01(input.symmetry);
+    const double c1 = clamp01(input.smoothness);
+    const double c2 = clamp01(input.rom_deg / 90.0);
+    const double c3 = clamp01(input.stability);
+    const double c4 =
+        0.5 * clamp01(1.0 - input.pain_0_10 / 10.0) +
+        0.5 * clamp01(1.0 - input.fatigue_0_10 / 10.0);
+
+    return make_weighted_score(
+        {c0, c1, c2, c3, c4},
+        std::vector<double>(SIT_TO_STAND_WEIGHTS.begin(),
+                            SIT_TO_STAND_WEIGHTS.end()));
+}
+
+}  // namespace zoe::am1

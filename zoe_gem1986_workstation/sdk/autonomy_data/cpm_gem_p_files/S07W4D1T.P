@@ -1,0 +1,17 @@
+# Patient: subj07
+# Session: week4_day1
+# p_type: task_walk_carry_place
+# phase: late
+# N: 12
+0.9055
+0.9148
+0.9102
+0.9132
+0.9142
+0.9166
+0.9191
+0.9159
+0.9167
+0.9187
+0.9251
+0.9187

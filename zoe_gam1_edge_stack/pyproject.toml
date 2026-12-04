@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zoe-gam1-edge-stack"
+version = "0.1.0"
+description = "Zoe Swellmark GAM-1 Production Autonomy Edge Stack (non-clinical computational research and instrumentation prototype)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+    "playwright>=1.40",
+]
+
+[project.scripts]
+zoe-edge-cli = "zoe_edge_stack.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "python"}
+
+[tool.setuptools.packages.find]
+where = ["python"]
+
+[tool.pytest.ini_options]
+pythonpath = ["python"]
+testpaths = ["tests"]
+addopts = "-ra"

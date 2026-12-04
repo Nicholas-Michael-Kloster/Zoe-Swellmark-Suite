@@ -1,0 +1,51 @@
+name: Deploy Site to Google Firebase Hosting
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || vars.ENABLE_FIREBASE_DEPLOY == 'true' }}
+    steps:
+      - name: Checkout repository and submodules
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies and build static site if build script exists
+        run: |
+          if [ -f package.json ]; then
+            HAS_BUILD=$(node -e 'const fs = require("fs"); const pkg = JSON.parse(fs.readFileSync("package.json", "utf8")); process.stdout.write(Boolean(pkg.scripts && typeof pkg.scripts.build === "string" && pkg.scripts.build.trim().length > 0) ? "true" : "false");')
+            if [ "$HAS_BUILD" = "true" ]; then
+              if [ -f package-lock.json ]; then
+                npm ci
+              else
+                npm install
+              fi
+              npm run build
+            else
+              echo "package.json has no scripts.build; skipping npm install and build."
+            fi
+          else
+            echo "No package.json detected; serving static root directly."
+          fi
+
+      - name: Deploy to Google Firebase Hosting Live Channel
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          channelId: live
+          projectId: nuclide-research-web

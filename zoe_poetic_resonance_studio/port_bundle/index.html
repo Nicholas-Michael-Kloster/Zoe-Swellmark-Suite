@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False" />
+  <title>Zoe Swellmark Poetic Resonance Studio</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="./bandpass_kkt.js"></script>
+  <script defer src="./yin_prosody.js"></script>
+  <script defer src="./presets.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="studio-shell">
+    <header class="topbar card-header">
+      <div class="brand-block">
+        <h1 class="brand-title">Zoe Swellmark Poetic Resonance Studio</h1>
+        <p class="brand-sub editorial-note">Zero-CDN static browser edition - Accessible Volume A_tau(p), Capped-Tsallis KKT p*(x), and R(w) / R_tau(w) prosodic resonance</p>
+      </div>
+      <div class="row-wrap">
+        <button id="themeToggle" type="button" class="btn" aria-pressed="false">Theme: Dark Nocturnal</button>
+        <button id="btnChimeToggle" type="button" class="btn" aria-pressed="true">Chimes: On</button>
+      </div>
+    </header>
+
+    <main class="grid-main">
+      <!-- Column 1: Live Word-Chip Stage, Token Telemetry, Acoustic YIN & Custom Poem Analyzer -->
+      <div class="col-stack">
+        <section class="card" aria-labelledby="stageHeading">
+          <div class="row-wrap section-bar">
+            <h2 id="stageHeading" class="section-title">Live Word-Chip Stage</h2>
+            <span id="wordCounter" class="pill">Word 1 / 22</span>
+          </div>
+
+          <div class="row-wrap control-bar">
+            <label class="sr-only" for="presetSelect">Poetry Preset</label>
+            <select id="presetSelect" class="select-ctrl" aria-label="Poetry preset">
+              <option value="coined">1. Coined-Word Ballad (Novel Subwords + Fast-Map)</option>
+              <option value="lyric">2. Metered Lyric Stanza (Diverge to Crystallize)</option>
+              <option value="nocturne">3. Internal-Rhyme Nocturne (High Prosodic Lock)</option>
+              <option value="prose">4. Flat Prose Baseline (Control)</option>
+            </select>
+            <div class="row-wrap">
+              <button id="btnPlay" type="button" class="btn btn-primary">Start Pacer</button>
+              <button id="btnTap" type="button" class="btn">Tap Beat [Space]</button>
+              <button id="btnReset" type="button" class="btn">Reset</button>
+            </div>
+          </div>
+
+          <div class="row-wrap meta-row">
+            <strong id="poemHeaderTitle" class="poem-title">Coined-Word Ballad</strong>
+            <span id="presetSubtitle" class="muted-note">Clean-room deterministic candidate field</span>
+          </div>
+
+          <div id="poemStage" class="verse-stage" aria-live="polite"></div>
+
+          <div class="telemetry-panel">
+            <div class="row-wrap">
+              <div class="row-wrap">
+                <span class="label-caps">ACTIVE TOKEN</span>
+                <strong id="activeWordLabel" class="active-word">-</strong>
+                <span id="chillBadge" class="pill pill-chill" hidden>Chill Peak</span>
+              </div>
+              <span id="phasePill" class="pill pill-emerald">Diverge</span>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-cell">
+                <div class="kpi-label">Surprisal S_t</div>
+                <div id="valSurprisal" class="kpi-val val-blue">0.00b</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Meter H_meter</div>
+                <div id="valMeter" class="kpi-val val-emerald">0.22b</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Resonance R(w)</div>
+                <div id="valResonance" class="kpi-val val-amber">0.00</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Volume R_tau(w)</div>
+                <div id="valRTau" class="kpi-val val-purple">0.00</div>
+              </div>
+            </div>
+
+            <div class="kpi-grid kpi-grid-three">
+              <div class="kpi-cell">
+                <div class="kpi-label">N400 Leap</div>
+                <div id="valLeap" class="kpi-val val-blue">0</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Fast-Map Crossover</div>
+                <div id="valCrossover" class="kpi-val val-purple">Steady</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-label">Semantic Regime</div>
+                <div id="valRegime" class="kpi-val val-emerald">polysemy</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="prosodyHeading">
+          <div class="row-wrap section-bar">
+            <h2 id="prosodyHeading" class="section-title">Acoustic Prosody &amp; Custom Stanza</h2>
+            <button id="btnMic" type="button" class="btn">Live Mic + YIN Pitch</button>
+          </div>
+          <div class="row-wrap meta-row">
+            <span id="yinReadout" class="pill">F0: -- Hz | H_meter: 0.22b | Lock: 0.80</span>
+            <span id="micStatusNote" class="muted-note">Spacebar beat-tap works offline with zero permissions.</span>
+          </div>
+          <div class="wave-wrap">
+            <canvas id="waveCanvas" class="full-canvas" width="560" height="84" aria-label="Acoustic prosody waveform"></canvas>
+          </div>
+
+          <div class="custom-poem-wrap">
+            <div class="row-wrap control-bar">
+              <label for="customPoemInput" class="section-subtitle">Custom Poem / Stanza Analyzer</label>
+              <button id="btnLoadCustom" type="button" class="btn btn-primary">Analyze Stanza</button>
+            </div>
+            <textarea id="customPoemInput" rows="4" class="text-ctrl" placeholder="Enter lines of verse to compute R(w), R_tau(w), N400 Leap, and Bandpass KKT p*(x)..."></textarea>
+          </div>
+        </section>
+      </div>
+
+      <!-- Column 2: Interactive Bandpass KKT Explorer & Pure 2D Canvas Resonance Trace -->
+      <div class="col-stack">
+        <section class="card" aria-labelledby="bandpassHeading">
+          <div class="row-wrap section-bar">
+            <h2 id="bandpassHeading" class="section-title">Bandpass KKT Explorer A_tau(p*)</h2>
+            <button id="btnSampleNext" type="button" class="btn btn-emerald">Append p* Word</button>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-cell">
+              <div class="kpi-label">Support A_0(p*)</div>
+              <div id="valA0" class="kpi-val val-emerald">0</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Band A_tau_min</div>
+              <div id="valATau" class="kpi-val val-blue">0</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">K_band(p*)</div>
+              <div id="valKBand" class="kpi-val val-purple">0.000</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Softmax Tail Leak</div>
+              <div id="valLeak" class="kpi-val val-amber">0.0%</div>
+            </div>
+          </div>
+
+          <svg id="staircaseSvg" class="staircase-svg" viewBox="0 0 420 156" role="img" aria-label="Capped-Tsallis p* vs Softmax distribution and Accessible Volume staircase">
+            <line class="svg-axis" x1="28" y1="18" x2="28" y2="122" />
+            <line class="svg-axis" x1="28" y1="122" x2="196" y2="122" />
+            <line id="tauMaxLine" class="svg-cap-line" x1="28" y1="68" x2="196" y2="68" />
+            <g id="barsGroup"></g>
+            <text class="svg-label" x="112" y="142" text-anchor="middle">Top states: p*(x) vs Softmax</text>
+
+            <line class="svg-axis" x1="232" y1="18" x2="232" y2="122" />
+            <line class="svg-axis" x1="232" y1="122" x2="406" y2="122" />
+            <path id="stairSm" class="svg-stair-sm" d="" />
+            <path id="stairArea" class="svg-stair-area" d="" />
+            <path id="stairStar" class="svg-stair-star" d="" />
+            <text class="svg-label" x="319" y="142" text-anchor="middle">Staircase A_tau(p*) vs Softmax</text>
+          </svg>
+
+          <div class="slider-grid">
+            <div class="slider-cell">
+              <div class="row-wrap">
+                <label for="rngAlpha">Tsallis alpha</label>
+                <strong id="lblAlpha" class="mono-val">1.75</strong>
+              </div>
+              <input id="rngAlpha" type="range" min="1.05" max="3.00" step="0.05" value="1.75" />
+            </div>
+            <div class="slider-cell">
+              <div class="row-wrap">
+                <label for="rngLambda">Explore lambda</label>
+                <strong id="lblLambda" class="mono-val">0.35</strong>
+              </div>
+              <input id="rngLambda" type="range" min="0.00" max="2.00" step="0.05" value="0.35" />
+            </div>
+            <div class="slider-cell">
+              <div class="row-wrap">
+                <label for="rngTauMax">Cap tau_max</label>
+                <strong id="lblTauMax" class="mono-val">0.25</strong>
+              </div>
+              <input id="rngTauMax" type="range" min="0.10" max="1.00" step="0.01" value="0.25" />
+            </div>
+            <div class="slider-cell">
+              <div class="row-wrap">
+                <label for="rngSweet">Goldilocks S*</label>
+                <strong id="lblSweet" class="mono-val">6.8b</strong>
+              </div>
+              <input id="rngSweet" type="range" min="3.5" max="18.0" step="0.1" value="6.8" />
+            </div>
+            <div class="slider-cell">
+              <div class="row-wrap">
+                <label for="rngGamma">Voice Gain gamma</label>
+                <strong id="lblGamma" class="mono-val">0.45</strong>
+              </div>
+              <input id="rngGamma" type="range" min="0.00" max="1.20" step="0.05" value="0.45" />
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="traceHeading">
+          <div class="row-wrap section-bar">
+            <h2 id="traceHeading" class="section-title">Stanza Resonance R(w) &amp; R_tau(w) Trace</h2>
+            <span id="chillSummary" class="pill pill-amber">Chills: 0 | Crossovers: 0</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="traceCanvas" class="full-canvas" width="560" height="210" aria-label="Stanza poetic resonance trace"></canvas>
+          </div>
+          <div id="anthologySummary" class="muted-note">
+            Mean R(w): 0.00 | Mean R_100: 0.0 | Total R_tau(w): 0.00
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="card constitutional-footer">
+      <div class="row-wrap">
+        <strong class="section-subtitle">9-Sister Honeycomb Council &amp; Constitutional Guardrails</strong>
+        <span class="pill">0 Cloud Tokens | Offline Local File &amp; HTTP</span>
+      </div>
+      <p class="editorial-note footer-text">
+        Council routing: Lead Mono (2, -1), Support Zoe (0, 0) &amp; Lumen (-1, 0), Verifier Sage (-1, 1).
+        Computational research and creative optimization instrument only.
+      </p>
+      <p class="mono-note">
+        advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False
+      </p>
+    </footer>
+  </div>
+</body>
+</html>

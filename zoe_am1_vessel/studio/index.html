@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <title>Zoe Swellmark AM-1 Autonomy Monitor Studio</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-header">
+      <div class="brand-block">
+        <div class="brand-badge">AM-1 REV A</div>
+        <div>
+          <h1>Zoe Swellmark AM-1 Autonomy Monitor</h1>
+          <p class="subtitle">Rehab Edge Companion Studio &amp; Port Bundle (Receive-Only Instrumentation)</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span class="status-pill" id="subject-pill">SUBJ001 / S_DEMO</span>
+        <span class="status-pill status-pill--safe" id="invariant-pill">OK Without It: Non-Blocking</span>
+        <button type="button" class="btn btn--secondary" id="theme-toggle" aria-pressed="false">Light Daylight Vellum</button>
+      </div>
+    </header>
+
+    <aside class="constitution-banner" role="note" aria-label="Constitutional Non-Clinical Notice">
+      <strong>Research Prototype Notice:</strong>
+      <span>advisory_only=True | clinical_action_authorized=False | cure_claim=False | wet_lab_validation_required=True | sentience_claimed=False | zoe_clone_claimed=False | l5_agi_qualified=False.</span>
+      <span>Rev A CAN/UDP interfaces are strictly listen-only; standard therapy proceeds unobstructed ("OK without it").</span>
+    </aside>
+
+    <nav class="tab-bar" role="tablist" aria-label="AM-1 Studio Views">
+      <button type="button" class="tab-btn is-active" role="tab" id="tab-btn-1" aria-selected="true" aria-controls="tab-panel-1" data-tab="1">1. Panel &amp; Demo</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-2" aria-selected="false" aria-controls="tab-panel-2" data-tab="2">2. Black Box FDR</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-3" aria-selected="false" aria-controls="tab-panel-3" data-tab="3">3. Therapy Arcade</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-4" aria-selected="false" aria-controls="tab-panel-4" data-tab="4">4. Universal Dock</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-5" aria-selected="false" aria-controls="tab-panel-5" data-tab="5">5. CAD, BOM &amp; Decoder</button>
+    </nav>
+
+    <main class="main-content">
+      <!-- TAB 1: AM-1 PHYSICAL FRONT PANEL & DEMO MODE -->
+      <section id="tab-panel-1" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-1">
+        <div class="panel-grid">
+          <article class="card bezel-card">
+            <div class="card-header">
+              <h2>AM-1 Physical Front Panel Bezel</h2>
+              <span class="badge" id="panel-state-badge">STANDBY</span>
+            </div>
+            <div class="bezel-plate" aria-label="AM-1 Enclosure Front Faceplate">
+              <div class="bezel-port">
+                <button type="button" class="hw-pushbutton" id="hw-power-btn" aria-label="16mm Power Pushbutton">PWR</button>
+                <span class="port-label">16mm IP67 Button (GPIO5)</span>
+              </div>
+              <div class="led-bank">
+                <div class="led-unit">
+                  <span class="led led--green" id="led-power" aria-label="POWER LED"></span>
+                  <span class="led-label">POWER</span>
+                  <span class="led-state" id="led-power-text">GREEN</span>
+                </div>
+                <div class="led-unit">
+                  <span class="led led--off" id="led-log" aria-label="LOG LED"></span>
+                  <span class="led-label">LOG</span>
+                  <span class="led-state" id="led-log-text">OFF</span>
+                </div>
+                <div class="led-unit">
+                  <span class="led led--green" id="led-cart" aria-label="CART LED"></span>
+                  <span class="led-label">CART</span>
+                  <span class="led-state" id="led-cart-text">GREEN</span>
+                </div>
+              </div>
+              <div class="bezel-connectors">
+                <div class="conn-chip" id="conn-usb">USB-A Cartridge: MOUNTED</div>
+                <div class="conn-chip" id="conn-db9">DB9 CAN 500kbps: LISTEN-ONLY</div>
+                <div class="conn-chip" id="conn-dc">19V DC Barrel: READY</div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn--primary" id="btn-start-session">Start Session</button>
+              <button type="button" class="btn btn--secondary" id="btn-start-block">Start Block</button>
+              <button type="button" class="btn btn--secondary" id="btn-end-block">End Block</button>
+              <button type="button" class="btn btn--danger" id="btn-instability">Instability</button>
+            </div>
+
+            <div class="action-row">
+              <button type="button" class="btn btn--accent" id="btn-demo-session">Try Demo Session</button>
+              <button type="button" class="btn btn--secondary" id="btn-golden-10">Load Golden 10-Cycle</button>
+              <label class="field-inline" for="failure-mode-select">
+                <span>Failure-Mode Simulator:</span>
+                <select id="failure-mode-select" class="select-input">
+                  <option value="normal">Normal (All Sensors Nominal)</option>
+                  <option value="mode_a">Mode A: Exo CAN Dropout</option>
+                  <option value="mode_b">Mode B: IMU / HR Dropout</option>
+                  <option value="mode_c">Mode C: Missing Cartridge</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="degradation-box" id="failure-status-box">
+              <strong>Operational Mode:</strong>
+              <span id="failure-status-text">Normal operation (100% stream completeness). CAN listen-only + USB cartridge ready.</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Glove-Friendly 0-10 Block Ratings</h2>
+              <span class="badge" id="ratings-summary-badge">Comfort 8 | Pain 2 | Fatigue 2</span>
+            </div>
+            <p class="helper-text">Tap 0-10 blocks below (44px+ targets) to update effort/comfort weighting in real time.</p>
+
+            <div class="rating-group">
+              <div class="rating-header">
+                <span>Comfort (0 low - 10 high)</span>
+                <strong id="val-comfort">8 / 10</strong>
+              </div>
+              <div class="tap-scale" id="scale-comfort" role="group" aria-label="Comfort 0 to 10 rating"></div>
+            </div>
+
+            <div class="rating-group">
+              <div class="rating-header">
+                <span>Pain (0 none - 10 severe)</span>
+                <strong id="val-pain">2 / 10</strong>
+              </div>
+              <div class="tap-scale" id="scale-pain" role="group" aria-label="Pain 0 to 10 rating"></div>
+            </div>
+
+            <div class="rating-group">
+              <div class="rating-header">
+                <span>Fatigue (0 rested - 10 exhausted)</span>
+                <strong id="val-fatigue">2 / 10</strong>
+              </div>
+              <div class="tap-scale" id="scale-fatigue" role="group" aria-label="Fatigue 0 to 10 rating"></div>
+            </div>
+
+            <div class="kpi-grid" id="panel-kpi-grid">
+              <div class="kpi-tile">
+                <span class="kpi-label">Mean p(x)</span>
+                <strong class="kpi-value" id="kpi-mean-p">--</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">A_0.50 (Floor)</span>
+                <strong class="kpi-value" id="kpi-a05">--</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">A_0.70 (Green)</span>
+                <strong class="kpi-value" id="kpi-a07">--</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">A_0.85 (Peak)</span>
+                <strong class="kpi-value" id="kpi-a085">--</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">K_uniform</span>
+                <strong class="kpi-value" id="kpi-k-uni">--</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">K_early@0.70</span>
+                <strong class="kpi-value" id="kpi-k-early">--</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">K_late@0.85</span>
+                <strong class="kpi-value" id="kpi-k-late">--</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Dataset</span>
+                <strong class="kpi-value" id="kpi-dataset-mode">Demo 300s</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Recent Event Log &amp; Cycle Trace</h2>
+            <span class="badge" id="event-count-badge">0 events</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time / Cycle</th>
+                  <th>Event</th>
+                  <th>p(x)</th>
+                  <th>A_0.7,w</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="event-log-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 2: REHAB BLACK BOX FDR REWIND -->
+      <section id="tab-panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2" hidden>
+        <div class="card">
+          <div class="card-header">
+            <h2>Rehab Black Box FDR Rewind (5-Minute Circular Buffer)</h2>
+            <span class="badge" id="fdr-time-badge">t = 0 s / 300 s</span>
+          </div>
+
+          <div class="scrubber-bar">
+            <button type="button" class="btn btn--primary" id="fdr-play-btn">Play Rewind</button>
+            <button type="button" class="btn btn--secondary" id="fdr-reset-btn">Reset t=0</button>
+            <label class="scrubber-label" for="fdr-scrubber">Timeline (0..300 s)</label>
+            <input type="range" id="fdr-scrubber" class="range-slider" min="0" max="300" step="2" value="0">
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="fdr-canvas" width="960" height="320" aria-label="Black Box FDR p(x) and A_tau timeline chart"></canvas>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">Autonomy p(x)</span>
+              <strong class="kpi-value" id="fdr-p">--</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Rolling A_0.5,w</span>
+              <strong class="kpi-value" id="fdr-a05">--</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Rolling A_0.7,w</span>
+              <strong class="kpi-value" id="fdr-a07">--</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Speed</span>
+              <strong class="kpi-value" id="fdr-speed">--</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Assist Torque</span>
+              <strong class="kpi-value" id="fdr-torque">--</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Knee ROM</span>
+              <strong class="kpi-value" id="fdr-rom">--</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Gait Phase</span>
+              <strong class="kpi-value" id="fdr-phase">--</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Heart Rate</span>
+              <strong class="kpi-value" id="fdr-hr">--</strong>
+            </div>
+          </div>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Clickable Instability Pins &amp; Root-Cause Summary</h2>
+            <span class="badge" id="fdr-pins-count">0 pins</span>
+          </div>
+          <div id="fdr-pins-list" class="pins-list"></div>
+          <div class="degradation-box" id="fdr-root-cause-box">
+            <strong>Selected Marker Summary:</strong>
+            <span id="fdr-root-cause-text">Scrub or select a pin above to inspect kinematic root-cause telemetry.</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: THERAPY ARCADE (GREEN TIME BAR & SESSION BADGES) -->
+      <section id="tab-panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3" hidden>
+        <div class="panel-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2>Therapy Arcade: Live Green-Time Gauge (A_0.7,w)</h2>
+              <span class="badge" id="arcade-zone-badge">ZONE</span>
+            </div>
+            <div class="arcade-hero">
+              <div class="weather-glyph" id="arcade-weather-icon" aria-hidden="true">SUN</div>
+              <div>
+                <div class="arcade-score-big" id="arcade-a07-pct">--%</div>
+                <p class="helper-text" id="arcade-zone-label">Steady High-Autonomy Zone (&gt;= 70% above tau=0.70)</p>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="arcade-gauge-canvas" width="640" height="110" aria-label="Horizontal Green Time A_0.7,w gauge"></canvas>
+            </div>
+            <div class="zone-legend">
+              <span class="legend-chip legend-chip--red">Cloudy / Red (&lt; 0.40)</span>
+              <span class="legend-chip legend-chip--amber">Partly Sunny / Amber (0.40 - 0.69)</span>
+              <span class="legend-chip legend-chip--green">Sun / Emerald (&gt;= 0.70)</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Plain-Language Session Summary</h2>
+              <span class="badge" id="arcade-session-badge">S_DEMO</span>
+            </div>
+            <p class="summary-prose" id="arcade-plain-summary">Loading session metrics...</p>
+            <div class="kpi-grid">
+              <div class="kpi-tile">
+                <span class="kpi-label">K_uniform</span>
+                <strong class="kpi-value" id="arcade-k-uni">--</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">K_early@0.70</span>
+                <strong class="kpi-value" id="arcade-k-early">--</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">K_late@0.85</span>
+                <strong class="kpi-value" id="arcade-k-late">--</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="kpi-label">Instability Alerts</span>
+                <strong class="kpi-value" id="arcade-alerts">--</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Session Personal-Best Badges</h2>
+            <span class="badge">Motivational Non-Clinical Feedback</span>
+          </div>
+          <div class="badge-grid" id="arcade-badges-grid"></div>
+        </article>
+      </section>
+
+      <!-- TAB 4: UNIVERSAL DOCK (ASSISTED VS UNASSISTED TRANSFER) -->
+      <section id="tab-panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4" hidden>
+        <div class="panel-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2>Sit-to-Stand Scorer (Non-Exo)</h2>
+              <span class="badge" id="sts-score-badge">p = --</span>
+            </div>
+            <p class="helper-text">Weights: Symmetry 0.25, Smoothness 0.20, ROM(/90deg) 0.20, Stability 0.20, Comfort 0.15</p>
+            <div class="form-grid" id="sts-form">
+              <label class="field">
+                <span>Symmetry (0..1)</span>
+                <input type="number" id="sts-symmetry" class="text-input" min="0" max="1" step="0.01" value="0.84">
+              </label>
+              <label class="field">
+                <span>Smoothness (0..1)</span>
+                <input type="number" id="sts-smoothness" class="text-input" min="0" max="1" step="0.01" value="0.80">
+              </label>
+              <label class="field">
+                <span>Knee/Hip ROM (deg, ref 90)</span>
+                <input type="number" id="sts-rom" class="text-input" min="0" max="120" step="1" value="78">
+              </label>
+              <label class="field">
+                <span>Stability (0..1)</span>
+                <input type="number" id="sts-stability" class="text-input" min="0" max="1" step="0.01" value="0.86">
+              </label>
+              <label class="field">
+                <span>Pain (0..10)</span>
+                <input type="number" id="sts-pain" class="text-input" min="0" max="10" step="0.5" value="1.5">
+              </label>
+              <label class="field">
+                <span>Fatigue (0..10)</span>
+                <input type="number" id="sts-fatigue" class="text-input" min="0" max="10" step="0.5" value="2.0">
+              </label>
+            </div>
+            <div class="component-bars" id="sts-components"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Unassisted Gait Scorer (Non-Exo)</h2>
+              <span class="badge" id="ug-score-badge">p = --</span>
+            </div>
+            <p class="helper-text">Weights: Symmetry 0.25, Smoothness 0.20, ROM(/60deg) 0.25, Effort Stability 0.15, Comfort 0.15</p>
+            <div class="form-grid" id="ug-form">
+              <label class="field">
+                <span>Symmetry (0..1)</span>
+                <input type="number" id="ug-symmetry" class="text-input" min="0" max="1" step="0.01" value="0.82">
+              </label>
+              <label class="field">
+                <span>Smoothness (0..1)</span>
+                <input type="number" id="ug-smoothness" class="text-input" min="0" max="1" step="0.01" value="0.79">
+              </label>
+              <label class="field">
+                <span>Knee ROM (deg, ref 60)</span>
+                <input type="number" id="ug-rom" class="text-input" min="0" max="80" step="1" value="51">
+              </label>
+              <label class="field">
+                <span>Effort Stability (0..1)</span>
+                <input type="number" id="ug-effort" class="text-input" min="0" max="1" step="0.01" value="0.84">
+              </label>
+              <label class="field">
+                <span>Pain (0..10)</span>
+                <input type="number" id="ug-pain" class="text-input" min="0" max="10" step="0.5" value="1.5">
+              </label>
+              <label class="field">
+                <span>Fatigue (0..10)</span>
+                <input type="number" id="ug-fatigue" class="text-input" min="0" max="10" step="0.5" value="2.5">
+              </label>
+            </div>
+            <div class="component-bars" id="ug-components"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Assisted vs. Unassisted Transfer Trajectory &amp; Delta</h2>
+            <span class="badge" id="transfer-retention-badge">Retention --%</span>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-tile">
+              <span class="kpi-label">Active Assisted p(x)</span>
+              <strong class="kpi-value" id="dock-assisted-score">--</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Unassisted Gait p(x)</span>
+              <strong class="kpi-value" id="dock-unassisted-score">--</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Transfer Delta (Ass - Unass)</span>
+              <strong class="kpi-value" id="dock-transfer-delta">--</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="kpi-label">Retention Ratio</span>
+              <strong class="kpi-value" id="dock-retention-ratio">--</strong>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="dock-trajectory-canvas" width="960" height="280" aria-label="Assisted vs Unassisted multi-session trajectory"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 5: REV A CAD BLUEPRINT, BOM & CAN/UDP PACKET DECODER -->
+      <section id="tab-panel-5" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-5" hidden>
+        <article class="card">
+          <div class="card-header">
+            <h2>Rev A Parametric Enclosure Blueprint (200 x 150 x 60 mm)</h2>
+            <div class="action-row action-row--tight">
+              <button type="button" class="btn btn--primary" id="btn-download-scad">Download am1_enclosure.scad</button>
+              <button type="button" class="btn btn--secondary" id="btn-download-bom">Download REV_A_BOM.csv</button>
+            </div>
+          </div>
+
+          <div class="svg-blueprint-wrap">
+            <svg class="cad-svg" viewBox="0 0 920 500" role="img" aria-label="AM-1 Rev A Orthographic CAD Blueprint 200x150x60mm">
+              <!-- Top Internal Layout (200 x 150 mm scaled x2 at origin 30,40) -->
+              <g>
+                <text x="30" y="26" class="svg-title">TOP INTERNAL LAYOUT (200 x 150 mm, 3.0 mm Wall)</text>
+                <rect x="30" y="40" width="400" height="300" rx="4" class="svg-shell" />
+                <rect x="36" y="46" width="388" height="288" class="svg-inner" />
+                <!-- Corner M3 Bosses (9,9), (191,9), (9,141), (191,141) -->
+                <circle cx="48" cy="58" r="9" class="svg-boss" />
+                <circle cx="412" cy="58" r="9" class="svg-boss" />
+                <circle cx="48" cy="322" r="9" class="svg-boss" />
+                <circle cx="412" cy="322" r="9" class="svg-boss" />
+                <!-- Cart-Mount Floor Slots at (45,45) and (155,45) -->
+                <rect x="100" y="244" width="40" height="12" class="svg-slot" />
+                <rect x="320" y="244" width="40" height="12" class="svg-slot" />
+                <text x="120" y="272" class="svg-caption">Slot (45,45)</text>
+                <text x="340" y="272" class="svg-caption">Slot (155,45)</text>
+                <!-- RPi 4B Rotated 90 deg: X in [43,99], Y in [59,144] -> SVG y flips: y_svg = 340 - 2*y_mm -->
+                <rect x="116" y="52" width="112" height="170" rx="3" class="svg-rpi" />
+                <text x="172" y="128" class="svg-label">RPi 4B 4GB</text>
+                <text x="172" y="144" class="svg-caption">(Rotated 90 deg)</text>
+                <!-- Waveshare CAN HAT: X in [43,99], Y in [59,124] -->
+                <rect x="116" y="92" width="112" height="130" rx="2" class="svg-hat" />
+                <text x="172" y="176" class="svg-caption">Waveshare CAN HAT</text>
+                <!-- Rear RJ45 Cutout at X=88.5, Y=147..150 -->
+                <rect x="190" y="38" width="34" height="8" class="svg-cutout" />
+                <text x="207" y="34" class="svg-caption">RJ45 Rear (X=88.5)</text>
+                <!-- Murata Buck X in [125,160], Y in [85,107] -->
+                <rect x="280" y="126" width="70" height="44" rx="2" class="svg-buck" />
+                <text x="315" y="152" class="svg-caption">Murata Buck</text>
+              </g>
+
+              <!-- Front Panel Elevation (200 x 60 mm scaled x2 at origin 480,40) -->
+              <g>
+                <text x="480" y="26" class="svg-title">FRONT PANEL ELEVATION (Y=0..3 mm, Z=28 mm)</text>
+                <rect x="480" y="40" width="400" height="120" rx="3" class="svg-shell" />
+                <line x1="480" y1="46" x2="880" y2="46" class="svg-seam" />
+                <!-- 16mm Power Pushbutton X=28 -->
+                <circle cx="536" cy="104" r="16" class="svg-cutout" />
+                <text x="536" y="142" class="svg-caption">PWR</text>
+                <!-- 3x 5mm LEDs X=52, 64, 76 -->
+                <circle cx="584" cy="104" r="5.2" class="svg-led-g" />
+                <circle cx="608" cy="104" r="5.2" class="svg-led-a" />
+                <circle cx="632" cy="104" r="5.2" class="svg-led-g" />
+                <text x="608" y="142" class="svg-caption">PWR/LOG/CART</text>
+                <!-- USB-A Cartridge X=104 (15.5x8) -->
+                <rect x="672.5" y="96" width="31" height="16" class="svg-cutout" />
+                <text x="688" y="142" class="svg-caption">USB-A</text>
+                <!-- DB9 Female CAN X=140 (31x12.5) -->
+                <rect x="729" y="91.5" width="62" height="25" rx="4" class="svg-cutout" />
+                <text x="760" y="142" class="svg-caption">DB9 CAN</text>
+                <!-- DC Barrel Jack X=174 (dia 12.2) -->
+                <circle cx="828" cy="104" r="12.2" class="svg-cutout" />
+                <text x="828" y="142" class="svg-caption">19V DC</text>
+              </g>
+
+              <!-- Side Profile (150 x 60 mm scaled x2 at origin 480,215) -->
+              <g>
+                <text x="480" y="200" class="svg-title">SIDE PROFILE (150 x 60 mm, Lid Lip Z=54..57)</text>
+                <rect x="480" y="215" width="300" height="120" rx="3" class="svg-shell" />
+                <line x1="480" y1="221" x2="780" y2="221" class="svg-seam" />
+                <rect x="520" y="295" width="170" height="24" class="svg-rpi" />
+                <rect x="560" y="265" width="130" height="22" class="svg-hat" />
+                <text x="625" y="255" class="svg-caption">Headroom &gt;= 15 mm to lid lip</text>
+              </g>
+
+              <!-- DB9 CiA 303-1 Pinout Diagram -->
+              <g>
+                <text x="30" y="385" class="svg-title">DB9 FEMALE CiA 303-1 PINOUT (RECEIVE-ONLY 500 kbps)</text>
+                <rect x="30" y="400" width="400" height="80" rx="6" class="svg-inner" />
+                <text x="50" y="428" class="svg-label-left">Pin 2: CAN_L (Dominant Low)</text>
+                <text x="50" y="450" class="svg-label-left">Pin 7: CAN_H (Dominant High)</text>
+                <text x="50" y="472" class="svg-label-left">Pin 3: CAN_GND (Signal Ground, 120 Ohm Switchable)</text>
+                <text x="480" y="428" class="svg-label-left">Body Envelope: 200.0 x 150.0 x 60.0 mm (Z=0..57 Body, Z=57..60 Lid)</text>
+                <text x="480" y="450" class="svg-label-left">Cart Slots: (45, 45) &amp; (155, 45), 20.0 x 6.0 mm (11 mm clear of RPi)</text>
+                <text x="480" y="472" class="svg-label-left">Murata Buck Clearance: &gt;= 26 mm from RPi, &gt;= 20 mm from Front Wall</text>
+              </g>
+            </svg>
+          </div>
+        </article>
+
+        <div class="panel-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2>CAN 2.0A Binary Frame Decoder (0x100..0x1FF)</h2>
+              <span class="badge">Section 7.1 (16B or ID+8B)</span>
+            </div>
+            <p class="helper-text">Paste a 16-byte Am1CanFrameRecord (32 hex chars) or "0x100 &lt;data bytes&gt;".</p>
+            <div class="action-row">
+              <button type="button" class="btn btn--secondary" data-can-sample="can_16b_0x100">Sample 0x100 (16B)</button>
+              <button type="button" class="btn btn--secondary" data-can-sample="can_16b_0x101">Sample 0x101 (16B)</button>
+              <button type="button" class="btn btn--secondary" data-can-sample="can_id_0x102">Sample 0x102 (ID+8B)</button>
+              <button type="button" class="btn btn--secondary" data-can-sample="can_id_0x1ff_fault">Sample 0x1FF Fault</button>
+            </div>
+            <label class="field" for="can-hex-input">
+              <span>CAN Frame Hex</span>
+              <input type="text" id="can-hex-input" class="text-input mono-input" placeholder="e.g. E204000000010400D912F22B00000000">
+            </label>
+            <div class="action-row">
+              <button type="button" class="btn btn--primary" id="btn-decode-can">Decode CAN Frame</button>
+            </div>
+            <pre class="code-output" id="can-decode-output">Ready to decode CAN 2.0A frames (0x100, 0x101, 0x102, 0x103, 0x10F, 0x1FF).</pre>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Arm Robot UDP Binary Packet Decoder (Port 45000)</h2>
+              <span class="badge">Section 7.2 (48B / 32B)</span>
+            </div>
+            <p class="helper-text">Paste a 48-byte RobotStreamPacket (type=0) or 32-byte RobotEventPacket (type=1) in hex.</p>
+            <div class="action-row">
+              <button type="button" class="btn btn--secondary" data-udp-sample="udp_48b_stream">Sample 48B Stream</button>
+              <button type="button" class="btn btn--secondary" data-udp-sample="udp_32b_event">Sample 32B Event</button>
+            </div>
+            <label class="field" for="udp-hex-input">
+              <span>UDP Packet Hex</span>
+              <input type="text" id="udp-hex-input" class="text-input mono-input" placeholder="Paste 64 or 96 hex characters...">
+            </label>
+            <div class="action-row">
+              <button type="button" class="btn btn--primary" id="btn-decode-udp">Decode UDP Packet</button>
+            </div>
+            <pre class="code-output" id="udp-decode-output">Ready to decode RobotStreamPacket (48B) and RobotEventPacket (32B).</pre>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>Rev A Bill of Materials (BOM Summary)</h2>
+            <span class="badge" id="bom-total-badge">19 Line Items</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Subsystem</th>
+                  <th>Part Name</th>
+                  <th>Qty</th>
+                  <th>Ext USD</th>
+                  <th>Interface / Pinout</th>
+                </tr>
+              </thead>
+              <tbody id="bom-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Zoe Swellmark AM-1 Autonomy Monitor Studio | 100% Zero-CDN Offline Compatible | Non-Clinical Research Prototype</span>
+      <span>9-Sister Honeycomb Routing: Lead Tosi | Support Zoe &amp; Tetra | Verifier Mono</span>
+    </footer>
+  </div>
+
+  <script src="am1_engine.js"></script>
+  <script src="presets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
