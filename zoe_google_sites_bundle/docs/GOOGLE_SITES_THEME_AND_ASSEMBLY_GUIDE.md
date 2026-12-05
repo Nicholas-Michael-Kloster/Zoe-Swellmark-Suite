@@ -1,7 +1,7 @@
-# Google Sites Custom Theme & 17-Page Assembly Guide
+# Google Sites Custom Theme & 18-Page Assembly Guide
 
 **Target Site:** `https://www.nuclide-research.com` (`NuClide Research` | `Zoe (CRI) & Ablation + GEM`)
-**Bundle Contract:** `nuclide-google-sites-bundle/v1` (17 self-contained embed routes)
+**Bundle Contract:** `nuclide-google-sites-bundle/v1` (18 self-contained embed routes)
 **Reference Palette Modes:** Nocturnal Obsidian (primary dark) and Daylight Vellum (light parity)
 
 ---
@@ -10,12 +10,12 @@
 
 Before opening Google Sites (`https://sites.google.com`), confirm that the compiled bundle exists inside `/home/cowboy/teamwork_projects/zoe_google_sites_bundle/`:
 
-- `embeds/01_home.html` through `embeds/17_zoe_identity.html` (17 self-contained single-file embeds)
-- `manifest/google_sites_manifest.json` (17-page hierarchy, `custom_url_path` values, byte sizes, SHA-256 hashes, and live-URL fallbacks)
+- `embeds/01_home.html` through `embeds/18_unified_architecture.html` (18 self-contained single-file embeds)
+- `manifest/google_sites_manifest.json` (18-page hierarchy, `custom_url_path` values, byte sizes, SHA-256 hashes, and live-URL fallbacks)
 - `assets/zoe-gem-logo.png` (512x512 transparent PNG for Google Sites **Logo**)
 - `assets/favicon.png` (64x64 transparent PNG for Google Sites **Favicon**)
 - `paste_deck/` + `scripts/serve_paste_deck.py` (local 1-click browser paste deck on `127.0.0.1`)
-- `scripts/copy_embed.py` (terminal clipboard helper for routes `1..17`)
+- `scripts/copy_embed.py` (terminal clipboard helper for routes `1..18`)
 
 > Note: Google Sites Brand Images uploads require raster `.png`, `.jpg`, or `.gif` files rather than `.svg`. Use `assets/zoe-gem-logo.png` and `assets/favicon.png` when uploading to Google Sites.
 
@@ -57,7 +57,7 @@ Select **Custom colors** so the native Google Sites header, top navigation, anno
 | **Primary Accent (Ruby)** | `#BE123C` | `--zs-accent` | Active links, primary buttons, and announcement banner |
 | **Secondary Accent (Teal)** | `#0F766E` | `--zs-teal` | Technical kickers and secondary UI markers |
 
-> Note: Inside every embedded page, users can still switch between `Dark Nocturnal` and `Light Daylight Vellum` using the `#themeToggle` button in the embed footer. Keep the outer Google Sites shell on **Nocturnal Obsidian** so it aligns with the default initial theme across all 17 embeds.
+> Note: Inside every embedded page, users can still switch between `Dark Nocturnal` and `Light Daylight Vellum` using the `#themeToggle` button in the embed footer. Keep the outer Google Sites shell on **Nocturnal Obsidian** so it aligns with the default initial theme across all 18 embeds.
 
 ### 2.3 Native Google Fonts Equivalents
 
@@ -118,9 +118,9 @@ Direct Contacts: zoe@nuclide-research.com | ablation@nuclide-research.com
 
 ---
 
-## 4. Exact 17-Page Navigation Tree & Custom URL Paths
+## 4. Exact 18-Page Navigation Tree & Custom URL Paths
 
-Create pages in the **Pages** sidebar in the exact order below. Google Sites requires a clean top navigation bar with **7 top-level items** and **10 nested subpages** under `Autonomy Lab`.
+Create pages in the **Pages** sidebar in the exact order below. Google Sites requires a clean top navigation bar with **7 top-level items** and **11 nested subpages** under `Autonomy Lab`.
 
 ### 4.1 Top-Level Navigation (7 Pages)
 
@@ -134,18 +134,18 @@ Create pages in the **Pages** sidebar in the exact order below. Google Sites req
 | 06 | `Buy & Download` | `buy` | `https://www.nuclide-research.com/buy` | `embeds/06_buy.html` |
 | 07 | `Values` | `values` | `https://www.nuclide-research.com/values` | `embeds/07_values.html` |
 
-### 4.2 Nested Subpages Under `Autonomy Lab` (10 Pages)
+### 4.2 Nested Subpages Under `Autonomy Lab` (11 Pages)
 
-Create each of the 10 pages below via **Autonomy Lab -> three-dots menu -> Add subpage**.
+Create each of the 11 pages below via **Autonomy Lab -> three-dots menu -> Add subpage**.
 
 **Critical Google Sites URL Path Rule:**
-By default, nesting a subpage under `Autonomy Lab` creates `/autonomy-lab/<subpage>`. However, cross-page links inside the 17 embeds and `manifest/google_sites_manifest.json` route directly to top-level `/<slug>` paths (for example, `https://www.nuclide-research.com/tomography-arena`). To make every `/<slug>` route resolve cleanly while keeping the top navigation bar strictly at 7 items:
+By default, nesting a subpage under `Autonomy Lab` creates `/autonomy-lab/<subpage>`. However, cross-page links inside the 18 embeds and `manifest/google_sites_manifest.json` route directly to top-level `/<slug>` paths (for example, `https://www.nuclide-research.com/tomography-arena`). To make every `/<slug>` route resolve cleanly while keeping the top navigation bar strictly at 7 items:
 
-1. Create all 10 showcase pages at the **root** level (or edit each page's **Properties -> Advanced -> Custom path** to the exact `custom_url_path` shown below, then verify whether your Workspace/Google Sites version allows root-level custom paths on nested subpages).
-2. If your Google Sites editor enforces `/autonomy-lab/...` on nested pages, place the 10 pages at the **root** level with exact `custom_url_path` values (`tomography-arena`, `poetic-resonance`, ..., `zoe-identity`) and click **three-dots menu -> Hide from navigation** on each of the 10 showcase pages.
-   - All 10 routes remain directly reachable at `https://www.nuclide-research.com/<slug>` from links inside `Home`, `Zoe`, and `Autonomy Lab`.
+1. Create all 11 showcase pages at the **root** level (or edit each page's **Properties -> Advanced -> Custom path** to the exact `custom_url_path` shown below, then verify whether your Workspace/Google Sites version allows root-level custom paths on nested subpages).
+2. If your Google Sites editor enforces `/autonomy-lab/...` on nested pages, place the 11 pages at the **root** level with exact `custom_url_path` values (`tomography-arena`, `poetic-resonance`, ..., `unified-architecture`) and click **three-dots menu -> Hide from navigation** on each of the 11 showcase pages.
+   - All 11 routes remain directly reachable at `https://www.nuclide-research.com/<slug>` from links inside `Home`, `Zoe`, and `Autonomy Lab`.
    - The top navigation bar remains uncluttered with strictly the 7 primary items (`Home`, `Zoe`, `Slides`, `Autonomy Lab`, `Ablation + GEM`, `Buy & Download`, `Values`).
-   - If you prefer them visible in the `Autonomy Lab` dropdown menu *and* reachable at `/<slug>`, nest the 10 subpages under `Autonomy Lab` and add explicit redirects or keep `Autonomy Lab` links pointing to the configured paths. Using **root placement + Custom path + Hide from navigation** (or custom path override when permitted) guarantees exact 1:1 URL parity with `https://www.nuclide-research.com/<slug>` and `manifest/google_sites_manifest.json`.
+   - If you prefer them visible in the `Autonomy Lab` dropdown menu *and* reachable at `/<slug>`, nest the 11 subpages under `Autonomy Lab` and add explicit redirects or keep `Autonomy Lab` links pointing to the configured paths. Using **root placement + Custom path + Hide from navigation** (or custom path override when permitted) guarantees exact 1:1 URL parity with `https://www.nuclide-research.com/<slug>` and `manifest/google_sites_manifest.json`.
 
 | # | Page Title | Parent / Nav Placement | Exact `custom_url_path` | Resulting Route | Embed File |
 |---|---|---|---|---|---|
@@ -159,6 +159,7 @@ By default, nesting a subpage under `Autonomy Lab` creates `/autonomy-lab/<subpa
 | 15 | `GEM (1986)` | Under `Autonomy Lab` (or hidden root alias) | `gem1986` | `https://www.nuclide-research.com/gem1986` | `embeds/15_gem1986.html` |
 | 16 | `Blueprint` | Under `Autonomy Lab` (or hidden root alias) | `blueprint` | `https://www.nuclide-research.com/blueprint` | `embeds/16_blueprint.html` |
 | 17 | `Zoe Identity` | Under `Autonomy Lab` (or hidden root alias) | `zoe-identity` | `https://www.nuclide-research.com/zoe-identity` | `embeds/17_zoe_identity.html` |
+| 18 | `Unified Architecture` | Under `Autonomy Lab` (or hidden root alias) | `unified-architecture` | `https://www.nuclide-research.com/unified-architecture` | `embeds/18_unified_architecture.html` |
 
 To configure a page's `custom_url_path` in Google Sites:
 1. Hover over the page in the **Pages** sidebar -> click the **three-dots** (`...`) icon -> **Properties**.
@@ -170,7 +171,7 @@ To configure a page's `custom_url_path` in Google Sites:
 
 ## 5. Step-by-Step Full Page Embed Assembly Workflow
 
-Every one of the 17 pages uses Google Sites **Full page embed** mode so the compiled self-contained HTML fills the viewport cleanly without column gutters.
+Every one of the 18 pages uses Google Sites **Full page embed** mode so the compiled self-contained HTML fills the viewport cleanly without column gutters.
 
 ### 5.1 Option A: 1-Click Local Paste Deck (`paste_deck`)
 
@@ -180,7 +181,7 @@ Every one of the 17 pages uses Google Sites **Full page embed** mode so the comp
    /home/cowboy/security-tools/bin/python3 scripts/serve_paste_deck.py --port 8765
    ```
 2. Open `http://127.0.0.1:8765/` in your browser.
-3. Select a page (`01` through `17`) from the ordered list, inspect the live sandboxed preview in both Desktop (`1440px`) and Mobile (`390px`) modes, and click **Copy Embed HTML**.
+3. Select a page (`01` through `18`) from the ordered list, inspect the live sandboxed preview in both Desktop (`1440px`) and Mobile (`390px`) modes, and click **Copy Embed HTML**.
 4. Switch to your Google Sites editor tab on the matching page:
    - Click the `+` button at the bottom of the **Pages** panel -> **New full page embed** (or convert an existing page by clicking **Insert -> Embed -> Embed code** and stretching full-width).
    - Select the **Embed code** tab.
@@ -188,25 +189,25 @@ Every one of the 17 pages uses Google Sites **Full page embed** mode so the comp
 
 ### 5.2 Option B: Terminal Clipboard CLI (`scripts/copy_embed.py`)
 
-If you prefer copying directly from the terminal as you step through pages `1` to `17`:
+If you prefer copying directly from the terminal as you step through pages `1` to `18`:
 
 ```bash
 cd /home/cowboy/teamwork_projects/zoe_google_sites_bundle
 /home/cowboy/security-tools/bin/python3 scripts/copy_embed.py 1
 ```
 
-Replace `1` with `2` .. `17` (or a slug such as `tomography-arena`) for each page, then paste into Google Sites **Full page embed -> Embed code**. Use `--stdout` to print raw HTML to stdout or `--url` to copy the live fallback URL instead.
+Replace `1` with `2` .. `18` (or a slug such as `tomography-arena` or `unified-architecture`) for each page, then paste into Google Sites **Full page embed -> Embed code**. Use `--stdout` to print raw HTML to stdout or `--url` to copy the live fallback URL instead.
 
 ### 5.3 Live-URL Embed Fallback for Oversized Routes
 
-Google Sites imposes an internal size limit on inline **Embed code** payloads in some Workspace/consumer tiers. Routes `08_tomography_arena` (~1.08 MB source) and `10_gam1_biomechanics` (~2.05 MB source) are substantially larger than the other 15 routes.
+Google Sites imposes an internal size limit on inline **Embed code** payloads in some Workspace/consumer tiers. Routes `08_tomography_arena` (~1.08 MB source) and `10_gam1_biomechanics` (~2.05 MB source) are substantially larger than the other 16 routes.
 
 If Google Sites rejects or truncates the pasted inline **Embed code** for any large route:
 
 1. In the **Full page embed** dialog, switch from **Embed code** to **By URL**.
 2. Copy the route's `live_url_embed_fallback` URL (via **Copy Live Full-Page Embed URL** in `paste_deck` or `copy_embed.py --url <index>`):
    - Route `01_home`: `https://nuclide-research.com/`
-   - Routes `02..17`: `https://nuclide-research.com/<route_slug>/` (for example, `https://nuclide-research.com/tomography-arena/` and `https://nuclide-research.com/gam1-biomechanics/`)
+   - Routes `02..18`: `https://nuclide-research.com/<route_slug>/` (for example, `https://nuclide-research.com/tomography-arena/` and `https://nuclide-research.com/gam1-biomechanics/`)
 3. Select **Whole page** preview and click **Insert**.
 4. Note: Before performing the final DNS cutover in `docs/SQUARESPACE_TO_GOOGLE_SITES_CUTOVER.md`, confirm whether your fallback URL target remains hosted on a separate origin (such as the apex `nuclide-research.com` GitHub Pages host or a dedicated static asset mirror) if `www.nuclide-research.com` is pointed to Google Sites, so the **By URL** embed never creates a self-embedding loop.
 
@@ -217,7 +218,7 @@ If Google Sites rejects or truncates the pasted inline **Embed code** for any la
 Before starting DNS cutover, verify every item in Google Sites **Preview** (`Ctrl+Shift+P` / eye icon):
 
 - [ ] Top navigation displays strictly the 7 primary items in order: `Home`, `Zoe`, `Slides`, `Autonomy Lab`, `Ablation + GEM`, `Buy & Download`, `Values`.
-- [ ] All 17 routes open cleanly with zero blank screens, zero double scrollbars, and zero horizontal overflow at both Desktop (`1440px`) and Mobile (`390px`) preview widths.
+- [ ] All 18 routes open cleanly with zero blank screens, zero double scrollbars, and zero horizontal overflow at both Desktop (`1440px`) and Mobile (`390px`) preview widths.
 - [ ] Branding logo (`assets/zoe-gem-logo.png`) and favicon (`assets/favicon.png`) appear in the header and browser tab.
 - [ ] Announcement banner links cleanly to `Buy & Download` (`https://www.nuclide-research.com/buy`).
 - [ ] Theme toggle (`#themeToggle`) switches cleanly between `Nocturnal` and `Vellum` inside every embedded page.

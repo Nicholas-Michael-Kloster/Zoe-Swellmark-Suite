@@ -170,7 +170,7 @@
     }
 
     if (els.summaryCount) {
-      els.summaryCount.textContent = String(total) + " / 17";
+      els.summaryCount.textContent = String(total) + " / 18";
     }
     if (els.summaryNav) {
       els.summaryNav.textContent = String(topCount) + " Top + " + String(subCount) + " Lab";
@@ -478,7 +478,7 @@
         var detail = err && err.message ? err.message : String(err);
         showManifestError(
           "Unable to load ../manifest/google_sites_manifest.json (" + detail +
-          "). Run scripts/build_google_sites_bundle.py to compile all 17 embeds and regenerate the manifest."
+          "). Run scripts/build_google_sites_bundle.py to compile all 18 embeds and regenerate the manifest."
         );
       });
   }

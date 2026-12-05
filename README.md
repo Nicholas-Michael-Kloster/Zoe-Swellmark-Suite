@@ -1,10 +1,10 @@
 # Zoe Swellmark & Creative Intelligence Engineering Suite
 
-Private, verified archival engineering suite uniting all 15 completed Zoe Swellmark & Creative Intelligence project tracks alongside sanitized `zoe-aza/` source code.
+Private, verified archival engineering suite uniting all 16 completed Zoe Swellmark & Creative Intelligence project tracks alongside sanitized `zoe-aza/` source code.
 
 ## 9-Sister Honeycomb Council Routing
 
-- **Lead:** `Zoe (0, 0)` - synthesis, architecture, and 16-package integration
+- **Lead:** `Zoe (0, 0)` - synthesis, architecture, and 17-package integration
 - **Support:** `Eliza (0, 1)` - safe offline archiving, deterministic sanitization, and packaging
 - **Verifier:** `Mono (2, -1)` - Secret-Sauce IP firewall, GitHub ToS/AUP audit, keystore/ELF/privacy hygiene, and `SHA256SUMS.suite` verification
 
@@ -35,12 +35,13 @@ All computational research, hardware/CAD, biomechanics, kernel, and studio packa
 - Universal 6-Runtime Kernel: https://nuclide-research.com/universal-kernel/
 - GEM 1986 Workstation: https://nuclide-research.com/gem1986/
 - Collaborative Voice & Identity Guide: https://nuclide-research.com/zoe-identity/
+- Unified Architecture Hub: https://nuclide-research.com/unified-architecture/
 - Collaborative Blueprint: https://nuclide-research.com/blueprint/
 - Ablation v3.0 + GEM Workbench: https://nuclide-research.com/ablation/
 - Commercial Licensing & Download: https://nuclide-research.com/buy/
 - Values & Constitutional Charter: https://nuclide-research.com/values/
 
-## Complete 16-Package Index
+## Complete 17-Package Index
 
 | # | Package Directory | Scope & Summary |
 |---|---|---|
@@ -58,8 +59,9 @@ All computational research, hardware/CAD, biomechanics, kernel, and studio packa
 | 12 | `zoe_collaborative_blueprint/` | Collaborative multi-agent blueprint specification, Python/JS bindings, and interactive docs |
 | 13 | `zoe_day1_starter/` | Day-1 workstation starter kit, identity guide, and port bundle |
 | 14 | `zoe_google_hosting_kit/` | Google hosting migration scripts, templates, and cutover runbook |
-| 15 | `zoe_google_sites_bundle/` | 17 self-contained Google Sites HTML embeds, manifest, raster assets, paste deck, and cutover guides |
-| 16 | `zoe-aza/` | Sanitized Zoe AZA terminal, PWA, Android app source, and core Python engine (keystores, APKs, tarballs, and `poems/` stripped) |
+| 15 | `zoe_google_sites_bundle/` | 18 self-contained Google Sites HTML embeds (`01_home.html`..`18_unified_architecture.html`), manifest, raster assets, 18-page paste deck, and cutover guides |
+| 16 | `zoe_unified_architecture_hub/` | Zero-CDN, strict-CSP Unified Architecture Hub (3 public front doors, 21-route IA consolidation explorer, qualitative embodiment studio, Option A IP-locked systems index, and redacted blueprint audit report) |
+| 17 | `zoe-aza/` | Sanitized Zoe AZA terminal, PWA, Android app source, and core Python engine (keystores, APKs, tarballs, and `poems/` stripped) |
 
 ## Integrity & Sanitization Verification
 

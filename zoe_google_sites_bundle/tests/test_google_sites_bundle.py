@@ -26,7 +26,7 @@ from playwright.sync_api import Browser, sync_playwright
 
 BUNDLE_ROOT = Path(__file__).resolve().parent.parent
 SOURCE_REPO = Path("/media/cowboy/research/nuclide-research.com")
-SOURCE_COMMIT = "1b26638ba044670b8625a4a55213a9efead6a07c"
+SOURCE_COMMIT = "6f7669c39d49a3c4fb9a681261af77efe4a8b444"
 BASE_URL = "https://www.nuclide-research.com"
 CHROME_PATH = "/usr/bin/google-chrome"
 CHROME_ARGS = ["--no-sandbox", "--disable-dev-shm-usage"]
@@ -141,6 +141,11 @@ EXPECTED_ROUTES: tuple[ExpectedRoute, ...] = (
         f"{BASE_URL}/zoe-identity", "Autonomy Lab", "embeds/17_zoe_identity.html",
         "https://nuclide-research.com/zoe-identity/",
     ),
+    ExpectedRoute(
+        18, "18_unified_architecture", "unified-architecture", "Unified Architecture", "unified-architecture",
+        f"{BASE_URL}/unified-architecture", "Autonomy Lab", "embeds/18_unified_architecture.html",
+        "https://nuclide-research.com/unified-architecture/",
+    ),
 )
 
 TOP_NAV_ORDER = [
@@ -190,6 +195,7 @@ SHOWCASE_SLUGS = {
     "15_gem1986",
     "16_blueprint",
     "17_zoe_identity",
+    "18_unified_architecture",
 }
 
 WAVE2_3_SLUGS = {
@@ -203,6 +209,7 @@ WAVE2_3_SLUGS = {
     "15_gem1986",
     "16_blueprint",
     "17_zoe_identity",
+    "18_unified_architecture",
 }
 
 
@@ -388,12 +395,12 @@ def test_manifest_schema_hierarchy_and_hashes() -> None:
     assert manifest["top_nav_order"] == TOP_NAV_ORDER
 
     pages = manifest["pages"]
-    assert isinstance(pages, list) and len(pages) == 17
+    assert isinstance(pages, list) and len(pages) == 18
 
     top_level = [p for p in pages if p["parent_page"] is None]
     nested = [p for p in pages if p["parent_page"] == "Autonomy Lab"]
     assert len(top_level) == 7, f"Expected 7 top-level pages, got {len(top_level)}"
-    assert len(nested) == 10, f"Expected 10 nested Autonomy Lab pages, got {len(nested)}"
+    assert len(nested) == 11, f"Expected 11 nested Autonomy Lab pages, got {len(nested)}"
 
     for exp, actual in zip(EXPECTED_ROUTES, pages):
         assert actual["index"] == exp.index
@@ -468,6 +475,25 @@ def test_copy_embed_cli_smoke() -> None:
     )
     assert p_url.returncode == 0, p_url.stderr
     assert p_url.stdout.strip() == "https://nuclide-research.com/buy/"
+
+    p_ua = subprocess.run(
+        [sys.executable, str(script), "18", "--stdout"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert p_ua.returncode == 0, p_ua.stderr
+    expected_ua = (BUNDLE_ROOT / "embeds" / "18_unified_architecture.html").read_text(encoding="utf-8")
+    assert p_ua.stdout == expected_ua
+
+    p_ua_url = subprocess.run(
+        [sys.executable, str(script), "unified-architecture", "--url", "--stdout"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert p_ua_url.returncode == 0, p_ua_url.stderr
+    assert p_ua_url.stdout.strip() == "https://nuclide-research.com/unified-architecture/"
 
     p_bad = subprocess.run(
         [sys.executable, str(script), "999", "--stdout"],
@@ -596,7 +622,7 @@ def test_docs_and_paste_deck_hygiene() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 3. Playwright Sandboxed Iframe QA (All 17 Embeds x 2 Viewports = 34 checks)
+# 3. Playwright Sandboxed Iframe QA (All 18 Embeds x 2 Viewports = 36 checks)
 # ---------------------------------------------------------------------------
 
 

@@ -3509,9 +3509,9 @@ html body.ns-split-ready, body[class].ns-split-ready {
             <span class="badge badge-accent">Interactive Showcases &amp; Parity Benchmarks</span>
             <h2 id="wave2-showcase-title">Interactive Labs &amp; Autonomy Ecosystem Showcase</h2>
             <p class="prose-body">
-              Explore ten standalone interactive research workbenches covering normalized evaluation profiles,
+              Explore eleven standalone interactive research workbenches covering normalized evaluation profiles,
               bandpass poetic resonance, biomechanics, physical vessel studio, C64 VM, 6-runtime 0-ULP lockstep,
-              DRI GEM (1986), collaborative blueprint, and cross-language C++/C99/Rust edge parity below <code>&lt; 1e-12</code>.
+              DRI GEM (1986), collaborative blueprint, unified architecture hub, and cross-language C++/C99/Rust edge parity below <code>&lt; 1e-12</code>.
             </p>
           </div>
           <div class="al-showcase-cta">
@@ -3657,6 +3657,20 @@ html body.ns-split-ready, body[class].ns-split-ready {
             </p>
             <div class="al-showcase-actions">
               <a class="zs-btn zs-btn-ghost" href="https://www.nuclide-research.com/zoe-identity" target="_top" rel="noopener noreferrer">Open Zoe Identity Guide &rarr;</a>
+            </div>
+          </article>
+
+          <article class="subpanel al-showcase-card">
+            <div class="al-showcase-card-top">
+              <span class="badge badge-accent">21-Route IA + 5 Embodiments</span>
+              <span class="badge">Option A IP Lock</span>
+            </div>
+            <h3 class="card-heading">Unified Architecture Hub</h3>
+            <p class="prose-muted al-showcase-copy">
+              Three public front doors, 21-route consolidation explorer, qualitative five-embodiment studio, IP-locked anatomical hardware index, dual-host static architecture, and launch checklist.
+            </p>
+            <div class="al-showcase-actions">
+              <a class="zs-btn zs-btn-ghost" href="https://www.nuclide-research.com/unified-architecture" target="_top" rel="noopener noreferrer">Open Unified Architecture Hub &rarr;</a>
             </div>
           </article>
         </div>
@@ -4256,6 +4270,14 @@ html body.ns-split-ready, body[class].ns-split-ready {
       keywords: "zoe identity day1 day one concentric circles verification ctest 10/10"
     },
     {
+      slug: "unified-architecture",
+      title: "Unified Architecture Hub",
+      sub: "3 public front doors, 21-route IA consolidation explorer, 5-embodiment qualitative studio & Option A IP-locked hardware index",
+      badge: "21-ROUTE IA",
+      href: "unified-architecture/index.html",
+      keywords: "unified architecture hub front doors 21 routes consolidation embodiments hardware mz-01 aza option a ip lock"
+    },
+    {
       slug: "values",
       title: "Values (No Deception) & Constitution",
       sub: "10 Constitutional Articles, Epistemic Firewall & 7 non-negotiable invariants",
@@ -4372,6 +4394,14 @@ html body.ns-split-ready, body[class].ns-split-ready {
       badge: "10/10 PYTEST",
       href: "zoe-identity/index.html",
       keywords: "zoe identity day1 day one concentric circles verification ctest 10/10"
+    },
+    {
+      slug: "unified-architecture",
+      title: "Unified Architecture Hub",
+      sub: "3 public front doors, 21-route IA consolidation explorer, 5-embodiment qualitative studio & Option A IP-locked hardware index",
+      badge: "21-ROUTE IA",
+      href: "unified-architecture/index.html",
+      keywords: "unified architecture hub front doors 21 routes consolidation embodiments hardware mz-01 aza option a ip lock"
     }
   ];
   var searchIndexLoaded = false;
@@ -4412,7 +4442,8 @@ html body.ns-split-ready, body[class].ns-split-ready {
       "universal-kernel",
       "gem1986",
       "blueprint",
-      "zoe-identity"
+      "zoe-identity",
+      "unified-architecture"
     ];
     for (var j = 0; j < autonomyShowcaseSlugs.length; j += 1) {
       if (path.indexOf("/" + autonomyShowcaseSlugs[j] + "/") !== -1) {
@@ -4740,7 +4771,7 @@ html body.ns-split-ready, body[class].ns-split-ready {
 
     function isZoeOrValuesHref(href) {
       var clean = cleanRouteHref(href);
-      return /^(zoe|values|slides|autonomy-lab|tomography-arena|poetic-resonance|gam1-biomechanics|edge-stack|am1-vessel|autonomy64|universal-kernel|gem1986|blueprint|zoe-identity)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
+      return /^(zoe|values|slides|autonomy-lab|tomography-arena|poetic-resonance|gam1-biomechanics|edge-stack|am1-vessel|autonomy64|universal-kernel|gem1986|blueprint|zoe-identity|unified-architecture)\//.test(clean) || clean === "index.html" || /^index\.html#/.test(clean);
     }
 
     function renderDirectory(filterText) {

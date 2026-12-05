@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Compile the 17-page NuClide Research static site into self-contained embeds.
+"""Compile the 18-page NuClide Research static site into self-contained embeds.
 
 Reads strictly read-only from the source repository (defaulting to git commit
-1b26638ba044670b8625a4a55213a9efead6a07c) and outputs:
-  - embeds/01_home.html .. embeds/17_zoe_identity.html
+6f7669c39d49a3c4fb9a681261af77efe4a8b444) and outputs:
+  - embeds/01_home.html .. embeds/18_unified_architecture.html
   - assets/{zoe-gem-logo.png,favicon.png,zoe-gem.svg,favicon.svg,zoe-avatar-256.png}
   - manifest/google_sites_manifest.json
 """
@@ -29,7 +29,7 @@ from PIL import Image
 
 DEFAULT_SOURCE = "/media/cowboy/research/nuclide-research.com"
 DEFAULT_OUT = "/home/cowboy/teamwork_projects/zoe_google_sites_bundle"
-DEFAULT_COMMIT = "1b26638ba044670b8625a4a55213a9efead6a07c"
+DEFAULT_COMMIT = "6f7669c39d49a3c4fb9a681261af77efe4a8b444"
 DEFAULT_BASE_URL = "https://www.nuclide-research.com"
 
 EMBED_CSP = (
@@ -223,6 +223,16 @@ ROUTES: List[Dict[str, Optional[str]]] = [
         "page_title": "Zoe Identity",
         "nav_label": "Zoe Identity",
         "custom_url_path": "zoe-identity",
+        "parent_page": "Autonomy Lab",
+    },
+    {
+        "index": 18,
+        "slug": "18_unified_architecture",
+        "route_slug": "unified-architecture",
+        "source_path": "unified-architecture/index.html",
+        "page_title": "Unified Architecture",
+        "nav_label": "Unified Architecture",
+        "custom_url_path": "unified-architecture",
         "parent_page": "Autonomy Lab",
     },
 ]
@@ -726,6 +736,76 @@ def rewrite_js_content(
     elif rel_js_path == "tomography-arena/app.js":
         js_text = js_text.replace('fetch("./data.json"', 'fetch("data.json"')
 
+    elif rel_js_path == "unified-architecture/app.js":
+        js_text = re.sub(
+            r'"(cta_href|buy_href)"\s*:\s*"([^"]+)"',
+            lambda m: f'"{m.group(1)}": ' + json.dumps(rewrite_route_href(m.group(2), "unified-architecture", base)[0]),
+            js_text,
+        )
+        js_text = js_text.replace('window.fetch("./data.json")', 'window.fetch("data.json")')
+
+        old_door_link = """      var link = el("a", "zs-btn zs-btn-ghost", door.cta_label);
+      link.href = door.cta_href;
+      foot.appendChild(link);"""
+        new_door_link = """      var link = el("a", "zs-btn zs-btn-ghost", door.cta_label);
+      link.href = door.cta_href;
+      if (link.href.indexOf("http") === 0) {
+        link.target = "_top";
+        link.rel = "noopener noreferrer";
+      }
+      foot.appendChild(link);"""
+        assert old_door_link in js_text, "Expected door cta link block not found in unified-architecture/app.js"
+        js_text = js_text.replace(old_door_link, new_door_link, 1)
+
+        old_route_link = """      var targetLink = el("a", "ua-table-link", row.consolidated_target);
+      targetLink.href = "../" + row.consolidated_target;
+      targetTd.appendChild(targetLink);"""
+        new_route_link = f"""      var targetLink = el("a", "ua-table-link", row.consolidated_target);
+      var rawTarget = String(row.consolidated_target || "").replace(/^(?:\\.\\.\\/|\\.\\/)+/, "");
+      var tHashIdx = rawTarget.indexOf("#");
+      var tHash = tHashIdx !== -1 ? rawTarget.slice(tHashIdx) : "";
+      var tBase = tHashIdx !== -1 ? rawTarget.slice(0, tHashIdx) : rawTarget;
+      var tQueryIdx = tBase.indexOf("?");
+      var tQuery = tQueryIdx !== -1 ? tBase.slice(tQueryIdx) : "";
+      var tPath = tQueryIdx !== -1 ? tBase.slice(0, tQueryIdx) : tBase;
+      if (tPath === "" || tPath === "index.html") {{
+        targetLink.href = {json.dumps(base + "/")} + tQuery + tHash;
+      }} else {{
+        tPath = tPath.replace(/\\/index\\.html$/, "");
+        targetLink.href = {json.dumps(base + "/")} + tPath + tQuery + tHash;
+      }}
+      targetLink.target = "_top";
+      targetLink.rel = "noopener noreferrer";
+      targetTd.appendChild(targetLink);"""
+        assert old_route_link in js_text, "Expected route targetLink block not found in unified-architecture/app.js"
+        js_text = js_text.replace(old_route_link, new_route_link, 1)
+
+        old_hw_link = """        var licLink = el("a", "ua-table-link", item.license_tier + " -> /buy/");
+        licLink.href = item.buy_href;
+        licTd.appendChild(licLink);"""
+        new_hw_link = """        var licLink = el("a", "ua-table-link", item.license_tier + " -> /buy/");
+        licLink.href = item.buy_href;
+        if (licLink.href.indexOf("http") === 0) {
+          licLink.target = "_top";
+          licLink.rel = "noopener noreferrer";
+        }
+        licTd.appendChild(licLink);"""
+        assert old_hw_link in js_text, "Expected licLink block not found in unified-architecture/app.js"
+        js_text = js_text.replace(old_hw_link, new_hw_link, 1)
+
+        old_sec_link = """        var a = el("a", "ua-table-link", "Commercial Licensing -> /buy/");
+        a.href = sec.buy_href;
+        card.appendChild(a);"""
+        new_sec_link = """        var a = el("a", "ua-table-link", "Commercial Licensing -> /buy/");
+        a.href = sec.buy_href;
+        if (a.href.indexOf("http") === 0) {
+          a.target = "_top";
+          a.rel = "noopener noreferrer";
+        }
+        card.appendChild(a);"""
+        assert old_sec_link in js_text, "Expected security buy link block not found in unified-architecture/app.js"
+        js_text = js_text.replace(old_sec_link, new_sec_link, 1)
+
     elif rel_js_path == "split-system.js":
         old_detect = """  function detectRootPrefix() {
     var script = document.currentScript || document.querySelector('script[src*="split-system.js"]');
@@ -1179,7 +1259,7 @@ def build_bundle(
 
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Compile 17-page Google Sites embed bundle.")
+    parser = argparse.ArgumentParser(description="Compile 18-page Google Sites embed bundle.")
     parser.add_argument("--source", default=DEFAULT_SOURCE, help="Read-only source repository path")
     parser.add_argument("--out", default=DEFAULT_OUT, help="Output bundle directory")
     parser.add_argument(

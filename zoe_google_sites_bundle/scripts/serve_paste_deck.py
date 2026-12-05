@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local loopback HTTP server for the NuClide Google Sites 17-page Paste Deck.
+"""Local loopback HTTP server for the NuClide Google Sites 18-page Paste Deck.
 
 Binds strictly to 127.0.0.1, serves the bundle root with nosniff/no-store
 headers, applies strict 'self' HTTP CSP on /paste_deck/* and /manifest/*,
@@ -118,7 +118,7 @@ class PasteDeckHandler(http.server.SimpleHTTPRequestHandler):
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     default_root = Path(__file__).resolve().parent.parent
     parser = argparse.ArgumentParser(
-        description="Serve the NuClide Google Sites 17-page Paste Deck strictly on 127.0.0.1."
+        description="Serve the NuClide Google Sites 18-page Paste Deck strictly on 127.0.0.1."
     )
     parser.add_argument(
         "--port",

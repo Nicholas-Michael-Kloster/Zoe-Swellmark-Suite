@@ -1,0 +1,148 @@
+{
+  "audit_version": "1.0.0",
+  "council_routing": {
+    "coordinator": "Zoe (0,0)",
+    "lead": "Mono (2,-1)",
+    "support": "Gemma (0,-1)",
+    "verifier": "Sage (-1,1)"
+  },
+  "source_artifact": {
+    "path": "/home/cowboy/Downloads/nuclide_research_zoe_unified_architecture_upgrade_blueprint_interactive_studios_google_sites_edition.html",
+    "bytes": 110577,
+    "lines": 1843,
+    "sha256_prefix": "cd833b14c3057031",
+    "modified": false
+  },
+  "redaction_policy": {
+    "rule": "R5",
+    "zero_literal_u2014": true,
+    "zero_verbatim_equations_or_solver_code": true,
+    "zero_unmasked_personal_names": true,
+    "zero_full_private_drive_or_edit_ids": true
+  },
+  "summary_counts": {
+    "external_cdns": 3,
+    "inline_style_violations": 3,
+    "inline_script_blocks": 1,
+    "missing_csp_meta": true,
+    "secret_sauce_leaks_total": 93,
+    "secret_sauce_symbolic_leaks": 55,
+    "secret_sauce_solver_code_leaks": 38,
+    "personal_names_and_legacy_urls": 6,
+    "private_google_links_total": 26,
+    "private_google_unique_ids": 16,
+    "private_sites_unique_ids": 7,
+    "private_docs_unique_ids": 2,
+    "private_drive_unique_ids": 7,
+    "u2014_em_dashes": 42,
+    "u2014_lines": 41,
+    "html_mdash_entities": 0,
+    "raw_download_and_extension_mentions": 31,
+    "raw_extension_and_blob_matches_with_helpers": 46,
+    "swift_positional_dollar_tokens": 3,
+    "ia_routes_audited": 21
+  },
+  "findings": {
+    "external_cdns": [
+      { "line": 7, "rule": "cdn-script", "host": "cdn.tailwindcss.com", "version": "3.4.17", "action": "removed" },
+      { "line": 8, "rule": "cdn-script", "host": "cdn.jsdelivr.net", "package": "chart.js@4.4.1", "action": "removed" },
+      { "line": 9, "rule": "cdn-script", "host": "unpkg.com", "package": "lucide@0.460.0", "action": "removed" }
+    ],
+    "inline_and_csp": [
+      { "lines": "10-87", "rule": "inline-style-block", "action": "moved to external styles.css" },
+      { "line": 183, "rule": "inline-style-attr", "target": "#sidebar-progress-bar", "action": "removed" },
+      { "line": 1373, "rule": "inline-style-attr", "target": "checklist-progress-bar", "action": "replaced with <progress>" },
+      { "lines": "255-1841", "rule": "inline-script-block-and-missing-csp", "action": "extracted to app.js under strict CSP 'self'" }
+    ],
+    "secret_sauce_leaks": {
+      "symbolic_categories": [
+        {
+          "rule": "superlevel-volume-symbol",
+          "count": 16,
+          "lines": [291, 365, 470, 486, 528, 530, 530, 611, 903, 945, 946, 946, 947, 1146, 1197, 1256]
+        },
+        {
+          "rule": "weighted-functional-symbol",
+          "count": 23,
+          "lines": [291, 299, 470, 483, 486, 515, 517, 517, 601, 601, 903, 922, 947, 956, 1104, 1146, 1179, 1180, 1201, 1201, 1256, 1458, 1458]
+        },
+        {
+          "rule": "event-score-symbol",
+          "count": 11,
+          "lines": [291, 470, 494, 945, 945, 952, 956, 1104, 1146, 1193, 1480]
+        },
+        {
+          "rule": "kernel-derivative-and-variational-labels",
+          "count": 5,
+          "lines": [483, 486, 947, 952, 1164]
+        }
+      ],
+      "solver_code_blocks": [
+        { "rule": "multi-lang-kernel-cpp", "lines": "515-533", "action": "stripped" },
+        { "rule": "multi-lang-kernel-swift", "lines": "534-550", "swift_dollar_lines": [540, 541, 545], "action": "stripped" },
+        { "rule": "multi-lang-kernel-kotlin", "lines": "551-565", "action": "stripped" },
+        { "rule": "multi-lang-kernel-js", "lines": "566-583", "action": "stripped" },
+        { "rule": "multi-lang-kernel-retro", "lines": "584-593", "action": "stripped" },
+        { "rule": "client-quadrature-loop", "lines": "1441-1449", "action": "replaced with qualitative visualizer" }
+      ]
+    },
+    "personal_names_and_legacy": [
+      { "line": 206, "rule": "personal-name", "masked": "N*** M*** K***", "context": "footer" },
+      { "line": 447, "rule": "personal-name", "masked": "N*** M*** K***", "context": "about snippet" },
+      { "line": 486, "rule": "personal-surname", "masked": "K***", "context": "phase lens label" },
+      { "line": 610, "rule": "personal-surname", "masked": "K***", "context": "tomography suite title" },
+      { "line": 613, "rule": "legacy-github-account", "masked": "https://github.com/N***-K***/AI-LLM-Infrastructure-OSINT", "context": "repo title" },
+      { "line": 614, "rule": "legacy-github-account", "masked": "https://github.com/N***-K***/AI-LLM-Infrastructure-OSINT", "context": "repo url" }
+    ],
+    "private_google_links": {
+      "sites_edit_ids": [
+        { "masked_id": "sites-id:1ZAG...LY7q", "lines": [469, 607] },
+        { "masked_id": "sites-id:173c...YJq4", "lines": [485, 611] },
+        { "masked_id": "sites-id:1oDQ...8HVf", "lines": [501, 609] },
+        { "masked_id": "sites-id:1kxN...RcHT", "lines": [509, 606] },
+        { "masked_id": "sites-id:1oX9...rr8C", "lines": [608] },
+        { "masked_id": "sites-id:1V9a...je2U", "lines": [610] },
+        { "masked_id": "sites-id:1xbF...rdzv", "lines": [612] }
+      ],
+      "docs_edit_ids": [
+        { "masked_id": "docs-id:1I4Z...5FQE", "lines": [477, 619] },
+        { "masked_id": "docs-id:1yRc...DhGo", "lines": [493, 620] }
+      ],
+      "drive_ids": [
+        { "masked_id": "drive-id:1r9u...RTOU", "lines": [348, 615] },
+        { "masked_id": "drive-id:1ZRO...yttU", "lines": [356, 616] },
+        { "masked_id": "drive-id:1oqB...i7_x", "lines": [364, 617] },
+        { "masked_id": "drive-id:1mvz...LXjl", "lines": [372] },
+        { "masked_id": "drive-id:1nF5...5SuL", "lines": [380, 621] },
+        { "masked_id": "drive-id:1gAs...ia3i", "lines": [613] },
+        { "masked_id": "drive-id:1huF...JdCY", "lines": [618] }
+      ]
+    },
+    "u2014_em_dash_lines": [
+      6, 95, 266, 274, 283, 290, 320, 387, 395, 426, 439, 442, 448, 449,
+      470, 500, 502, 508, 515, 534, 551, 566, 584, 606, 607, 609, 610, 612,
+      899, 903, 1003, 1004, 1005, 1006, 1007, 1146, 1256, 1505, 1656, 1670, 1830
+    ],
+    "raw_downloads_and_extensions": {
+      "blob_export_lines": [102, 104, 244, 246, 1675, 1686, 1832, 1837],
+      "remediation": "Option A IP Lock applied; zero raw file downloads; commercial licensing links routed to /buy/ ($1,999-$45,000/yr)"
+    },
+    "ia_route_groups": {
+      "total": 21,
+      "main_nav": 5,
+      "footer": 7,
+      "orphaned": 8,
+      "system": 1
+    }
+  },
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false,
+    "epistemic_firewall": "measurement != evidence != belief update != action"
+  }
+}
