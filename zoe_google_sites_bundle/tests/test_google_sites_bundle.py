@@ -26,7 +26,7 @@ from playwright.sync_api import Browser, sync_playwright
 
 BUNDLE_ROOT = Path(__file__).resolve().parent.parent
 SOURCE_REPO = Path("/media/cowboy/research/nuclide-research.com")
-SOURCE_COMMIT = "6f7669c39d49a3c4fb9a681261af77efe4a8b444"
+SOURCE_COMMIT = "fdfa0aba4e794e4e1927686a9ad55fdf1c8205f3"
 BASE_URL = "https://www.nuclide-research.com"
 CHROME_PATH = "/usr/bin/google-chrome"
 CHROME_ARGS = ["--no-sandbox", "--disable-dev-shm-usage"]
@@ -146,6 +146,16 @@ EXPECTED_ROUTES: tuple[ExpectedRoute, ...] = (
         f"{BASE_URL}/unified-architecture", "Autonomy Lab", "embeds/18_unified_architecture.html",
         "https://nuclide-research.com/unified-architecture/",
     ),
+    ExpectedRoute(
+        19, "19_research_universe", "research-universe", "Research Universe", "research-universe",
+        f"{BASE_URL}/research-universe", "Autonomy Lab", "embeds/19_research_universe.html",
+        "https://nuclide-research.com/research-universe/",
+    ),
+    ExpectedRoute(
+        20, "20_aza_studio_v3", "aza-studio-v3", "AZA Studio v3.0", "aza-studio-v3",
+        f"{BASE_URL}/aza-studio-v3", "Autonomy Lab", "embeds/20_aza_studio_v3.html",
+        "https://nuclide-research.com/aza-studio-v3/",
+    ),
 )
 
 TOP_NAV_ORDER = [
@@ -196,6 +206,8 @@ SHOWCASE_SLUGS = {
     "16_blueprint",
     "17_zoe_identity",
     "18_unified_architecture",
+    "19_research_universe",
+    "20_aza_studio_v3",
 }
 
 WAVE2_3_SLUGS = {
@@ -210,6 +222,8 @@ WAVE2_3_SLUGS = {
     "16_blueprint",
     "17_zoe_identity",
     "18_unified_architecture",
+    "19_research_universe",
+    "20_aza_studio_v3",
 }
 
 
@@ -395,12 +409,12 @@ def test_manifest_schema_hierarchy_and_hashes() -> None:
     assert manifest["top_nav_order"] == TOP_NAV_ORDER
 
     pages = manifest["pages"]
-    assert isinstance(pages, list) and len(pages) == 18
+    assert isinstance(pages, list) and len(pages) == 20
 
     top_level = [p for p in pages if p["parent_page"] is None]
     nested = [p for p in pages if p["parent_page"] == "Autonomy Lab"]
     assert len(top_level) == 7, f"Expected 7 top-level pages, got {len(top_level)}"
-    assert len(nested) == 11, f"Expected 11 nested Autonomy Lab pages, got {len(nested)}"
+    assert len(nested) == 13, f"Expected 13 nested Autonomy Lab pages, got {len(nested)}"
 
     for exp, actual in zip(EXPECTED_ROUTES, pages):
         assert actual["index"] == exp.index
@@ -495,6 +509,44 @@ def test_copy_embed_cli_smoke() -> None:
     assert p_ua_url.returncode == 0, p_ua_url.stderr
     assert p_ua_url.stdout.strip() == "https://nuclide-research.com/unified-architecture/"
 
+    p_ru = subprocess.run(
+        [sys.executable, str(script), "19", "--stdout"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert p_ru.returncode == 0, p_ru.stderr
+    expected_ru = (BUNDLE_ROOT / "embeds" / "19_research_universe.html").read_text(encoding="utf-8")
+    assert p_ru.stdout == expected_ru
+
+    p_ru_url = subprocess.run(
+        [sys.executable, str(script), "research-universe", "--url", "--stdout"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert p_ru_url.returncode == 0, p_ru_url.stderr
+    assert p_ru_url.stdout.strip() == "https://nuclide-research.com/research-universe/"
+
+    p_aza = subprocess.run(
+        [sys.executable, str(script), "20", "--stdout"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert p_aza.returncode == 0, p_aza.stderr
+    expected_aza = (BUNDLE_ROOT / "embeds" / "20_aza_studio_v3.html").read_text(encoding="utf-8")
+    assert p_aza.stdout == expected_aza
+
+    p_aza_url = subprocess.run(
+        [sys.executable, str(script), "aza-studio-v3", "--url", "--stdout"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert p_aza_url.returncode == 0, p_aza_url.stderr
+    assert p_aza_url.stdout.strip() == "https://nuclide-research.com/aza-studio-v3/"
+
     p_bad = subprocess.run(
         [sys.executable, str(script), "999", "--stdout"],
         capture_output=True,
@@ -516,6 +568,12 @@ def test_embed_secret_sauce_ip_lock_and_hygiene(route: ExpectedRoute) -> None:
     # Zero U+2014 / &mdash;
     assert "\u2014" not in text, f"{route.embed_file} contains U+2014 em dash"
     assert not re.search(r"&mdash;", text, re.IGNORECASE), f"{route.embed_file} contains &mdash;"
+
+    # Zero standalone CRI or Creative Renaissance Intelligence branding
+    assert re.search(r"\bCRI\b", text) is None, f"{route.embed_file} contains standalone 'CRI'"
+    assert re.search(r"Creative\s+Renaissance\s+Intelligence", text, re.IGNORECASE) is None, (
+        f"{route.embed_file} contains 'Creative Renaissance Intelligence'"
+    )
 
     # Zero personal names
     for label, pat in PERSONAL_NAME_PATTERNS:
@@ -593,10 +651,22 @@ def test_embed_secret_sauce_ip_lock_and_hygiene(route: ExpectedRoute) -> None:
 
 
 def test_docs_and_paste_deck_hygiene() -> None:
-    for rel in (*REQUIRED_DOCS, *REQUIRED_PASTE_DECK):
-        text = (BUNDLE_ROOT / rel).read_text(encoding="utf-8")
+    docs_and_deck_paths = sorted(
+        {
+            *(BUNDLE_ROOT / rel for rel in (*REQUIRED_DOCS, *REQUIRED_PASTE_DECK)),
+            *(p for p in (BUNDLE_ROOT / "docs").rglob("*") if p.is_file()),
+            *(p for p in (BUNDLE_ROOT / "paste_deck").rglob("*") if p.is_file()),
+        }
+    )
+    for path_obj in docs_and_deck_paths:
+        rel = path_obj.relative_to(BUNDLE_ROOT).as_posix()
+        text = path_obj.read_text(encoding="utf-8")
         assert "\u2014" not in text, f"{rel} contains U+2014 em dash"
         assert not re.search(r"&mdash;", text, re.IGNORECASE), f"{rel} contains &mdash;"
+        assert re.search(r"\bCRI\b", text) is None, f"{rel} contains standalone 'CRI'"
+        assert re.search(r"Creative\s+Renaissance\s+Intelligence", text, re.IGNORECASE) is None, (
+            f"{rel} contains 'Creative Renaissance Intelligence'"
+        )
 
         for label, pat in PERSONAL_NAME_PATTERNS:
             m = pat.search(text)
@@ -622,7 +692,7 @@ def test_docs_and_paste_deck_hygiene() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 3. Playwright Sandboxed Iframe QA (All 18 Embeds x 2 Viewports = 36 checks)
+# 3. Playwright Sandboxed Iframe QA (All 20 Embeds x 2 Viewports = 40 checks)
 # ---------------------------------------------------------------------------
 
 
@@ -904,6 +974,9 @@ def test_paste_deck_live_integration(chrome_browser: Browser) -> None:
             page.wait_for_timeout(200)
 
             body_text = page.locator("body").inner_text()
+            assert "20-Page" in body_text, "Paste Deck missing 20-Page header/counter"
+            assert "/ 20" in body_text, "Paste Deck missing '/ 20' counter"
+            assert "7 Top + 13 Lab" in body_text, "Paste Deck missing '7 Top + 13 Lab' breakdown"
             for route in EXPECTED_ROUTES:
                 assert route.page_title in body_text, f"Paste Deck missing route title: {route.page_title}"
 

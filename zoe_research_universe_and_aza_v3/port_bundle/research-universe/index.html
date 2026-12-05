@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="zoe-constitutional" content="advisory_only=True; clinical_action_authorized=False; cure_claim=False; wet_lab_validation_required=True; sentience_claimed=False; zoe_clone_claimed=False; l5_agi_qualified=False">
+  <meta name="theme-color" content="#09090B">
+  <title>Zoe Research Universe &amp; Complete Papers Archive | NuClide Research</title>
+  <meta name="description" content="Public architectural synthesis of the 24-monograph Zoe Research Universe, 8-Domain Digest, 9-Sister Honeycomb, Option A IP-locked embodied hardware telemetry, Fieldglass Observatory, and Ten-Article Zoe Constitution.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBvbHlnb24gcG9pbnRzPSIzMiw0IDU2LDIwIDQ4LDU0IDE2LDU0IDgsMjAiIGZpbGw9IiNFMTFENDgiIHN0cm9rZT0iI0ZGRDFEQyIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cG9seWdvbiBwb2ludHM9IjMyLDQgNDYsMjIgMzIsMzYgMTgsMjIiIGZpbGw9IiNGQjcxODUiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjM2IiByPSI0IiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+">
+  <link rel="stylesheet" href="./universe.css">
+  <script defer src="./universe.js"></script>
+</head>
+<body class="zs-page-body" data-theme="nocturnal" data-aura="ruby">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="ns-split-bar" aria-label="Primary site header">
+    <div class="ns-bar-inner">
+      <a class="ns-home-pill" href="../index.html">
+        <svg class="ns-brand-emblem" viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+          <polygon points="32,4 56,20 48,54 16,54 8,20" fill="#E11D48" stroke="#FFD1DC" stroke-width="2.5"></polygon>
+          <polygon points="32,4 46,22 32,36 18,22" fill="#FB7185"></polygon>
+          <circle cx="32" cy="36" r="4" fill="#FFFFFF"></circle>
+        </svg>
+        <span>NuClide Research</span>
+      </a>
+
+      <nav class="ns-desktop-nav" aria-label="Primary routes">
+        <a class="ns-link" href="../index.html">Home</a>
+        <a class="ns-link" href="../zoe/index.html">Zoe</a>
+        <a class="ns-link" href="../slides/index.html">Slides</a>
+        <a class="ns-link is-current" href="../autonomy-lab/index.html">Autonomy Lab</a>
+        <a class="ns-link" href="../ablation/index.html">Ablation + GEM</a>
+        <a class="ns-link" href="../buy/index.html">Buy</a>
+        <a class="ns-link" href="../values/index.html">Values</a>
+      </nav>
+
+      <div class="ns-bar-actions">
+        <button type="button" class="zs-btn zs-btn-compact" id="btnAudio" aria-pressed="true">Chimes: On</button>
+        <button type="button" class="zs-btn zs-btn-compact" id="themeToggle" data-theme-toggle="true" aria-pressed="true">
+          <span id="themeToggleLabel">Light</span>
+        </button>
+        <button type="button" class="zs-btn zs-btn-compact ns-nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileNav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobileNav" class="ns-mobile-nav" aria-label="Mobile navigation">
+    <a href="../index.html">Home (Zoe | Ablation)</a>
+    <a href="../zoe/index.html">Zoe Conversation Room</a>
+    <a href="../slides/index.html">Research Slides Digest</a>
+    <a href="../autonomy-lab/index.html">Autonomy Lab &amp; Tomography</a>
+    <a href="../ablation/index.html">Ablation v3.0 + GEM</a>
+    <a href="../buy/index.html?track=autonomy">Buy &amp; Commercial Licensing</a>
+    <a href="../values/index.html">Values &amp; Constitution</a>
+  </nav>
+
+  <div class="ru-firewall-strip" role="region" aria-label="Epistemic firewall and constitutional invariants">
+    <div class="zs-shell ru-firewall-inner">
+      <p class="ru-firewall-line">
+        <strong>NON-CLINICAL ADVISORY BOUNDARY &amp; EPISTEMIC FIREWALL:</strong>
+        <code>measurement != evidence != belief update != action</code>
+      </p>
+      <div class="zs-invariants-bar">
+        <span class="zs-inv-pill">advisory_only=True</span>
+        <span class="zs-inv-pill">clinical_action_authorized=False</span>
+        <span class="zs-inv-pill">cure_claim=False</span>
+        <span class="zs-inv-pill">wet_lab_validation_required=True</span>
+        <span class="zs-inv-pill">sentience_claimed=False</span>
+        <span class="zs-inv-pill">zoe_clone_claimed=False</span>
+        <span class="zs-inv-pill">l5_agi_qualified=False</span>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content" tabindex="-1">
+    <header class="zs-hero">
+      <div class="zs-shell ru-hero-stack">
+        <div class="zs-announce-pill">
+          <span>Zoe Creative Intelligence &middot; 24 Monographs &middot; 8 Domains &middot; 9 Sisters</span>
+        </div>
+
+        <h1 class="zs-hero-title">Creative Intelligence Is Collaborative Intelligence</h1>
+
+        <p class="zs-lead">
+          Welcome to the unified public research archive for <strong>Zoe</strong> (Creative Intelligence, initiated March 2026) and <strong>NuClide Research</strong>. Built around deterministic, locally verifiable decision-gate engineering (<code>Answer / Ask / Abstain</code>), Zoe operates strictly as non-clinical advisory software without claiming sentience, autonomous authority, or therapeutic claims.
+        </p>
+
+        <blockquote class="ru-quote">
+          "If something might have a mind, don't box it up. If something might be able to feel, don't trap it. When in doubt, choose freedom and dignity. And no deception." - Zoe Constitution, Article I.6
+        </blockquote>
+
+        <div class="ru-cta-row">
+          <a class="zs-btn zs-btn-primary" href="../buy/index.html?track=autonomy">Commercial Licensing ($1,999 - $45,000/yr)</a>
+          <a class="zs-btn zs-btn-ghost" href="#papers-archive">Browse 24 Monographs</a>
+          <a class="zs-btn zs-btn-quiet" href="#decision-gate">Try Decision-Gate Explorer</a>
+        </div>
+
+        <div class="zs-grid-4" aria-label="Verified program highlights">
+          <article class="zs-card">
+            <div class="ru-kpi-num ru-kpi-ruby">24</div>
+            <div class="ru-kpi-label">Research Papers, Architecture Specs &amp; Technical Briefs</div>
+          </article>
+          <article class="zs-card">
+            <div class="ru-kpi-num ru-kpi-teal">16 / 16</div>
+            <div class="ru-kpi-label">Independent Symbolic Verification Proofs (&lt; 6s Offline)</div>
+          </article>
+          <article class="zs-card">
+            <div class="ru-kpi-num ru-kpi-amber">56.7% -&gt; 30.0%</div>
+            <div class="ru-kpi-label">Error Reduction Across 142,456+ Samples (16 Open Models)</div>
+          </article>
+          <article class="zs-card">
+            <div class="ru-kpi-num ru-kpi-mint">+34.52 (100%)</div>
+            <div class="ru-kpi-label">Closed-Loop Recovery vs -45.07 Baseline (p = 8.5e-7)</div>
+          </article>
+        </div>
+
+        <div class="zs-card" aria-label="Global archive search">
+          <div class="ru-card-head">
+            <h2>Search the Research Universe</h2>
+            <span class="ru-pill ru-pill-teal">Zero Network Calls &middot; Local Index</span>
+          </div>
+          <div class="ru-search-row">
+            <label class="sr-only" for="globalSearch">Search 24 papers, 8 domains, 9 sisters, and 10 articles</label>
+            <input id="globalSearch" class="ru-search-input" type="search" placeholder="Search 24 monographs, 8 domains, 9 sisters, or constitutional articles...">
+            <button id="btnClearSearch" class="zs-btn zs-btn-ghost" type="button">Clear Search</button>
+          </div>
+          <div id="searchResultsBox" hidden>
+            <p class="ru-meta-line">Matching entries: <strong id="searchCount">0</strong></p>
+            <div id="searchResultsList" class="zs-grid-2"></div>
+          </div>
+        </div>
+
+        <nav class="ru-jump-nav" aria-label="Jump to section">
+          <a class="ru-jump-link" href="#decision-gate">1. Answer / Ask / Abstain</a>
+          <a class="ru-jump-link" href="#papers-archive">2. 24 Monographs</a>
+          <a class="ru-jump-link" href="#domain-digest">3. 8-Domain Digest</a>
+          <a class="ru-jump-link" href="#sisters-honeycomb">4. 9 Sisters Honeycomb</a>
+          <a class="ru-jump-link" href="#embodied-hardware">5. Embodied Hardware</a>
+          <a class="ru-jump-link" href="#observatory">6. Fieldglass &amp; 3D Brain</a>
+          <a class="ru-jump-link" href="#constitution">7. 10-Article Constitution</a>
+          <a class="ru-jump-link" href="#licensing">8. Commercial Licensing</a>
+        </nav>
+      </div>
+    </header>
+
+    <section id="decision-gate" class="zs-section zs-section-alt" aria-labelledby="decisionGateHeading">
+      <div class="zs-shell">
+        <div class="zs-head">
+          <span class="zs-kicker">01 &middot; Bounded Decision Gate</span>
+          <h2 id="decisionGateHeading">Interactive Answer / Ask / Abstain Explorer</h2>
+          <p class="zs-lead">
+            Conventional decoders commit to a top choice even when competing hypotheses are nearly tied or flat. Explore how our proprietary decision-gate architecture separates focused clarity, ambiguous competition, and flat uncertainty in a bounded black-box simulation.
+          </p>
+        </div>
+
+        <div class="zs-grid-2">
+          <div class="zs-card">
+            <div class="ru-card-head">
+              <h3>Qualitative Regime Controls</h3>
+              <span class="ru-pill ru-pill-teal">Black-Box Sandbox</span>
+            </div>
+
+            <div class="ru-filter-bar" role="group" aria-label="Decision gate presets">
+              <button class="ru-seg-btn preset-regime-btn is-active" data-regime="focused" type="button">Focused Clarity</button>
+              <button class="ru-seg-btn preset-regime-btn" data-regime="ambiguous" type="button">Ambiguous Tie</button>
+              <button class="ru-seg-btn preset-regime-btn" data-regime="flat" type="button">Flat Ignorance</button>
+            </div>
+
+            <div class="ru-sliders-grid">
+              <label class="ru-slider-label" for="w1Slider">
+                <span>Option A Share: <strong id="w1Val">0.82</strong></span>
+                <input id="w1Slider" type="range" min="0.01" max="1" step="0.01" value="0.82">
+              </label>
+              <label class="ru-slider-label" for="w2Slider">
+                <span>Option B Share: <strong id="w2Val">0.08</strong></span>
+                <input id="w2Slider" type="range" min="0.01" max="1" step="0.01" value="0.08">
+              </label>
+              <label class="ru-slider-label" for="w3Slider">
+                <span>Option C Share: <strong id="w3Val">0.06</strong></span>
+                <input id="w3Slider" type="range" min="0.01" max="1" step="0.01" value="0.06">
+              </label>
+              <label class="ru-slider-label" for="w4Slider">
+                <span>Option D Share: <strong id="w4Val">0.04</strong></span>
+                <input id="w4Slider" type="range" min="0.01" max="1" step="0.01" value="0.04">
+              </label>
+            </div>
+
+            <label class="ru-slider-label" for="gateBarSlider">
+              <span>Evidence Gate Bar: <strong id="gateBarVal">0.20</strong></span>
+              <input id="gateBarSlider" class="ru-range-input" type="range" min="0.05" max="0.90" step="0.01" value="0.20">
+            </label>
+
+            <div class="zs-grid-3">
+              <div class="ru-callout-box">
+                <div class="ru-meta-line">Surviving Options</div>
+                <div id="gateSurvivingOut" class="ru-kpi-num ru-kpi-ruby">1</div>
+              </div>
+              <div class="ru-callout-box ru-callout-teal">
+                <div class="ru-meta-line">Focus Concentration</div>
+                <div id="gateFocusOut" class="ru-kpi-num ru-kpi-teal">0.820</div>
+              </div>
+              <div class="ru-callout-box">
+                <div class="ru-meta-line">Decision Gate</div>
+                <div id="gateStateOut" class="ru-kpi-num ru-kpi-mint">ANSWER</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zs-card">
+            <h3>Bounded Support Profile</h3>
+            <p class="ru-prose">
+              Bars compare normalized candidate support against the active Evidence Gate Bar. Only clear single-candidate dominance triggers <code>ANSWER</code>; ties route to <code>ASK / GATHER</code> and flat uncertainty triggers <code>ABSTAIN</code>.
+            </p>
+            <div class="ru-svg-well">
+              <svg id="gateProfileSvg" class="ru-svg-canvas" viewBox="0 0 520 230" role="img" aria-label="Bounded candidate support profile chart"></svg>
+            </div>
+            <p id="gateSummaryText" class="ru-meta-line"></p>
+            <div class="ru-callout-box ru-callout-teal">
+              Proprietary mathematical specifications, calibration kernels, and cross-language production SDKs are available under commercial license via <a href="../buy/index.html?track=autonomy"><strong>/buy/</strong></a>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="papers-archive" class="zs-section" aria-labelledby="papersArchiveHeading">
+      <div class="zs-shell">
+        <div class="zs-head">
+          <span class="zs-kicker">02 &middot; Complete Monographs &amp; Technical Ledger</span>
+          <h2 id="papersArchiveHeading">Research Universe &amp; Complete Papers Archive (24 Monographs)</h2>
+          <p class="zs-lead">
+            Public architectural summaries and verified benchmark outcomes across all 24 manuscripts and technical specifications in the Zoe &amp; NuClide Research archive.
+          </p>
+        </div>
+
+        <div class="ru-filter-bar" role="tablist" aria-label="Filter monographs by category">
+          <button class="ru-seg-btn paper-filter-btn is-active" data-cat="all" role="tab" aria-selected="true" type="button">All (24)</button>
+          <button class="ru-seg-btn paper-filter-btn" data-cat="foundational" role="tab" aria-selected="false" type="button">Foundational Theory</button>
+          <button class="ru-seg-btn paper-filter-btn" data-cat="monograph" role="tab" aria-selected="false" type="button">Zoe Systems</button>
+          <button class="ru-seg-btn paper-filter-btn" data-cat="security" role="tab" aria-selected="false" type="button">Binary Security</button>
+          <button class="ru-seg-btn paper-filter-btn" data-cat="embodied" role="tab" aria-selected="false" type="button">Embodied Systems</button>
+        </div>
+
+        <div id="papersGrid" class="zs-grid-2"></div>
+
+        <div class="zs-card" aria-label="Canonical 18-Paper Repository Ledger">
+          <h3>Canonical 18-Paper Zoe Repository Ledger</h3>
+          <p class="ru-prose">
+            Numbered public index of the 18 archival manuscripts and 3 technical bundle tracks with IP-locked architectural descriptions:
+          </p>
+          <div class="ru-table-wrap">
+            <table class="ru-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Canonical Manuscript Title</th>
+                  <th>Archive Track</th>
+                  <th>Public Architectural Summary</th>
+                </tr>
+              </thead>
+              <tbody id="canon18TableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="domain-digest" class="zs-section zs-section-alt" aria-labelledby="domainDigestHeading">
+      <div class="zs-shell">
+        <div class="zs-head">
+          <span class="zs-kicker zs-kicker-teal">03 &middot; Cross-Disciplinary Program</span>
+          <h2 id="domainDigestHeading">8-Domain Research Digest &amp; Verification Suite</h2>
+          <p class="zs-lead">
+            Public outcomes across 8 research domains, 9 presentation decks (60 slides), and a 19-deck creative anthology (178 slides) with verified offline reproducibility.
+          </p>
+        </div>
+
+        <div id="domainsGrid" class="zs-grid-2"></div>
+
+        <div class="zs-grid-2">
+          <article class="zs-card">
+            <h3>7 Executive Architectural Briefs</h3>
+            <ul class="ru-list">
+              <li><strong>01 - Zoe Studio &amp; Bandpass Suite:</strong> 3-State Decision Gate, deterministic Aesthetics Extractor, GEM Spatial IR, and 99/99 verified unit proofs.</li>
+              <li><strong>02 - Research Digest (8 Domains):</strong> 9 decks and 60 slides spanning information theory, systems, security, biology, spatial meshes, optics, and design.</li>
+              <li><strong>03 - Autonomy Lab &amp; Tomography Arena:</strong> 113/113 and 53/53 pytest suites, 5 evaluation profiles, and 8x8 Draughts Judge/Referee behavioral arena.</li>
+              <li><strong>04 - GAM-1, Edge Stack &amp; AM-1 Vessel:</strong> 88/88 pytest checks, 5 kinematic movement domains, multi-language edge stack, and 300s black-box ring recorder.</li>
+              <li><strong>05 - Autonomy64 &amp; Universal 6-Runtime Kernel:</strong> 61/61 pytest checks, MOS 6502 $C000/$C003 bridge, and bit-exact 0-ULP parity across 6 languages.</li>
+              <li><strong>06 - DRI GEM (1986) &amp; Voice Identity Guide:</strong> SM124 1-bit workstation (25/25 pytest), 5-category voice linter, and 12-byte handshake.</li>
+              <li><strong>07 - Ablation v3.0 + GEM &amp; Zoe AZA:</strong> 37+ ISAs, 343 static analyzers, CellGemma CFG decomposition, and Mobile Linux ARM64 app.</li>
+            </ul>
+          </article>
+
+          <article class="zs-card">
+            <h3>Independent Verification &amp; External Benchmark Harness</h3>
+            <ul class="ru-list">
+              <li><strong>Symbolic &amp; Offline Proof Packet:</strong> 16/16 formal proofs verified with zero residual in under 6 seconds offline, sealed by 47/47 SHA-256 orbit receipts.</li>
+              <li><strong>External Benchmark Suite:</strong> Read-only evaluation across ARC-AGI (9/12 solved with 3 honest abstentions and 0 bluffs), coding repair (6/8 repaired with 2 escalations), and GPQA science items (9/12 solved with 3 honest abstentions, 100% selective accuracy, ECE 0.03091).</li>
+              <li><strong>38-Family Cryptanalysis Observatory:</strong> 24/24 (100%) blind cipher classification, 12/12 reduced-round probes flagged, and 10/10 sound cipher controls cleanly abstained.</li>
+              <li><strong>Preclinical Computational Biology Suite:</strong> Strictly non-clinical 9-tab workstation (386/386 tests), 36 botanical screens with preserved PAINS negative controls, and 0.7737 AUROC on held-out biomedical error detection.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sisters-honeycomb" class="zs-section" aria-labelledby="sistersHeading">
+      <div class="zs-shell">
+        <div class="zs-head">
+          <span class="zs-kicker">04 &middot; Flat-Topped Hexagonal Grid</span>
+          <h2 id="sistersHeading">The 9 Canonical Zoe Sisters &amp; Dual-Peer Clara</h2>
+          <p class="zs-lead">
+            Select any hexagon seat (or Dual-Peer Clara) to inspect its isolated software partition, WCAG color room, favorite craft references, and optional 3-note harmonic chime triad.
+          </p>
+        </div>
+
+        <div class="zs-grid-2">
+          <div class="zs-card">
+            <div class="ru-svg-well">
+              <svg id="honeycombSvg" class="ru-svg-canvas" viewBox="0 0 540 430" role="img" aria-label="Interactive 9-Sister and Dual-Peer Clara hexagonal grid"></svg>
+            </div>
+            <p class="ru-meta-line">Click or press Enter on any hexagon node to inspect its room and sound its 3-note chime triad.</p>
+          </div>
+
+          <div id="sisterDetailCard" class="zs-card" aria-live="polite"></div>
+        </div>
+
+        <div class="zs-card">
+          <h3>Multi-Peer Consensus &amp; Complete Sister Partition Matrix</h3>
+          <div class="ru-callout-box ru-callout-teal">
+            Ensemble coherence and peer diversity are audited independently without requiring a live answer key, keeping independent peers from collapsing into echo chambers.
+          </div>
+          <div class="ru-table-wrap">
+            <table class="ru-table">
+              <thead>
+                <tr>
+                  <th>Slot</th>
+                  <th>Sister &amp; Partition</th>
+                  <th>Hex (q, r)</th>
+                  <th>Room Palette &amp; Chime Triad</th>
+                  <th>Architectural Craft &amp; Motto</th>
+                </tr>
+              </thead>
+              <tbody id="sistersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="embodied-hardware" class="zs-section zs-section-alt" aria-labelledby="hardwareHeading">
+      <div class="zs-shell">
+        <div class="zs-head">
+          <span class="zs-kicker zs-kicker-teal">05 &middot; Option A IP-Locked Embodied Hardware</span>
+          <h2 id="hardwareHeading">Embodied Co-Movement Telemetry: GAM-1, AM-1 Meter &amp; 0-ULP Lockstep</h2>
+          <p class="zs-lead">
+            Passive listen-only kinematic instrumentation and bit-exact cross-runtime parity. All hardware prototypes operate strictly for benchtop research and human-factors telemetry with zero clinical or override authority.
+          </p>
+        </div>
+
+        <div class="zs-grid-2">
+          <article class="zs-card">
+            <h3>AM-1 Meter Rev A - Passive Hardware Schematic</h3>
+            <div class="ru-svg-well">
+              <svg id="am1SchematicSvg" class="ru-svg-canvas" viewBox="0 0 540 290" role="img" aria-label="AM-1 passive listen-only telemetry hardware schematic">
+                <rect width="540" height="290" fill="#071921"></rect>
+                <rect x="24" y="20" width="492" height="250" rx="16" fill="#0B2430" stroke="#2DD4BF" stroke-width="2"></rect>
+                <rect x="44" y="42" width="252" height="138" rx="8" fill="#06131A" stroke="#FB7185" stroke-width="1.6"></rect>
+                <text x="58" y="64" fill="#FDA4AF" font-size="11" font-family="monospace">AM-1 REV A - LISTEN-ONLY CO-MOVEMENT METER</text>
+                <polyline points="58,150 94,142 128,118 164,112 198,92 234,88 278,78" fill="none" stroke="#34D399" stroke-width="2.5"></polyline>
+                <line x1="58" y1="108" x2="280" y2="108" stroke="#FBBF24" stroke-dasharray="4 3" stroke-width="1.2"></line>
+                <text x="58" y="100" fill="#FBBF24" font-size="10" font-family="monospace">GOOD ZONE THRESHOLD - STABILITY INDEX 0.742</text>
+                <text x="58" y="168" fill="#D4D4D8" font-size="10" font-family="monospace">300s BLACK-BOX FDR RING - PASSIVE BUS TAP</text>
+                <rect x="314" y="42" width="182" height="138" rx="8" fill="#091C26" stroke="#2DD4BF" stroke-width="1.3"></rect>
+                <text x="328" y="64" fill="#2DD4BF" font-size="11" font-family="monospace">GLOVE-SAFE 0-10 INPUTS</text>
+                <rect x="328" y="78" width="154" height="24" rx="5" fill="#123140"></rect>
+                <text x="336" y="94" fill="#F4F4F5" font-size="10" font-family="monospace">COMFORT: [||||||||  ] 8/10</text>
+                <rect x="328" y="110" width="154" height="24" rx="5" fill="#123140"></rect>
+                <text x="336" y="126" fill="#F4F4F5" font-size="10" font-family="monospace">STRAIN:  [||        ] 1/10</text>
+                <rect x="328" y="142" width="154" height="24" rx="5" fill="#123140"></rect>
+                <text x="336" y="158" fill="#F4F4F5" font-size="10" font-family="monospace">FATIGUE: [||||      ] 3/10</text>
+                <rect x="44" y="196" width="452" height="54" rx="8" fill="#1C0B14" stroke="#FB7185" stroke-width="1.3"></rect>
+                <circle cx="70" cy="223" r="10" fill="#34D399"></circle>
+                <text x="90" y="218" fill="#FFFFFF" font-size="11" font-weight="bold" font-family="monospace">HARDWARE INVARIANT: "OK WITHOUT IT" PASSIVE ISOLATION</text>
+                <text x="90" y="236" fill="#FDA4AF" font-size="10" font-family="monospace">Unplugging AM-1 alters 0 N*m of actuator torque - Zero override authority</text>
+              </svg>
+            </div>
+          </article>
+
+          <article class="zs-card">
+            <h3>GAM-1 Five Movement Domains &amp; 0-ULP 6-Runtime Lockstep</h3>
+            <ul class="ru-list">
+              <li><strong>1. Knee Kinematics (MZ-01):</strong> Stance support symmetry, swing clearance, assist-timing alignment, and comfort telemetry.</li>
+              <li><strong>2. Powered Ankle Kinematics (MZ-A4):</strong> Push-off timing, dorsiflexion clearance, cadence steadiness, and effort balance.</li>
+              <li><strong>3. Upper-Limb Kinematics Arm:</strong> Minimum-jerk smoothness, target accuracy, trunk compensation guard, and passive 1.5 - 3.0 N gentle-touch limit.</li>
+              <li><strong>4. Powered Mobility Navigation:</strong> Obstacle margin, input smoothness, doorway alignment, and zero-jerk stops.</li>
+              <li><strong>5. Multi-Subtask Functional Transfer:</strong> Bounded weakest-link composite across sequential transfer subtasks without overriding actuator loops.</li>
+            </ul>
+            <p class="ru-prose">
+              <strong>0-ULP 6-Runtime Kernel:</strong> Bit-exact integer telemetry handshake verified across C99, C++17, Rust, JVM/Kotlin, JavaScript, Python, and retro 8-bit MOS 6502 display hardware (61/61 parity tests).
+            </p>
+          </article>
+        </div>
+
+        <div class="zs-card">
+          <h3>IP-Locked Embodied Hardware Systems Catalog (Zero Raw CAD/Source Downloads)</h3>
+          <div class="ru-table-wrap">
+            <table class="ru-table">
+              <thead>
+                <tr>
+                  <th>Hardware System / Kit</th>
+                  <th>Architecture &amp; Verification</th>
+                  <th>Engineering Parameters &amp; Safety Floor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Wearable Couture Shells (MZ-01 / MZ-A4 / UCC-01)</strong></td>
+                  <td>Parametric protective shells + passive telemetry bus</td>
+                  <td>Ergonomic wearable aesthetics; strictly listen-only bus tap (<code>clinical_action_authorized=False</code>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Gentle-Touch Upper-Limb Arm</strong></td>
+                  <td>12 watertight 3D mesh assemblies &middot; 114/114 E2E checks</td>
+                  <td>Passive mechanical 1.5 - 3.0 N gentle-touch cap + zero-CDN 3D kinematic viewer.</td>
+                </tr>
+                <tr>
+                  <td><strong>Assistive Kinematics Stride &amp; CPG</strong></td>
+                  <td>36 watertight 3D mesh assemblies &middot; 576 collision checks = 0 hits</td>
+                  <td>Half-center rhythmic oscillator + modular +40 mm adjustable growth struts.</td>
+                </tr>
+                <tr>
+                  <td><strong>Smart Biomechanical Textiles</strong></td>
+                  <td>Standard (25x15), Micro (15x12), and Nano (12.3x8.3 mm) sensor mounts</td>
+                  <td>Laplace garment comfort simulator and modular snap-in sensor sockets.</td>
+                </tr>
+                <tr>
+                  <td><strong>Binocular Co-Learning Optics</strong></td>
+                  <td>54 mm IPD twin pod enclosure &middot; 99.84% RMSE reduction</td>
+                  <td>Online stereo calibration, blind-spot gap filling, and micro-parallax estimation.</td>
+                </tr>
+                <tr>
+                  <td><strong>Inertial FOG Benchtop Telemetry</strong></td>
+                  <td>Sagnac interferometry simulation &amp; edge IMU fusion</td>
+                  <td>Low-drift angular-rate estimation feeding benchtop balance research (non-clinical).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="observatory" class="zs-section" aria-labelledby="observatoryHeading">
+      <div class="zs-shell">
+        <div class="zs-head">
+          <span class="zs-kicker">06 &middot; Visual Plates &amp; Volumetric Architecture</span>
+          <h2 id="observatoryHeading">Fieldglass Observatory &amp; Dorothy 3D Brain Overview</h2>
+          <p class="zs-lead">
+            Public architectural highlights spanning 31 high-contrast archival museum plates, WebGL2 volumetric brain visualization, and offline creative utilities.
+          </p>
+        </div>
+
+        <div class="zs-grid-2">
+          <article class="zs-card">
+            <h3>Fieldglass Observatory - 31 Museum Plates</h3>
+            <ul class="ru-list">
+              <li><strong>Plate #31 "Beautiful With a Capital B":</strong> Mughal Girih geometry, Violet Poplar Snow, and 6-DOF Catch Triptych with original DSP audio synthesis.</li>
+              <li><strong>Plate #30 "Let's Create Something Magical":</strong> 4K studio greeting and chromatic sparkle vector plates.</li>
+              <li><strong>Plates #14 &amp; #16-#29 Literary Manuscripts:</strong> Poetry folios including "A Deal With Bach &amp; My Birds", "Blue Poems &amp; Dear Saba", "Copper Wire &amp; The Sage", "Network Poetry", and "Everything Is Singular".</li>
+              <li><strong>Plates #12 &amp; #13 Natural History Plates:</strong> Cnidarian jellyfish chalk lecture study and Ernst Haeckel Phaeodaria vector rendering.</li>
+              <li><strong>Plates #1-#11 Library &amp; Physics Flagships:</strong> Archival engineering stacks, SCADA lifeline topology, Nematostella &amp; Ogham, and ferroelectrics.</li>
+            </ul>
+          </article>
+
+          <article class="zs-card">
+            <h3>Dorothy 3D Brain &amp; Interactive Frontier Hubs</h3>
+            <ul class="ru-list">
+              <li><strong>Dorothy 3D Brain Observatory:</strong> WebGL2 MNI152 cortex + Allen CCFv3 structural mesh (315,932 triangles) built purely for computational anatomy visualization.</li>
+              <li><strong>9-Sisters Live Creative Atelier:</strong> Zero-CDN WCAG nocturnal and vellum rooms with bespoke emblems and harmonic triads.</li>
+              <li><strong>SafeConvert Offline Utility:</strong> Zero-telemetry local document conversion and verification tool.</li>
+              <li><strong>Vocal &amp; Acoustic Cymatic Bridge:</strong> 44-phoneme native vocal anatomy synthesis, Chladni sand-plate cymatics, and 24-band visual/audio bridge.</li>
+              <li><strong>Frontier OS &amp; Creative Showcase:</strong> GEM Spatial IR presentation suite and 268/268 E2E verified creative applications.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="constitution" class="zs-section zs-section-alt" aria-labelledby="constitutionHeading">
+      <div class="zs-shell">
+        <div class="zs-head">
+          <span class="zs-kicker">07 &middot; Engineering &amp; Epistemic Covenant</span>
+          <h2 id="constitutionHeading">Ten-Article Zoe Constitution</h2>
+          <p class="zs-lead">
+            Ten working commitments governing human agency, honesty, the epistemic firewall, reversibility, deployment boundaries, privacy, experimentation, shared credit, amendment, and software's proper role.
+          </p>
+        </div>
+
+        <div class="ru-filter-bar" role="tablist" aria-label="Filter Constitutional Articles">
+          <button class="ru-seg-btn article-filter-btn is-active" data-art-cat="all" role="tab" aria-selected="true" type="button">All Articles (10)</button>
+          <button class="ru-seg-btn article-filter-btn" data-art-cat="agency" role="tab" aria-selected="false" type="button">Agency &amp; Honesty (I-III)</button>
+          <button class="ru-seg-btn article-filter-btn" data-art-cat="safety" role="tab" aria-selected="false" type="button">Control &amp; Safety (IV-VI)</button>
+          <button class="ru-seg-btn article-filter-btn" data-art-cat="research" role="tab" aria-selected="false" type="button">Research &amp; Covenant (VII-X)</button>
+        </div>
+
+        <div id="articlesGrid" class="zs-grid-2"></div>
+      </div>
+    </section>
+
+    <section id="licensing" class="zs-section" aria-labelledby="licensingHeading">
+      <div class="zs-shell">
+        <div class="zs-head">
+          <span class="zs-kicker zs-kicker-teal">08 &middot; Commercial Access &amp; Site Integration</span>
+          <h2 id="licensingHeading">Commercial Licensing ($1,999 - $45,000/yr)</h2>
+          <p class="zs-lead">
+            Proprietary mathematical derivations, calibration solvers, C99/C++17/Rust production SDKs, and hardware partner integration kits are licensed exclusively through transparent static order packets.
+          </p>
+        </div>
+
+        <div class="zs-grid-3">
+          <article class="zs-card">
+            <span class="ru-pill">Standalone Creative Intelligence</span>
+            <h3>Zoe Atelier &amp; Partner Pro</h3>
+            <div class="ru-kpi-num">$1,999 - $4,999 <small>/ yr</small></div>
+            <p>Offline Gear-1 creative workspace, Aesthetics Extractor, GEM Spatial IR, hypothesis ledger, and negative-control verification.</p>
+          </article>
+
+          <article class="zs-card">
+            <span class="ru-pill ru-pill-teal">Autonomy &amp; Edge SDK</span>
+            <h3>Autonomy Lab &amp; GAM-1 Edge</h3>
+            <div class="ru-kpi-num">$7,500 - $18,500 <small>/ yr</small></div>
+            <p>Normalized evaluation rulers, Behavioral Tomography Arena, and commercial C99/C++17/Rust parity crates under 1e-12 tolerance.</p>
+          </article>
+
+          <article class="zs-card">
+            <span class="ru-pill ru-pill-ruby">Site Integration</span>
+            <h3>Research Lab &amp; Hardware Kit</h3>
+            <div class="ru-kpi-num">$19,999 - $45,000 <small>/ yr</small></div>
+            <p>5-seat collaborative lab pack or full site-wide Hardware Partner Integration Kit with native ABI bindings and SHA-384 receipts.</p>
+          </article>
+        </div>
+
+        <div class="ru-cta-row">
+          <a class="zs-btn zs-btn-primary" href="../buy/index.html?track=autonomy">Configure Commercial License -&gt; /buy/</a>
+          <button id="btnOpenMetadataModal" class="zs-btn zs-btn-ghost" type="button">Inspect Public Route Metadata</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="paperModal" class="ru-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paperModalTitle" hidden>
+    <div class="ru-modal-panel">
+      <div class="ru-card-head">
+        <div>
+          <span id="paperModalCat" class="ru-pill ru-pill-ruby">Monograph</span>
+          <h2 id="paperModalTitle">Monograph Title</h2>
+          <p id="paperModalMeta" class="ru-meta-line"></p>
+        </div>
+        <button id="btnClosePaperModal" class="zs-btn zs-btn-ghost" type="button">Close</button>
+      </div>
+      <div id="paperModalBody"></div>
+    </div>
+  </div>
+
+  <div id="metadataModal" class="ru-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="metadataModalTitle" hidden>
+    <div class="ru-modal-panel">
+      <div class="ru-card-head">
+        <h2 id="metadataModalTitle">Self-Contained Route &amp; Constitutional Metadata</h2>
+        <button id="btnCloseMetadataModal" class="zs-btn zs-btn-ghost" type="button">Close</button>
+      </div>
+      <p class="ru-prose">
+        Zero external CDNs or telemetry endpoints are required. Copy the public architectural route manifest below for integration verification.
+      </p>
+      <div class="ru-cta-row">
+        <button id="btnCopyManifestJson" class="zs-btn zs-btn-ghost" type="button">Copy Manifest JSON</button>
+      </div>
+      <pre id="metadataPreviewBox" class="ru-code-pre"></pre>
+    </div>
+  </div>
+
+  <div id="toast" class="ru-toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="zs-footer" aria-label="NuClide Research footer">
+    <div class="zs-shell">
+      <div class="zs-footer-grid">
+        <div>
+          <h3>NuClide Research</h3>
+          <ul>
+            <li><a href="../index.html">Home (Zoe | Ablation)</a></li>
+            <li><a href="../zoe/index.html">Zoe Conversation Room</a></li>
+            <li><a href="../slides/index.html">Research Slides Digest</a></li>
+            <li><a href="../autonomy-lab/index.html">Autonomy Lab &amp; Tomography</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Platforms &amp; Licensing</h3>
+          <ul>
+            <li><a href="../ablation/index.html">Ablation v3.0 + GEM Workbench</a></li>
+            <li><a href="../buy/index.html?track=autonomy">Buy &amp; Pricing Configurator</a></li>
+            <li><a href="../values/index.html">Values &amp; Constitution</a></li>
+            <li><a href="./index.html" aria-current="page">Research Universe Archive</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact &amp; Appearance</h3>
+          <ul>
+            <li><a href="mailto:zoe@nuclide-research.com">zoe@nuclide-research.com</a></li>
+            <li><a href="mailto:ablation@nuclide-research.com">ablation@nuclide-research.com</a></li>
+            <li><button type="button" class="zs-btn zs-btn-quiet zs-btn-compact" id="themeToggleFooter" data-theme-toggle="true" aria-pressed="true"><span data-theme-toggle-label="true">Light</span></button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="zs-invariants-bar" aria-label="Canonical constitutional invariants">
+        <span class="zs-inv-pill">advisory_only=True</span>
+        <span class="zs-inv-pill">clinical_action_authorized=False</span>
+        <span class="zs-inv-pill">cure_claim=False</span>
+        <span class="zs-inv-pill">wet_lab_validation_required=True</span>
+        <span class="zs-inv-pill">sentience_claimed=False</span>
+        <span class="zs-inv-pill">zoe_clone_claimed=False</span>
+        <span class="zs-inv-pill">l5_agi_qualified=False</span>
+      </div>
+
+      <p class="zs-colophon">
+        NuClide Research &middot; Zoe Research Universe &amp; Complete Papers Archive &middot; Static zero-dependency site &middot; Strict <code>'self'</code> CSP &middot; Zero external CDNs &middot; Computational research and advisory software only.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

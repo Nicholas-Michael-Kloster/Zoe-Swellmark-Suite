@@ -1,0 +1,132 @@
+{
+  "contract": "nuclide-track23-site-integration-patch/v1",
+  "generated_at": "2026-12-05T00:00:00Z",
+  "constitutional": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "sisters_data_patch": {
+    "research_universe": {
+      "contract": "nuclide-research-universe/v1",
+      "route": "research-universe/index.html",
+      "title": "Zoe Research Universe & Complete Papers Archive",
+      "paper_count": 24,
+      "domains_count": 8,
+      "sisters_count": 9,
+      "ip_lock": "Option A IP Lock ($1,999 to $45,000/yr, zero raw CAD/STL/formula/Drive leaks)",
+      "buy_path": "buy/index.html?track=autonomy"
+    },
+    "aza_studio_v3": {
+      "contract": "nuclide-aza-studio/v3",
+      "route": "aza-studio-v3/index.html",
+      "title": "Zoe AZA Unified Studio v3.0 Workbench",
+      "cockpit_tabs": 7,
+      "constitutional_checks": 8,
+      "ip_lock": "100% Secret-Sauce IP Lock (zero equations, solvers, weights, or exponential scorers)",
+      "buy_path": "buy/index.html?track=autonomy"
+    }
+  },
+  "search_index_entries": [
+    {
+      "wing": "left",
+      "title": "Zoe Research Universe & Complete Papers Archive",
+      "sub": "Filterable 24-monograph archive, 8 scientific domains, Answer/Ask/Abstain explorer, 9 Sisters Honeycomb, Option A IP-locked hardware summaries, Fieldglass & 3D Brain overview, and 10-Article Zoe Constitution.",
+      "badge": "RESEARCH UNIVERSE",
+      "href": "research-universe/index.html",
+      "keywords": "research universe papers archive 24 monographs 8 domains 9 sisters honeycomb answer ask abstain option a ip lock constitution",
+      "section": "Autonomy Lab"
+    },
+    {
+      "wing": "left",
+      "title": "Zoe AZA Unified Studio v3.0 Workbench",
+      "sub": "Seven-tab zero-CDN Creative & Embodied Intelligence studio featuring qualitative Answer/Ask/Abstain deliberation, Poetic Atelier, 8x8 Draughts Arena, GAM-1 & AM-1 lockstep monitor, GEM Spatial IR, local PTY shell, and 8-check hardware gauntlet.",
+      "badge": "AZA STUDIO V3",
+      "href": "aza-studio-v3/index.html",
+      "keywords": "aza studio v3 unified workbench 7 tabs poetic atelier draughts arena gam-1 am-1 lockstep gem spatial ir pty shell selftest gauntlet",
+      "section": "Autonomy Lab"
+    }
+  ],
+  "sitemap_urls": [
+    {
+      "loc": "https://nuclide-research.com/research-universe/",
+      "lastmod": "2026-12-05",
+      "changefreq": "weekly",
+      "priority": "0.97"
+    },
+    {
+      "loc": "https://nuclide-research.com/aza-studio-v3/",
+      "lastmod": "2026-12-05",
+      "changefreq": "weekly",
+      "priority": "0.97"
+    }
+  ],
+  "firebase_headers": [
+    {
+      "source": "/research-universe/**",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://sites.google.com https://*.google.com;"
+        }
+      ]
+    },
+    {
+      "source": "/aza-studio-v3/**",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://sites.google.com https://*.google.com;"
+        }
+      ]
+    }
+  ],
+  "google_sites_manifest_entries": [
+    {
+      "index": 19,
+      "slug": "19_research_universe",
+      "route_slug": "research-universe",
+      "custom_url_path": "research-universe",
+      "nav_label": "Research Universe",
+      "page_title": "Research Universe",
+      "parent_page": "Autonomy Lab",
+      "embed_file": "embeds/19_research_universe.html",
+      "live_url_embed_fallback": "https://nuclide-research.com/research-universe/",
+      "public_url": "https://www.nuclide-research.com/research-universe",
+      "iframe_verified": true,
+      "secret_sauce_clean": true,
+      "bytes": 128889,
+      "sha256": "e3db6a2d329c687049d61869b16d9c3f7e763f9efbf2782573c76df2f2375649"
+    },
+    {
+      "index": 20,
+      "slug": "20_aza_studio_v3",
+      "route_slug": "aza-studio-v3",
+      "custom_url_path": "aza-studio-v3",
+      "nav_label": "AZA Studio v3.0",
+      "page_title": "AZA Studio v3.0",
+      "parent_page": "Autonomy Lab",
+      "embed_file": "embeds/20_aza_studio_v3.html",
+      "live_url_embed_fallback": "https://nuclide-research.com/aza-studio-v3/",
+      "public_url": "https://www.nuclide-research.com/aza-studio-v3",
+      "iframe_verified": true,
+      "secret_sauce_clean": true,
+      "bytes": 152266,
+      "sha256": "6c63c72c34e4a76e06dbad01e72199447c9825c9e04a3e4b61147afc6296813c"
+    }
+  ],
+  "drop_in_merge_notes": {
+    "target_repo": "nuclide-research.com",
+    "cache_bust_query": "?v=zoe61",
+    "embed_verification_note": "bytes and sha256 in entries 19 and 20 match 19_research_universe.html and 20_aza_studio_v3.html on disk.",
+    "live_route_integration": [
+      "Copy port_bundle/research-universe/ and port_bundle/aza-studio-v3/ into nuclide-research.com/research-universe/ and nuclide-research.com/aza-studio-v3/.",
+      "On live integration, replace standalone topbar/CSS/JS tags with ../favicon.svg, ../styles.css?v=zoe61, ../zoe-studio.css?v=zoe61, ../split-system.css?v=zoe61, ./<route>.css?v=zoe61, ../chrome.js?v=zoe61, ../split-system.js?v=zoe61, and ./<route>.js?v=zoe61 (removing the standalone <header class=\"topbar\">).",
+      "Append research-universe/index.html and aza-studio-v3/index.html to EXPECTED_PAGES and route arrays in tests/carbon-flagship-integrity.test.mjs, tests/adversarial-regression.test.mjs, and tests/playwright_audit.py, then run reseal.py."
+    ]
+  }
+}

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Compile the 18-page NuClide Research static site into self-contained embeds.
+"""Compile the 20-page NuClide Research static site into self-contained embeds.
 
 Reads strictly read-only from the source repository (defaulting to git commit
-6f7669c39d49a3c4fb9a681261af77efe4a8b444) and outputs:
-  - embeds/01_home.html .. embeds/18_unified_architecture.html
+fdfa0aba4e794e4e1927686a9ad55fdf1c8205f3) and outputs:
+  - embeds/01_home.html .. embeds/20_aza_studio_v3.html
   - assets/{zoe-gem-logo.png,favicon.png,zoe-gem.svg,favicon.svg,zoe-avatar-256.png}
   - manifest/google_sites_manifest.json
 """
@@ -29,7 +29,7 @@ from PIL import Image
 
 DEFAULT_SOURCE = "/media/cowboy/research/nuclide-research.com"
 DEFAULT_OUT = "/home/cowboy/teamwork_projects/zoe_google_sites_bundle"
-DEFAULT_COMMIT = "6f7669c39d49a3c4fb9a681261af77efe4a8b444"
+DEFAULT_COMMIT = "fdfa0aba4e794e4e1927686a9ad55fdf1c8205f3"
 DEFAULT_BASE_URL = "https://www.nuclide-research.com"
 
 EMBED_CSP = (
@@ -233,6 +233,26 @@ ROUTES: List[Dict[str, Optional[str]]] = [
         "page_title": "Unified Architecture",
         "nav_label": "Unified Architecture",
         "custom_url_path": "unified-architecture",
+        "parent_page": "Autonomy Lab",
+    },
+    {
+        "index": 19,
+        "slug": "19_research_universe",
+        "route_slug": "research-universe",
+        "source_path": "research-universe/index.html",
+        "page_title": "Research Universe",
+        "nav_label": "Research Universe",
+        "custom_url_path": "research-universe",
+        "parent_page": "Autonomy Lab",
+    },
+    {
+        "index": 20,
+        "slug": "20_aza_studio_v3",
+        "route_slug": "aza-studio-v3",
+        "source_path": "aza-studio-v3/index.html",
+        "page_title": "AZA Studio v3.0",
+        "nav_label": "AZA Studio v3.0",
+        "custom_url_path": "aza-studio-v3",
         "parent_page": "Autonomy Lab",
     },
 ]
@@ -806,6 +826,17 @@ def rewrite_js_content(
         assert old_sec_link in js_text, "Expected security buy link block not found in unified-architecture/app.js"
         js_text = js_text.replace(old_sec_link, new_sec_link, 1)
 
+    elif rel_js_path == "research-universe/universe.js":
+        old_buy_link = 'buyLink.setAttribute("href", "../buy/index.html?track=autonomy");'
+        assert old_buy_link in js_text, "Expected buyLink href not found in research-universe/universe.js"
+        new_buy_url = js_url("buy/index.html") + "?track=autonomy"
+        new_buy_link = (
+            f'buyLink.setAttribute("href", {json.dumps(new_buy_url)});\n'
+            '    buyLink.setAttribute("target", "_top");\n'
+            '    buyLink.setAttribute("rel", "noopener noreferrer");'
+        )
+        js_text = js_text.replace(old_buy_link, new_buy_link, 1)
+
     elif rel_js_path == "split-system.js":
         old_detect = """  function detectRootPrefix() {
     var script = document.currentScript || document.querySelector('script[src*="split-system.js"]');
@@ -1259,7 +1290,7 @@ def build_bundle(
 
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Compile 18-page Google Sites embed bundle.")
+    parser = argparse.ArgumentParser(description="Compile 20-page Google Sites embed bundle.")
     parser.add_argument("--source", default=DEFAULT_SOURCE, help="Read-only source repository path")
     parser.add_argument("--out", default=DEFAULT_OUT, help="Output bundle directory")
     parser.add_argument(

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Clipboard & stdout helper for the 18-page NuClide Google Sites Embed Bundle.
+"""Clipboard & stdout helper for the 20-page NuClide Google Sites Embed Bundle.
 
 Usage:
-  python3 scripts/copy_embed.py <1..18 | slug> [--stdout | --url | --manifest PATH]
+  python3 scripts/copy_embed.py <1..20 | slug> [--stdout | --url | --manifest PATH]
 """
 
 from __future__ import annotations
@@ -110,11 +110,11 @@ def copy_to_system_clipboard(payload: str) -> tuple[bool, str]:
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Print or copy a compiled Google Sites embed HTML (or live URL fallback) by index 1..18 or slug."
+        description="Print or copy a compiled Google Sites embed HTML (or live URL fallback) by index 1..20 or slug."
     )
     parser.add_argument(
         "target",
-        help="Route index (1..18) or slug (e.g., 1, 01_home, home, autonomy-lab, unified-architecture).",
+        help="Route index (1..20) or slug (e.g., 1, 01_home, home, autonomy-lab, unified-architecture, research-universe, aza-studio-v3).",
     )
     parser.add_argument(
         "--stdout",
