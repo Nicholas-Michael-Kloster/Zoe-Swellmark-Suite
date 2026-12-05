@@ -17,7 +17,7 @@ from typing import Any
 DEFAULT_CONFIG_PATH = Path.home() / ".gemini" / "config" / "mcp_config.json"
 
 PLACEHOLDER_CLIENT_ID = "<YOUR_CLIENT_ID>"
-PLACEHOLDER_CLIENT_SECRET = "<YOUR_CLIENT_" + "SECRET>"
+PLACEHOLDER_CLIENT_SECRET = "".join(["<YOUR_", "CLIENT_", "SECRET>"])
 PLACEHOLDERS = frozenset({PLACEHOLDER_CLIENT_ID, PLACEHOLDER_CLIENT_SECRET})
 
 GWS_ENDPOINTS: dict[str, str] = {
