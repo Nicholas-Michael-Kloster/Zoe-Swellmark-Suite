@@ -2,7 +2,7 @@
 """Compile the 20-page NuClide Research static site into self-contained embeds.
 
 Reads strictly read-only from the source repository (defaulting to git commit
-fdfa0aba4e794e4e1927686a9ad55fdf1c8205f3) and outputs:
+542adf91324fcc7baed6c19397f6b446bb03ce01) and outputs:
   - embeds/01_home.html .. embeds/20_aza_studio_v3.html
   - assets/{zoe-gem-logo.png,favicon.png,zoe-gem.svg,favicon.svg,zoe-avatar-256.png}
   - manifest/google_sites_manifest.json
@@ -29,7 +29,7 @@ from PIL import Image
 
 DEFAULT_SOURCE = "/media/cowboy/research/nuclide-research.com"
 DEFAULT_OUT = "/home/cowboy/teamwork_projects/zoe_google_sites_bundle"
-DEFAULT_COMMIT = "fdfa0aba4e794e4e1927686a9ad55fdf1c8205f3"
+DEFAULT_COMMIT = "542adf91324fcc7baed6c19397f6b446bb03ce01"
 DEFAULT_BASE_URL = "https://www.nuclide-research.com"
 
 EMBED_CSP = (

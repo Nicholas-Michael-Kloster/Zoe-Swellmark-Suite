@@ -1,6 +1,6 @@
 # Zoe Swellmark & Creative Intelligence Engineering Suite
 
-Private, verified archival engineering suite uniting all 17 completed Zoe Swellmark & Creative Intelligence project tracks alongside sanitized `zoe-aza/` source code (20 live `nuclide-research.com` routes and 20 Google Sites embeds pinned to `fdfa0aba4e794e4e1927686a9ad55fdf1c8205f3`).
+Private, verified archival engineering suite uniting all 17 completed Zoe Swellmark & Creative Intelligence project tracks alongside sanitized `zoe-aza/` source code (20 live `nuclide-research.com` routes and 20 Google Sites embeds pinned to `542adf91324fcc7baed6c19397f6b446bb03ce01`).
 
 ## 9-Sister Honeycomb Council Routing
 
@@ -61,7 +61,7 @@ All computational research, hardware/CAD, biomechanics, kernel, and studio packa
 | 12 | `zoe_collaborative_blueprint/` | Collaborative multi-agent blueprint specification, Python/JS bindings, and interactive docs |
 | 13 | `zoe_day1_starter/` | Day-1 workstation starter kit, identity guide, and port bundle |
 | 14 | `zoe_google_hosting_kit/` | Google hosting migration scripts, templates, and cutover runbook |
-| 15 | `zoe_google_sites_bundle/` | 20 self-contained Google Sites HTML embeds (`01_home.html`..`20_aza_studio_v3.html`), manifest (pinned to `fdfa0aba4e794e4e1927686a9ad55fdf1c8205f3`), raster assets, 20-page paste deck, and cutover guides |
+| 15 | `zoe_google_sites_bundle/` | 20 self-contained Google Sites HTML embeds (`01_home.html`..`20_aza_studio_v3.html`), manifest (pinned to `542adf91324fcc7baed6c19397f6b446bb03ce01`), raster assets, 20-page paste deck, and cutover guides |
 | 16 | `zoe_unified_architecture_hub/` | Zero-CDN, strict-CSP Unified Architecture Hub (3 public front doors, 21-route IA consolidation explorer, qualitative embodiment studio, Option A IP-locked systems index, and redacted blueprint audit report) |
 | 17 | `zoe_research_universe_and_aza_v3/` | Track 23 zero-CDN, strict-CSP Research Universe (24 monographs, 8 domains, 9 Sisters, 10-Article Constitution) and AZA Unified Studio v3.0 (7-tab creative & embodied workbench), plus standalone embeds `19` & `20` |
 | 18 | `zoe-aza/` | Sanitized Zoe AZA terminal, PWA, Android app source, and core Python engine (keystores, APKs, tarballs, and `poems/` stripped) |

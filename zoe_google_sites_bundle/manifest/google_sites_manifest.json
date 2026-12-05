@@ -16,7 +16,7 @@
       "public_url": "https://www.nuclide-research.com/",
       "route_slug": "home",
       "secret_sauce_clean": true,
-      "sha256": "8e03057abb0f2e9e0fba3450411b079614b75de8e683118ab8b50cb42eb6e878",
+      "sha256": "4345f6b13ed3d73a467a97ec63ac374218b75dd111972a5a517da789f841eba5",
       "slug": "01_home"
     },
     {
@@ -96,7 +96,7 @@
       "public_url": "https://www.nuclide-research.com/buy",
       "route_slug": "buy",
       "secret_sauce_clean": true,
-      "sha256": "1f03dac33b4a464de94a467fc3d854d3e95930c6e63505c1e81099c2daf86fce",
+      "sha256": "7b5118889f4a017bdfe99114d6fd21cf108bfd7aa701effba3da28c603c4ba0c",
       "slug": "06_buy"
     },
     {
@@ -288,7 +288,7 @@
       "public_url": "https://www.nuclide-research.com/unified-architecture",
       "route_slug": "unified-architecture",
       "secret_sauce_clean": true,
-      "sha256": "fffbb806d8c380c6ed801cde89f452626d283b542c44da05150eae4ea0f20e65",
+      "sha256": "4e57611bc091e20c41a0e585c34866ee9d5cb1dc65f832fe887e23f52aa3f967",
       "slug": "18_unified_architecture"
     },
     {
@@ -324,7 +324,7 @@
       "slug": "20_aza_studio_v3"
     }
   ],
-  "source_commit": "fdfa0aba4e794e4e1927686a9ad55fdf1c8205f3",
+  "source_commit": "542adf91324fcc7baed6c19397f6b446bb03ce01",
   "source_repo": "/media/cowboy/research/nuclide-research.com",
   "top_nav_order": [
     "Home",

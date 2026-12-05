@@ -1,7 +1,7 @@
 # Zero-Downtime Squarespace DNS to Google Sites Cutover Guide
 
 **Target Production Domain:** `https://www.nuclide-research.com` (with apex `https://nuclide-research.com` 301 redirect)
-**Pinned Source Commit:** `fdfa0aba4e794e4e1927686a9ad55fdf1c8205f3`
+**Pinned Source Commit:** `542adf91324fcc7baed6c19397f6b446bb03ce01`
 **DNS Registrar / Host:** Squarespace Domains
 **Previous Static Host:** GitHub Pages (`nuclide-research.com` `CNAME`)
 **Target Host:** Google Sites (`ghs.googlehosted.com`)
