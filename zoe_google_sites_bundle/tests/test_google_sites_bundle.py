@@ -27,7 +27,7 @@ from playwright.sync_api import Browser, sync_playwright
 
 BUNDLE_ROOT = Path(__file__).resolve().parent.parent
 SOURCE_REPO = Path("/media/cowboy/research/nuclide-research.com")
-SOURCE_COMMIT = "0984e1990a22111381ce618987a1bdf50f09dd5c"
+SOURCE_COMMIT = "a4b2f9c3bd4d1c38bac472b78ffa64185ddc3908"
 BASE_URL = "https://www.nuclide-research.com"
 CHROME_PATH = "/usr/bin/google-chrome"
 CHROME_ARGS = ["--no-sandbox", "--disable-dev-shm-usage"]

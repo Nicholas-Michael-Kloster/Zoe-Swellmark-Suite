@@ -4,7 +4,7 @@
   "embed_mode": "google-sites",
   "pages": [
     {
-      "bytes": 1124201,
+      "bytes": 1145373,
       "custom_url_path": "home",
       "embed_file": "embeds/01_home.html",
       "iframe_verified": true,
@@ -16,11 +16,11 @@
       "public_url": "https://www.nuclide-research.com/",
       "route_slug": "home",
       "secret_sauce_clean": true,
-      "sha256": "5a69bae56b9ccdb2c6992333b9630a02c68ca7a0248c6a7658b5d1ec1a7da79a",
+      "sha256": "c89d5569b0fd792ed4ce65b90dfcbc136f150b9cb13518510e10f0c879b0fe7b",
       "slug": "01_home"
     },
     {
-      "bytes": 1188314,
+      "bytes": 1200055,
       "custom_url_path": "zoe",
       "embed_file": "embeds/02_zoe.html",
       "iframe_verified": true,
@@ -32,11 +32,11 @@
       "public_url": "https://www.nuclide-research.com/zoe",
       "route_slug": "zoe",
       "secret_sauce_clean": true,
-      "sha256": "c81fe27298e42cad3274bc8bd95e8ef5f7fa418167095f2e790f7cec8a586c06",
+      "sha256": "42f426e4c5a3eace5c8e8e2eb72c27756a7cf0bc6431f01e358c4bb6f3110d87",
       "slug": "02_zoe"
     },
     {
-      "bytes": 386311,
+      "bytes": 387703,
       "custom_url_path": "slides",
       "embed_file": "embeds/03_slides.html",
       "iframe_verified": true,
@@ -48,11 +48,11 @@
       "public_url": "https://www.nuclide-research.com/slides",
       "route_slug": "slides",
       "secret_sauce_clean": true,
-      "sha256": "a06fd7d044c7299121911ad294cacb60ab464529a07635ac8e87dbee62a5cbbc",
+      "sha256": "5d119216b25aa780c7d8653a6b61642b322a526ccc2a749fbcff2702adc29b9e",
       "slug": "03_slides"
     },
     {
-      "bytes": 540283,
+      "bytes": 541675,
       "custom_url_path": "autonomy-lab",
       "embed_file": "embeds/04_autonomy_lab.html",
       "iframe_verified": true,
@@ -64,11 +64,11 @@
       "public_url": "https://www.nuclide-research.com/autonomy-lab",
       "route_slug": "autonomy-lab",
       "secret_sauce_clean": true,
-      "sha256": "db12501736c1785a511600356546486e82cde35045d930130c99e89d5d7885e5",
+      "sha256": "41f01cdb04e318ca4dc69e9d3650cda73ed451dc56c146b2c93105a36b238f16",
       "slug": "04_autonomy_lab"
     },
     {
-      "bytes": 614780,
+      "bytes": 616172,
       "custom_url_path": "ablation",
       "embed_file": "embeds/05_ablation.html",
       "iframe_verified": true,
@@ -80,11 +80,11 @@
       "public_url": "https://www.nuclide-research.com/ablation",
       "route_slug": "ablation",
       "secret_sauce_clean": true,
-      "sha256": "9f31e9d824433a11334585a294168a2895543df9fea4570261483d3569507a9a",
+      "sha256": "9d81b2b22275174f022ffc6955e70073c3bb20edbc192a56413ed7f264afb73b",
       "slug": "05_ablation"
     },
     {
-      "bytes": 231515,
+      "bytes": 232907,
       "custom_url_path": "buy",
       "embed_file": "embeds/06_buy.html",
       "iframe_verified": true,
@@ -96,11 +96,11 @@
       "public_url": "https://www.nuclide-research.com/buy",
       "route_slug": "buy",
       "secret_sauce_clean": true,
-      "sha256": "1888b9d3568bc54d703568678533e4b096049974e96dd9a9f5ab8c050fa37810",
+      "sha256": "82fd088be83fcbf2fd82ef154ba57394e67d9a19a3b233ca3780208458179106",
       "slug": "06_buy"
     },
     {
-      "bytes": 186690,
+      "bytes": 188082,
       "custom_url_path": "values",
       "embed_file": "embeds/07_values.html",
       "iframe_verified": true,
@@ -112,11 +112,11 @@
       "public_url": "https://www.nuclide-research.com/values",
       "route_slug": "values",
       "secret_sauce_clean": true,
-      "sha256": "8ef03e702403c98a3fa4e29e127d62a16ab4cbdaae4407437c228c8b33e03f24",
+      "sha256": "b7e234138bfdae3170ad96a8915cb577bc9e07d3c2d6096ccee389f598956a02",
       "slug": "07_values"
     },
     {
-      "bytes": 1100711,
+      "bytes": 1102103,
       "custom_url_path": "tomography-arena",
       "embed_file": "embeds/08_tomography_arena.html",
       "iframe_verified": true,
@@ -128,11 +128,11 @@
       "public_url": "https://www.nuclide-research.com/tomography-arena",
       "route_slug": "tomography-arena",
       "secret_sauce_clean": true,
-      "sha256": "e7693bb0272a97b928d829dced2ac5f87361109e883f1cc1b12af0ef64dc7a5f",
+      "sha256": "1dcd1ae9b83034d2300eb8d7c0b7bd907beaa0e5fc68d0b75b9769e96be63edc",
       "slug": "08_tomography_arena"
     },
     {
-      "bytes": 294390,
+      "bytes": 295782,
       "custom_url_path": "poetic-resonance",
       "embed_file": "embeds/09_poetic_resonance.html",
       "iframe_verified": true,
@@ -144,11 +144,11 @@
       "public_url": "https://www.nuclide-research.com/poetic-resonance",
       "route_slug": "poetic-resonance",
       "secret_sauce_clean": true,
-      "sha256": "500ac61eb3cbaef0b5c54614e5b44b486edb17561c5459546c7b514cd97cbc2b",
+      "sha256": "586f0ce61802298643433e2a61950b1c2b83724c4901d0c1107e7d85e01ce11d",
       "slug": "09_poetic_resonance"
     },
     {
-      "bytes": 2074345,
+      "bytes": 2075737,
       "custom_url_path": "gam1-biomechanics",
       "embed_file": "embeds/10_gam1_biomechanics.html",
       "iframe_verified": true,
@@ -160,11 +160,11 @@
       "public_url": "https://www.nuclide-research.com/gam1-biomechanics",
       "route_slug": "gam1-biomechanics",
       "secret_sauce_clean": true,
-      "sha256": "f403ae03d0acc814e3427aa3f41734997fc5e675b2e5b5d5dc73e4b3f4d5850c",
+      "sha256": "988a469944f90a27c973a5dea4c88a1aad7e4f862e8f469554cbbcadea57be91",
       "slug": "10_gam1_biomechanics"
     },
     {
-      "bytes": 339125,
+      "bytes": 340517,
       "custom_url_path": "edge-stack",
       "embed_file": "embeds/11_edge_stack.html",
       "iframe_verified": true,
@@ -176,11 +176,11 @@
       "public_url": "https://www.nuclide-research.com/edge-stack",
       "route_slug": "edge-stack",
       "secret_sauce_clean": true,
-      "sha256": "6b3f731345e65ce3c00883c8c3ed7882b4b0c52debfa20681737daf3b5275b7c",
+      "sha256": "e4ebe950a890e93e46abb9e3cb2852e95e326532d2cb228eb7f635830b2adb00",
       "slug": "11_edge_stack"
     },
     {
-      "bytes": 240070,
+      "bytes": 241462,
       "custom_url_path": "am1-vessel",
       "embed_file": "embeds/12_am1_vessel.html",
       "iframe_verified": true,
@@ -192,11 +192,11 @@
       "public_url": "https://www.nuclide-research.com/am1-vessel",
       "route_slug": "am1-vessel",
       "secret_sauce_clean": true,
-      "sha256": "4325a298adee37df1e178638af30045c97eb7da7872ca0a1b6b7094e5ffd5a74",
+      "sha256": "019d7ef622b9e203046b061f2db9334c5dbec7b428f9a22d4a087900acd81ba2",
       "slug": "12_am1_vessel"
     },
     {
-      "bytes": 216470,
+      "bytes": 217862,
       "custom_url_path": "autonomy64",
       "embed_file": "embeds/13_autonomy64.html",
       "iframe_verified": true,
@@ -208,11 +208,11 @@
       "public_url": "https://www.nuclide-research.com/autonomy64",
       "route_slug": "autonomy64",
       "secret_sauce_clean": true,
-      "sha256": "ed2be2ecd3d680abcb8ea6f17f4eb91d62ee2a7d544c48e692acb05df569dfdc",
+      "sha256": "60b4911c95f7970555503f5138dd6b09458acf7d92ba6778ba3aa5011e27fbbf",
       "slug": "13_autonomy64"
     },
     {
-      "bytes": 192534,
+      "bytes": 193926,
       "custom_url_path": "universal-kernel",
       "embed_file": "embeds/14_universal_kernel.html",
       "iframe_verified": true,
@@ -224,11 +224,11 @@
       "public_url": "https://www.nuclide-research.com/universal-kernel",
       "route_slug": "universal-kernel",
       "secret_sauce_clean": true,
-      "sha256": "034c0863e0355860fb87d8ae3516e5b2f6474a312652898e53bd5f05166ab280",
+      "sha256": "20f7558e33ca7c796f7328b69b2e2b365489646aafe4e3fb7712686a65b62a12",
       "slug": "14_universal_kernel"
     },
     {
-      "bytes": 277624,
+      "bytes": 279016,
       "custom_url_path": "gem1986",
       "embed_file": "embeds/15_gem1986.html",
       "iframe_verified": true,
@@ -240,11 +240,11 @@
       "public_url": "https://www.nuclide-research.com/gem1986",
       "route_slug": "gem1986",
       "secret_sauce_clean": true,
-      "sha256": "ba203e61b09c82f168f63606ededd807ae114564db349f5baf2ebf636c6bd14d",
+      "sha256": "759b83cefef46e87a2d2a0d39b7c03697daab765b80ec12337ab657ca19acd5c",
       "slug": "15_gem1986"
     },
     {
-      "bytes": 229791,
+      "bytes": 231183,
       "custom_url_path": "blueprint",
       "embed_file": "embeds/16_blueprint.html",
       "iframe_verified": true,
@@ -256,11 +256,11 @@
       "public_url": "https://www.nuclide-research.com/blueprint",
       "route_slug": "blueprint",
       "secret_sauce_clean": true,
-      "sha256": "593afbe738012a38b5b5cdbc0c8d632639a203255a228b8976297f3a299d5fde",
+      "sha256": "752098d31861b98fe702092c62eaed0702e98e02e060405e5f370c60feda0108",
       "slug": "16_blueprint"
     },
     {
-      "bytes": 195283,
+      "bytes": 196675,
       "custom_url_path": "zoe-identity",
       "embed_file": "embeds/17_zoe_identity.html",
       "iframe_verified": true,
@@ -272,11 +272,11 @@
       "public_url": "https://www.nuclide-research.com/zoe-identity",
       "route_slug": "zoe-identity",
       "secret_sauce_clean": true,
-      "sha256": "12860ca597d9d435c65aad13f1a56ff5ab27e27ccdce8e1771816fabda8a6348",
+      "sha256": "e0b9b7b6cf424a24da84d94e46b3f01a72c63eb834c37bc5e3f75d151df6f77c",
       "slug": "17_zoe_identity"
     },
     {
-      "bytes": 199225,
+      "bytes": 245822,
       "custom_url_path": "unified-architecture",
       "embed_file": "embeds/18_unified_architecture.html",
       "iframe_verified": true,
@@ -288,11 +288,11 @@
       "public_url": "https://www.nuclide-research.com/unified-architecture",
       "route_slug": "unified-architecture",
       "secret_sauce_clean": true,
-      "sha256": "5273ae1dfa36c22c2ab1f1c8fe3c9f7ad63e5391348c7daebd15ea6dbbd9e4c2",
+      "sha256": "360448b2882e45f92707bd85e2213dac07b4463bb2e1da9c3a4494d25517e9f5",
       "slug": "18_unified_architecture"
     },
     {
-      "bytes": 237177,
+      "bytes": 238569,
       "custom_url_path": "research-universe",
       "embed_file": "embeds/19_research_universe.html",
       "iframe_verified": true,
@@ -304,11 +304,11 @@
       "public_url": "https://www.nuclide-research.com/research-universe",
       "route_slug": "research-universe",
       "secret_sauce_clean": true,
-      "sha256": "4c8edeb0303a9b1177156f2b7d70c3257dfb9fa65f56b8e34a6aceb95725f9ed",
+      "sha256": "78ecc63c8ceb97277356bc3e5507644cc94d9072efd662840ff0acc79f2f4bb6",
       "slug": "19_research_universe"
     },
     {
-      "bytes": 261305,
+      "bytes": 262697,
       "custom_url_path": "aza-studio-v3",
       "embed_file": "embeds/20_aza_studio_v3.html",
       "iframe_verified": true,
@@ -320,7 +320,7 @@
       "public_url": "https://www.nuclide-research.com/aza-studio-v3",
       "route_slug": "aza-studio-v3",
       "secret_sauce_clean": true,
-      "sha256": "75091b8fd665e1ba19d12e423256f7c28ae0b79fcd822f5443106b5e31c6e5f4",
+      "sha256": "0dac8cb5f667af7685f31977071fc8bf2ece1a5876c7cbe50a3a3588ebb433df",
       "slug": "20_aza_studio_v3"
     },
     {
@@ -340,7 +340,7 @@
       "slug": "21_ablation_v3_portal"
     }
   ],
-  "source_commit": "0984e1990a22111381ce618987a1bdf50f09dd5c",
+  "source_commit": "a4b2f9c3bd4d1c38bac472b78ffa64185ddc3908",
   "source_repo": "/media/cowboy/research/nuclide-research.com",
   "top_nav_order": [
     "Home",

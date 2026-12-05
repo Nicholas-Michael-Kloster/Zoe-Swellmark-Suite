@@ -2,7 +2,7 @@
 
 **Target Site:** `https://www.nuclide-research.com` (`NuClide Research` | `Zoe (Creative Intelligence) & Ablation + GEM`)
 **Bundle Contract:** `nuclide-google-sites-bundle/v1` (21 self-contained embed routes)
-**Pinned Source Commit:** `0984e1990a22111381ce618987a1bdf50f09dd5c`
+**Pinned Source Commit:** `a4b2f9c3bd4d1c38bac472b78ffa64185ddc3908`
 **Reference Palette Modes:** Nocturnal Obsidian (primary dark) and Daylight Vellum (light parity)
 
 ---

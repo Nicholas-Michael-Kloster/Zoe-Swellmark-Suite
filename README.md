@@ -1,6 +1,6 @@
 # Zoe Swellmark & Creative Intelligence Engineering Suite
 
-Private, verified archival engineering suite uniting all 19 completed Zoe Swellmark & Creative Intelligence project tracks alongside sanitized `zoe-aza/` source code (21 live `nuclide-research.com` routes and 21 Google Sites embeds pinned to `0984e1990a22111381ce618987a1bdf50f09dd5c`).
+Private, verified archival engineering suite uniting all 19 completed Zoe Swellmark & Creative Intelligence project tracks alongside sanitized `zoe-aza/` source code (21 live `nuclide-research.com` routes and 21 Google Sites embeds pinned to `a4b2f9c3bd4d1c38bac472b78ffa64185ddc3908`).
 
 ## 9-Sister Honeycomb Council Routing
 
@@ -62,7 +62,7 @@ All computational research, hardware/CAD, biomechanics, kernel, and studio packa
 | 12 | `zoe_collaborative_blueprint/` | Collaborative multi-agent blueprint specification, Python/JS bindings, and interactive docs |
 | 13 | `zoe_day1_starter/` | Day-1 workstation starter kit, identity guide, and port bundle |
 | 14 | `zoe_google_hosting_kit/` | Google hosting migration scripts, templates, and cutover runbook |
-| 15 | `zoe_google_sites_bundle/` | 21 self-contained Google Sites HTML embeds (`01_home.html`..`21_ablation_v3_portal.html`), manifest (pinned to `0984e1990a22111381ce618987a1bdf50f09dd5c`), raster assets, 21-page paste deck, and cutover guides |
+| 15 | `zoe_google_sites_bundle/` | 21 self-contained Google Sites HTML embeds (`01_home.html`..`21_ablation_v3_portal.html`), manifest (pinned to `a4b2f9c3bd4d1c38bac472b78ffa64185ddc3908`), raster assets, 21-page paste deck, and cutover guides |
 | 16 | `zoe_unified_architecture_hub/` | Zero-CDN, strict-CSP Unified Architecture Hub (3 public front doors, 21-route IA consolidation explorer, qualitative embodiment studio, Option A IP-locked systems index, and redacted blueprint audit report) |
 | 17 | `zoe_research_universe_and_aza_v3/` | Track 23 zero-CDN, strict-CSP Research Universe (24 monographs, 8 domains, 9 Sisters, 10-Article Constitution) and AZA Unified Studio v3.0 (7-tab creative & embodied workbench), plus standalone embeds `19` & `20` |
 | 18 | `zoe_ablation_v3_gem_portal/` | Track 25 zero-CDN, strict-CSP Ablation v3.0 + GEM Master Portal (`port_bundle/ablation-v3/`, 4 Explanation Lenses, 4-Layer Funnel, 3-Pane RE Bench, `ZoeSafetyNet`, 37-ISA/135-cap/620-module search, standalone embed #21, audit & E2E verification) |

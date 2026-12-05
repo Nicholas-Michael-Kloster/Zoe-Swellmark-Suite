@@ -2,7 +2,7 @@
 """Compile the 21-page NuClide Research static site into self-contained embeds.
 
 Reads strictly read-only from the source repository (defaulting to git commit
-0984e1990a22111381ce618987a1bdf50f09dd5c) and outputs:
+a4b2f9c3bd4d1c38bac472b78ffa64185ddc3908) and outputs:
   - embeds/01_home.html .. embeds/21_ablation_v3_portal.html
   - assets/{zoe-gem-logo.png,favicon.png,zoe-gem.svg,favicon.svg,zoe-avatar-256.png}
   - manifest/google_sites_manifest.json
@@ -29,7 +29,7 @@ from PIL import Image
 
 DEFAULT_SOURCE = "/media/cowboy/research/nuclide-research.com"
 DEFAULT_OUT = "/home/cowboy/teamwork_projects/zoe_google_sites_bundle"
-DEFAULT_COMMIT = "0984e1990a22111381ce618987a1bdf50f09dd5c"
+DEFAULT_COMMIT = "a4b2f9c3bd4d1c38bac472b78ffa64185ddc3908"
 DEFAULT_BASE_URL = "https://www.nuclide-research.com"
 
 EMBED_CSP = (
@@ -838,6 +838,34 @@ def rewrite_js_content(
         card.appendChild(a);"""
         assert old_sec_link in js_text, "Expected security buy link block not found in unified-architecture/app.js"
         js_text = js_text.replace(old_sec_link, new_sec_link, 1)
+
+        old_sister_link = """      var routeLink = el("a", "zs-btn zs-btn-ghost", activeSister.route_label);
+      routeLink.href = "../" + activeSister.route;
+      actions.appendChild(routeLink);"""
+        new_sister_link = f"""      var routeLink = el("a", "zs-btn zs-btn-ghost", activeSister.route_label);
+      var rawSisterRoute = String(activeSister.route || "");
+      if (rawSisterRoute.indexOf("http") === 0) {{
+        routeLink.href = rawSisterRoute;
+      }} else {{
+        rawSisterRoute = rawSisterRoute.replace(/^(?:\\.\\.\\/|\\.\\/)+/, "");
+        var sHashIdx = rawSisterRoute.indexOf("#");
+        var sHash = sHashIdx !== -1 ? rawSisterRoute.slice(sHashIdx) : "";
+        var sBase = sHashIdx !== -1 ? rawSisterRoute.slice(0, sHashIdx) : rawSisterRoute;
+        var sQueryIdx = sBase.indexOf("?");
+        var sQuery = sQueryIdx !== -1 ? sBase.slice(sQueryIdx) : "";
+        var sPath = sQueryIdx !== -1 ? sBase.slice(0, sQueryIdx) : sBase;
+        if (sPath === "" || sPath === "index.html") {{
+          routeLink.href = {json.dumps(base + "/")} + sQuery + sHash;
+        }} else {{
+          sPath = sPath.replace(/\\/index\\.html$/, "");
+          routeLink.href = {json.dumps(base + "/")} + sPath + sQuery + sHash;
+        }}
+      }}
+      routeLink.target = "_top";
+      routeLink.rel = "noopener noreferrer";
+      actions.appendChild(routeLink);"""
+        assert old_sister_link in js_text, "Expected sister routeLink block not found in unified-architecture/app.js"
+        js_text = js_text.replace(old_sister_link, new_sister_link, 1)
 
     elif rel_js_path == "research-universe/universe.js":
         old_buy_link = 'buyLink.setAttribute("href", "../buy/index.html?track=autonomy");'

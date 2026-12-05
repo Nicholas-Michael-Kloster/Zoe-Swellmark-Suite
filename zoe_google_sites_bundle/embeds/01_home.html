@@ -3588,6 +3588,101 @@ body[data-theme="vellum"] .home-firewall-eq {
   gap: 10px;
 }
 
+/* Epistemic Firewall 4-Gate Stepper (#firewallStepper) */
+.home-firewall-stepper {
+  margin-top: 24px;
+  gap: 16px;
+}
+
+.home-firewall-stepper-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-firewall-tabs {
+  gap: 8px;
+}
+
+.home-firewall-tabs .zs-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+}
+
+.home-firewall-stage {
+  padding: 18px;
+  border-radius: 11px;
+  border: 1px solid var(--zs-rule-strong);
+  background: var(--zs-bg-elev);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-firewall-stage-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.home-firewall-stage-title {
+  font-size: 1.02rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--zs-ink);
+}
+
+.home-firewall-stage-body {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--zs-ink-soft);
+}
+
+.home-firewall-boundaries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.home-firewall-bound {
+  padding: 12px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.home-firewall-bound-lbl {
+  font-family: var(--zs-mono);
+  font-size: 0.71rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--zs-teal-text);
+}
+
+body[data-theme="vellum"] .home-firewall-bound-lbl {
+  color: #115E59;
+}
+
+.home-firewall-bound-text {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 0.86rem;
+  line-height: 1.56;
+  color: var(--zs-ink-soft);
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1120px) {
   .home-labs-grid {
@@ -3606,7 +3701,8 @@ body[data-theme="vellum"] .home-firewall-eq {
 }
 
 @media (max-width: 640px) {
-  .home-labs-grid {
+  .home-labs-grid,
+  .home-firewall-boundaries {
     grid-template-columns: 1fr;
   }
   .home-door-head {
@@ -4349,6 +4445,7 @@ html body.ns-split-ready, body[class].ns-split-ready {
           <div class="home-buy-cta-row">
             <a class="zs-btn zs-btn-primary" href="https://www.nuclide-research.com/autonomy-lab" target="_top" rel="noopener noreferrer">Explore Full Autonomy Lab &rarr;</a>
             <a class="zs-btn zs-btn-ghost" href="https://www.nuclide-research.com/buy?track=autonomy" target="_top" rel="noopener noreferrer">Autonomy Pricing &amp; Kits &rarr;</a>
+            <a class="zs-btn zs-btn-quiet" href="https://www.nuclide-research.com/unified-architecture#honeycomb-council" target="_top" rel="noopener noreferrer">Explore 9-Sister Honeycomb &amp; Consensus Bridge &rarr;</a>
           </div>
         </div>
       </div>
@@ -4432,6 +4529,43 @@ html body.ns-split-ready, body[class].ns-split-ready {
             </div>
           </article>
         </div>
+
+        <article class="zs-card home-firewall-stepper" id="firewallStepper" aria-labelledby="firewallStepperHeading">
+          <div class="home-firewall-stepper-head">
+            <div>
+              <span class="zs-kicker zs-kicker-teal">Interactive Gate Audit &middot; Article III</span>
+              <h3 id="firewallStepperHeading">Step Through the Four Epistemic Firewall Gates</h3>
+            </div>
+            <span class="home-exhibit-badge home-exhibit-badge-teal" id="firewallGateBadge">GATE 1 OF 4 &middot; MEASURE</span>
+          </div>
+
+          <div class="zs-chip-row home-firewall-tabs" id="firewallStepperTabs" role="tablist" aria-label="Epistemic Firewall gates">
+            <button type="button" class="zs-chip is-active" role="tab" aria-selected="true" data-firewall-gate="measure">1. Measure</button>
+            <button type="button" class="zs-chip" role="tab" aria-selected="false" data-firewall-gate="evidence">2. Evidence</button>
+            <button type="button" class="zs-chip" role="tab" aria-selected="false" data-firewall-gate="belief">3. Belief Update</button>
+            <button type="button" class="zs-chip" role="tab" aria-selected="false" data-firewall-gate="review">4. Human Review</button>
+          </div>
+
+          <div class="home-firewall-stage" id="firewallGatePanel" aria-live="polite">
+            <div class="home-firewall-stage-top">
+              <strong class="home-firewall-stage-title" id="firewallGateTitle">Gate 1: Measurement Records Bounded Inputs Only</strong>
+              <span class="zs-chassis-code" id="firewallGateRule">Rule: measurement != evidence</span>
+            </div>
+            <p class="home-firewall-stage-body" id="firewallGateBody">
+              A raw score, benchmark jump, or docking rank records only its input, method, and scope. A measurement cannot promote itself into verified evidence or auto-trigger any downstream action.
+            </p>
+            <div class="home-firewall-boundaries">
+              <div class="home-firewall-bound">
+                <span class="home-firewall-bound-lbl">Blocked Transition</span>
+                <p class="home-firewall-bound-text" id="firewallGateBlocked">Auto-triggering treatment, deployment, or safety sign-off directly from a raw score.</p>
+              </div>
+              <div class="home-firewall-bound">
+                <span class="home-firewall-bound-lbl">Required Before Next Gate</span>
+                <p class="home-firewall-bound-text" id="firewallGateNext">Attach matched negative controls, split provenance, and explicit error bounds.</p>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <div class="home-values-invariants" aria-labelledby="invariantsHeading">
           <div class="home-values-invariants-head">
@@ -5172,6 +5306,30 @@ html body.ns-split-ready, body[class].ns-split-ready {
       badge: "21-ROUTE IA",
       href: "unified-architecture/index.html",
       keywords: "unified architecture hub front doors 21 routes consolidation embodiments hardware mz-01 aza option a ip lock"
+    },
+    {
+      slug: "honeycomb-council",
+      title: "9-Sister Honeycomb Council & Hex Router",
+      sub: "Flat-topped axial hexagonal lattice plotting all 9 Sisters around Zoe (0, 0) with shortest-path routing and 4 Council Presets",
+      badge: "9 SISTERS · HEX",
+      href: "unified-architecture/index.html#honeycomb-council",
+      keywords: "9 sisters honeycomb council hex router flat-topped axial lattice zoe gemma tosi mono tetra eliza sage flora lumen presets"
+    },
+    {
+      slug: "consensus-bridge",
+      title: "Dual-Model Consensus Bridge & Workspace Readiness",
+      sub: "71/71 verified Dual-Model Consensus Bridge with SHA-384 receipts, Orchid Lens & 26/26 Single-File Embed Readiness (16/19 pass, 0 fail)",
+      badge: "71/71 + 26/26",
+      href: "unified-architecture/index.html#consensus-bridge",
+      keywords: "dual-model consensus bridge medical vision-language 1m-context sha-384 orchid lens workspace embed readiness 71/71 26/26 x86_64 aarch64"
+    },
+    {
+      slug: "firewall-stepper",
+      title: "Epistemic Firewall 4-Gate Stepper",
+      sub: "Interactive Article III audit stepping through Measure, Evidence, Belief Update, and Human Review",
+      badge: "4 GATES · ARTICLE III",
+      href: "index.html#firewallStepper",
+      keywords: "epistemic firewall stepper 4 gates measure evidence belief update human review article iii values"
     },
     {
       slug: "research-universe",
@@ -6559,6 +6717,186 @@ html body.ns-split-ready, body[class].ns-split-ready {
         "external_actions": 0,
         "user_agent_own_risk": true
       }
+    },
+    "nine_sisters_hex_grid": [
+      {
+        "id": "zoe",
+        "name": "Zoe",
+        "signet": "ruby",
+        "coords": [0, 0],
+        "ring": 0,
+        "role": "Central Hub - Creative Intelligence & Constitutional Synthesis",
+        "mandate": "Synthesizes non-clinical constitutional invariants, Answer/Ask/Abstain epistemic gates, and cross-domain research threads.",
+        "triad_hz": [523.25, 659.25, 783.99],
+        "route": "https://www.nuclide-research.com/zoe",
+        "route_label": "Open Zoe Conversation Room"
+      },
+      {
+        "id": "gemma",
+        "name": "Gemma",
+        "signet": "gem3",
+        "coords": [0, -1],
+        "ring": 1,
+        "role": "GEM 3.0 Vector Geometry & Dual-Theme Layout",
+        "mandate": "Drafts 300-DPI GEM 3.0 / Artline vector plates, Swiss typographic grids, and Nocturnal / Daylight Vellum WCAG AA/AAA tokens.",
+        "triad_hz": [587.33, 739.99, 880.0],
+        "route": "https://www.nuclide-research.com/gem1986",
+        "route_label": "Open DRI GEM (1986) Workstation"
+      },
+      {
+        "id": "tosi",
+        "name": "Tosi",
+        "signet": "atari",
+        "coords": [1, -1],
+        "ring": 1,
+        "role": "Bare-Metal UEFI OS, Hardware Watchdogs & Edge Stack",
+        "mandate": "Verifies bare-metal UEFI boot paths, Linux runtime isolation, hardware watchdogs, and multi-language C++/C99/Rust edge parity.",
+        "triad_hz": [392.0, 493.88, 587.33],
+        "route": "https://www.nuclide-research.com/edge-stack",
+        "route_label": "Open Multi-Language Edge Stack"
+      },
+      {
+        "id": "mono",
+        "name": "Mono",
+        "signet": "sm124",
+        "coords": [2, -1],
+        "ring": 2,
+        "role": "SM124 1-Bit Formal Verifier, SHA-384 Receipts & Firewall",
+        "mandate": "Enforces strict 'self' CSP boundaries, Option A & Secret-Sauce IP locks, SHA-384 Merkle receipts, and fail-closed safety gates.",
+        "triad_hz": [440.0, 523.25, 659.25],
+        "route": "https://www.nuclide-research.com/ablation",
+        "route_label": "Open Ablation + GEM Workbench"
+      },
+      {
+        "id": "tetra",
+        "name": "Tetra",
+        "signet": "tetris",
+        "coords": [1, 0],
+        "ring": 1,
+        "role": "3D MNI152 Biomechanics, Lattice Kinematics & GAM-1",
+        "mandate": "Models volumetric MNI152/CCFv3 meshes, watertight parametric CAD bounds, and GAM-1 multi-limb biomechanics kinematics.",
+        "triad_hz": [659.25, 830.61, 987.77],
+        "route": "https://www.nuclide-research.com/gam1-biomechanics",
+        "route_label": "Open GAM-1 Biomechanics Bench"
+      },
+      {
+        "id": "eliza",
+        "name": "Eliza",
+        "signet": "dos",
+        "coords": [0, 1],
+        "ring": 1,
+        "role": "Ultra-Light <5 ms Offline Gear-1 Safe-Mode Engine",
+        "mandate": "Provides deterministic sub-5 ms Gear-1 offline triage, compact 8-bit cartridge telemetry, and zero-network safe-mode continuity.",
+        "triad_hz": [349.23, 440.0, 523.25],
+        "route": "https://www.nuclide-research.com/autonomy64",
+        "route_label": "Open Autonomy Console 64"
+      },
+      {
+        "id": "sage",
+        "name": "Sage",
+        "signet": "hat",
+        "coords": [-1, 1],
+        "ring": 1,
+        "role": "Symbolic Math Verification, Calibration & Proof Synthesis",
+        "mandate": "Validates exact symbolic quadrature, < 1e-12 cross-language numerical parity, and multi-world behavioral tomography calibration.",
+        "triad_hz": [554.37, 659.25, 830.61],
+        "route": "https://www.nuclide-research.com/autonomy-lab",
+        "route_label": "Open Autonomy Lab"
+      },
+      {
+        "id": "flora",
+        "name": "Flora",
+        "signet": "sprout",
+        "coords": [-2, 1],
+        "ring": 2,
+        "role": "Botanical Neuro-Oncology Screens & Negative Controls",
+        "mandate": "Tracks computational botanical screens, PAINS negative-control ledgers, and CellGemma / Fieldglass non-clinical monographs.",
+        "triad_hz": [392.0, 523.25, 659.25],
+        "route": "https://www.nuclide-research.com/research-universe",
+        "route_label": "Open Research Universe"
+      },
+      {
+        "id": "lumen",
+        "name": "Lumen",
+        "signet": "prism",
+        "coords": [-1, 0],
+        "ring": 1,
+        "role": "470-940 nm Spectral Optics, Voice EQ & Prosodic Resonance",
+        "mandate": "Bridges 470-940 nm spectral optics, 5-band voice equalization, cymatics, and clean-room prosodic resonance evaluation.",
+        "triad_hz": [523.25, 659.25, 987.77],
+        "route": "https://www.nuclide-research.com/poetic-resonance",
+        "route_label": "Open Poetic Resonance Lab"
+      }
+    ],
+    "council_presets": [
+      {
+        "id": "starter-site-integration",
+        "label": "Starter Site Integration",
+        "lead": "sage",
+        "support": "gemma",
+        "verifier": "mono",
+        "summary": "Coordinates offline JSON/JS fallback parity, dual-theme WCAG AA/AAA layout tokens, strict 'self' CSP compliance, and SHA-384 Merkle manifest resealing across all 21 static routes."
+      },
+      {
+        "id": "dual-model-consensus-bridge",
+        "label": "Dual-Model Consensus Bridge",
+        "lead": "zoe",
+        "support": "flora",
+        "verifier": "mono",
+        "summary": "Routes multimodal vision-language and 1M-context consensus synthesis behind loopback-only SSRF guards, fail-closed CDR/DLP, [UNTRUSTED_CONTEXT] isolation, and SHA-384 receipts (71/71 tests passing)."
+      },
+      {
+        "id": "vector-layout-300dpi",
+        "label": "300-DPI Vector & Layout",
+        "lead": "gemma",
+        "support": "tetra",
+        "verifier": "sage",
+        "summary": "Aligns GEM 3.0 / Artline vector geometry, MNI152 and GAM-1 spatial lattice slicing, Nocturnal and Daylight Vellum token parity, and zero-residual algebraic verification."
+      },
+      {
+        "id": "offline-safe-mode-triage",
+        "label": "Offline Safe-Mode Triage",
+        "lead": "eliza",
+        "support": "tosi",
+        "verifier": "mono",
+        "summary": "Guarantees deterministic sub-5 ms Gear-1 fallback execution, bare-metal watchdog recovery, and fail-closed epistemic abstention with zero remote network calls."
+      }
+    ],
+    "workspace_bridge_readiness": {
+      "contract": "nuclide-workspace-bridge-readiness/v1",
+      "title": "Single-File Embed & Cross-Architecture Readiness Bridge",
+      "integration_tests_passed": "26/26",
+      "readiness_checks_pass": 16,
+      "readiness_checks_missing_optional": 3,
+      "readiness_checks_fail": 0,
+      "readiness_checks_total": 19,
+      "portal_size_bytes": 19067,
+      "architectures": [
+        "x86_64",
+        "aarch64"
+      ],
+      "zero_cdn_single_file_embed": true,
+      "iframe_safe_storage_fallback": true,
+      "strict_self_isolated_routes": [
+        "/buy/**",
+        "/values/**"
+      ],
+      "embed_csp_policy": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';",
+      "hygiene_and_safety": {
+        "zero_external_cdns": true,
+        "zero_em_dashes": true,
+        "secrets_leaked": 0,
+        "offline_fallback_parity": true
+      },
+      "constitutional": {
+        "advisory_only": true,
+        "clinical_action_authorized": false,
+        "cure_claim": false,
+        "wet_lab_validation_required": true,
+        "sentience_claimed": false,
+        "zoe_clone_claimed": false,
+        "l5_agi_qualified": false
+      }
     }
   };
 
@@ -6795,6 +7133,21 @@ html body.ns-split-ready, body[class].ns-split-ready {
   /* ========================================================================
      1. ARCHITECTURAL COORDINATE RETICLE CANVAS (#zoeStarCanvas)
      ======================================================================== */
+  var AURA_RETICLE_RGB = {
+    ruby:   { dark: "251, 113, 133", light: "190, 18, 60" },
+    aqua:   { dark: "45, 212, 191",  light: "15, 118, 110" },
+    gold:   { dark: "251, 191, 36",  light: "180, 83, 9" },
+    mint:   { dark: "52, 211, 153",  light: "4, 120, 87" },
+    orchid: { dark: "192, 132, 252", light: "126, 34, 206" },
+    rose:   { dark: "253, 164, 175", light: "159, 18, 57" }
+  };
+
+  function getAttrFromRoot(name, fallback) {
+    var bodyVal = document.body ? document.body.getAttribute(name) : null;
+    var docVal = document.documentElement ? document.documentElement.getAttribute(name) : null;
+    return bodyVal || docVal || fallback;
+  }
+
   function initStarlightCanvas() {
     var canvas = document.getElementById("zoeStarCanvas");
     if (!canvas || !canvas.getContext) {
@@ -6803,6 +7156,20 @@ html body.ns-split-ready, body[class].ns-split-ready {
     var ctx = canvas.getContext("2d");
     if (!ctx) {
       return;
+    }
+
+    function drawReticleCorner(cx, cy, sx, sy, arm, crossLen, strokeCol) {
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 1.25;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + sy * arm);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx + sx * arm, cy);
+      ctx.moveTo(cx + sx * 10 - crossLen, cy + sy * 10);
+      ctx.lineTo(cx + sx * 10 + crossLen, cy + sy * 10);
+      ctx.moveTo(cx + sx * 10, cy + sy * 10 - crossLen);
+      ctx.lineTo(cx + sx * 10, cy + sy * 10 + crossLen);
+      ctx.stroke();
     }
 
     function drawGrid() {
@@ -6815,27 +7182,79 @@ html body.ns-split-ready, body[class].ns-split-ready {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
 
-      var isVellum = document.body && document.body.getAttribute("data-theme") === "vellum";
+      var isVellum = getAttrFromRoot("data-theme", "nocturnal") === "vellum";
+      var auraKey = getAttrFromRoot("data-aura", "ruby");
+      var auraEntry = Object.prototype.hasOwnProperty.call(AURA_RETICLE_RGB, auraKey)
+        ? AURA_RETICLE_RGB[auraKey]
+        : AURA_RETICLE_RGB.ruby;
+      var accentRgb = isVellum ? auraEntry.light : auraEntry.dark;
+
       var step = 36;
-      ctx.fillStyle = isVellum ? "rgba(9, 9, 11, 0.08)" : "rgba(255, 255, 255, 0.08)";
+      var baseDotStyle = isVellum ? "rgba(9, 9, 11, 0.08)" : "rgba(255, 255, 255, 0.08)";
+      var accentDotStyle = "rgba(" + accentRgb + ", " + (isVellum ? "0.22" : "0.26") + ")";
+      var colIdx = 0;
       for (var x = step; x < w; x += step) {
+        colIdx += 1;
+        var rowIdx = 0;
         for (var y = step; y < h; y += step) {
+          rowIdx += 1;
           var fade = Math.max(0, 1 - (y / (h * 0.92)));
           if (fade <= 0.05) {
             continue;
           }
+          var isKeyNode = (colIdx % 4 === 0) && (rowIdx % 4 === 0);
           ctx.globalAlpha = fade;
-          ctx.fillRect(x, y, 1.25, 1.25);
+          ctx.fillStyle = isKeyNode ? accentDotStyle : baseDotStyle;
+          var dotSize = isKeyNode ? 1.8 : 1.25;
+          ctx.fillRect(x, y, dotSize, dotSize);
         }
       }
       ctx.globalAlpha = 1;
+
+      var pad = w < 520 ? 14 : 24;
+      var arm = w < 520 ? 16 : 24;
+      var crossLen = 4;
+      var reticleStroke = "rgba(" + accentRgb + ", " + (isVellum ? "0.34" : "0.42") + ")";
+      var tickStroke = "rgba(" + accentRgb + ", " + (isVellum ? "0.24" : "0.28") + ")";
+
+      drawReticleCorner(pad, pad, 1, 1, arm, crossLen, reticleStroke);
+      drawReticleCorner(w - pad, pad, -1, 1, arm, crossLen, reticleStroke);
+      drawReticleCorner(pad, h - pad, 1, -1, arm, crossLen, reticleStroke);
+      drawReticleCorner(w - pad, h - pad, -1, -1, arm, crossLen, reticleStroke);
+
+      ctx.strokeStyle = tickStroke;
+      ctx.lineWidth = 1;
+      var tickStep = 72;
+      var spanStart = pad + arm + 18;
+      var spanEnd = w - pad - arm - 18;
+      ctx.beginPath();
+      for (var tx = spanStart; tx <= spanEnd; tx += tickStep) {
+        var tickH = (Math.round((tx - spanStart) / tickStep) % 2 === 0) ? 6 : 3.5;
+        ctx.moveTo(tx, pad);
+        ctx.lineTo(tx, pad + tickH);
+        ctx.moveTo(tx, h - pad);
+        ctx.lineTo(tx, h - pad - tickH);
+      }
+      ctx.stroke();
+
+      if (!REDUCED_MOTION) {
+        ctx.fillStyle = "rgba(" + accentRgb + ", " + (isVellum ? "0.40" : "0.46") + ")";
+        ctx.fillRect(Math.round(w * 0.5) - 1, pad - 1, 2, 2);
+      }
     }
 
     drawGrid();
     window.addEventListener("resize", drawGrid);
-    if (window.MutationObserver && document.body) {
+    window.addEventListener("zoe-theme-change", drawGrid);
+    if (window.MutationObserver) {
       var obs = new MutationObserver(drawGrid);
-      obs.observe(document.body, { attributes: true, attributeFilter: ["data-theme"] });
+      var obsOpts = { attributes: true, attributeFilter: ["data-theme", "data-aura"] };
+      if (document.documentElement) {
+        obs.observe(document.documentElement, obsOpts);
+      }
+      if (document.body) {
+        obs.observe(document.body, obsOpts);
+      }
     }
   }
 
@@ -7961,6 +8380,83 @@ html body.ns-split-ready, body[class].ns-split-ready {
     if (abTrace) { renderAbExhibit("arm64"); }
   }
 
+  /* ========================================================================
+     7. INTERACTIVE EPISTEMIC FIREWALL 4-GATE STEPPER (#firewallStepper)
+     ======================================================================== */
+  var FIREWALL_GATES = {
+    measure: {
+      badge: "GATE 1 OF 4 · MEASURE",
+      title: "Gate 1: Measurement Records Bounded Inputs Only",
+      rule: "Rule: measurement != evidence",
+      body: "A raw score, benchmark jump, or docking rank records only its input, method, and scope. A measurement cannot promote itself into verified evidence or auto-trigger any downstream action.",
+      blocked: "Auto-triggering treatment, deployment, or safety sign-off directly from a raw score.",
+      next: "Attach matched negative controls, split provenance, and explicit error bounds."
+    },
+    evidence: {
+      badge: "GATE 2 OF 4 · EVIDENCE",
+      title: "Gate 2: Evidence Requires Reproducible Counter-Checks",
+      rule: "Rule: evidence != belief update",
+      body: "An observed gain becomes candidate evidence only after passing negative controls, holdout splits, and falsification checks. Sampled demos or green animations never substitute for verification.",
+      blocked: "Declaring a causal win before shuffled-label or cross-toolchain controls complete.",
+      next: "Weigh competing explanations side by side against the pre-committed evidence bar."
+    },
+    belief: {
+      badge: "GATE 3 OF 4 · BELIEF UPDATE",
+      title: "Gate 3: Belief Update Preserves Uncertainty & Eliminated Causes",
+      rule: "Rule: belief update != action",
+      body: "Updating a hypothesis records which explanations survived, which were eliminated, and why residual uncertainty remains. Hash chains and confidence readouts confer zero authority to act.",
+      blocked: "Silently dropping failed baselines or letting high score weight trigger external side effects.",
+      next: "Emit an advisory-only summary with external_actions=0 and pass to human review."
+    },
+    review: {
+      badge: "GATE 4 OF 4 · HUMAN REVIEW",
+      title: "Gate 4: Human Review Governs All External Actions",
+      rule: "Rule: advisory_only=True · clinical_action_authorized=False",
+      body: "Qualified human reviewers retain full authority to inspect provenance, validate wet-lab or hardware constraints independently, and approve or reject any real-world step.",
+      blocked: "Autonomous clinical dosing, covert network calls, or unverified production execution.",
+      next: "Human decision logged explicitly with full SHA-384 artifact and negative-result provenance."
+    }
+  };
+
+  function initFirewallStepper() {
+    var root = document.getElementById("firewallStepper");
+    var tabsWrap = document.getElementById("firewallStepperTabs");
+    if (!root || !tabsWrap) {
+      return;
+    }
+    var btns = tabsWrap.querySelectorAll("button[data-firewall-gate]");
+    var badgeEl = document.getElementById("firewallGateBadge");
+    var titleEl = document.getElementById("firewallGateTitle");
+    var ruleEl = document.getElementById("firewallGateRule");
+    var bodyEl = document.getElementById("firewallGateBody");
+    var blockedEl = document.getElementById("firewallGateBlocked");
+    var nextEl = document.getElementById("firewallGateNext");
+
+    function selectGate(key) {
+      var spec = FIREWALL_GATES[key] || FIREWALL_GATES.measure;
+      for (var i = 0; i < btns.length; i += 1) {
+        var on = btns[i].getAttribute("data-firewall-gate") === key;
+        btns[i].classList.toggle("is-active", on);
+        btns[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      if (badgeEl) { badgeEl.textContent = spec.badge; }
+      if (titleEl) { titleEl.textContent = spec.title; }
+      if (ruleEl) { ruleEl.textContent = spec.rule; }
+      if (bodyEl) { bodyEl.textContent = spec.body; }
+      if (blockedEl) { blockedEl.textContent = spec.blocked; }
+      if (nextEl) { nextEl.textContent = spec.next; }
+    }
+
+    for (var i = 0; i < btns.length; i += 1) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          selectGate(btn.getAttribute("data-firewall-gate") || "measure");
+        });
+      })(btns[i]);
+    }
+    selectGate("measure");
+  }
+
   function boot() {
     initStarlightCanvas();
     initEntryHubSwitcher();
@@ -7968,6 +8464,7 @@ html body.ns-split-ready, body[class].ns-split-ready {
     initInteractiveExhibits();
     initZoePreview();
     initAblationBench();
+    initFirewallStepper();
   }
 
   if (document.readyState === "loading") {
