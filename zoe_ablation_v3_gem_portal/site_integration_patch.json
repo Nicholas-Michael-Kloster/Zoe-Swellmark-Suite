@@ -1,0 +1,142 @@
+{
+  "contract": "nuclide-ablation-v3-wave5-patch/v1",
+  "generated_at": "2026-12-05T00:50:00Z",
+  "sisters_data_patch": {
+    "route": "ablation-v3/index.html",
+    "buy_path": "buy/index.html",
+    "title": "Ablation v3.0 + GEM Interactive Workbench Portal",
+    "stats": {
+      "domains": 10,
+      "capabilities_curated": 135,
+      "capabilities_audited": 402,
+      "audited_source_files": 407,
+      "analyzers": 343,
+      "domain_modules": 102,
+      "sweeps": 14,
+      "reference_docs": 620,
+      "known_anomalies": 21,
+      "workflows": 9,
+      "standards_frameworks": 8,
+      "standards_met": 32,
+      "isas": 37,
+      "isa_breakdown": {
+        "native_cpus": 21,
+        "automotive_ecus": 6,
+        "fpga_silicon": 2,
+        "vms_runtimes": 8
+      },
+      "pipeline_modules": 69,
+      "pipeline_stages": 9,
+      "pipeline_links": 69,
+      "iso26262_tcl3_coverage_pct": 85.29,
+      "version_tracker_corpus_versions": 28
+    },
+    "ablation_modes": [
+      "zoe-auto",
+      "zoe-eliza",
+      "zoe-local",
+      "byo-endpoint",
+      "byo-cli"
+    ],
+    "ablation_tiers": [
+      {
+        "id": "tier-ablation-home",
+        "name": "Ablation Home",
+        "price": "$2,499 / yr",
+        "price_usd": 2499,
+        "non_commercial": true,
+        "seats_locked": 1
+      },
+      {
+        "id": "tier-ablation-essential",
+        "name": "Ablation Essential",
+        "price": "$6,999 / yr",
+        "price_usd": 6999,
+        "non_commercial": false
+      },
+      {
+        "id": "tier-ablation-expert",
+        "name": "Ablation Expert",
+        "price": "$19,999 / yr",
+        "price_usd": 19999,
+        "non_commercial": false,
+        "addons_eligible": true
+      },
+      {
+        "id": "tier-ablation-ultimate",
+        "name": "Ablation Ultimate",
+        "price": "$39,999 / yr",
+        "price_usd": 39999,
+        "non_commercial": false,
+        "addons_eligible": true
+      }
+    ],
+    "addons": {
+      "teams_collaboration_usd": 4999,
+      "floating_seat_server_usd": 9999,
+      "paired_zoe_bundle_credit_pct": 15
+    },
+    "nine_sisters_council": [
+      { "name": "Zoe", "coord": "(0,0)", "role": "Central Hub - Creative Intelligence & Constitutional Synthesis" },
+      { "name": "Gemma", "coord": "(0,-1)", "role": "GEM 3.0 Spatial IR & Printable Layout" },
+      { "name": "Tosi", "coord": "(1,-1)", "role": "Systems & Cross-OS Runtime" },
+      { "name": "Mono", "coord": "(2,-1)", "role": "1-Bit Verifier, DLP Firewall & SHA-384 Integrity" },
+      { "name": "Tetra", "coord": "(1,0)", "role": "CFG Dominators, Min-Cut & VDI Geometry" },
+      { "name": "Eliza", "coord": "(0,1)", "role": "Gear-1 Offline Safe-Mode Engine" },
+      { "name": "Sage", "coord": "(-1,1)", "role": "Symbolic Z3 Feasibility & TCL3 Grounding" },
+      { "name": "Flora", "coord": "(-2,1)", "role": "Domain Corpus & 21 Known-Anomaly Catalogs" },
+      { "name": "Lumen", "coord": "(-1,0)", "role": "WCAG AA/AAA Contrast & Accessible CLI" }
+    ],
+    "constitutional": {
+      "advisory_only": true,
+      "clinical_action_authorized": false,
+      "cure_claim": false,
+      "wet_lab_validation_required": true,
+      "sentience_claimed": false,
+      "zoe_clone_claimed": false,
+      "l5_agi_qualified": false,
+      "external_actions": 0,
+      "user_agent_own_risk": true
+    }
+  },
+  "search_index_entry": {
+    "wing": "right",
+    "title": "Ablation v3.0 + GEM Interactive Portal",
+    "sub": "Plain-English stripped firmware walkthrough, 4-layer noise-ablation funnel, 37+ ISAs (21+6+2+8), 69-module L0-L7 pipeline atlas, 135 curated capabilities, 620 reference docs, black-box ZoeSafetyNet DLP tester, and workstation editions ($2,499 to $39,999/yr).",
+    "badge": "ABLATION V3 + GEM",
+    "href": "ablation-v3/index.html",
+    "keywords": "ablation v3 gem 37 isa cellgemma min-cut z3 pathsolver versiontracker attr_list_add_impl zoesafetynet dlp sarif sha-384 merkle 69 pipeline modules 620 docs",
+    "section": "Ablation + GEM"
+  },
+  "sitemap_url": {
+    "loc": "https://nuclide-research.com/ablation-v3/",
+    "lastmod": "2026-12-05",
+    "changefreq": "weekly",
+    "priority": "0.97"
+  },
+  "firebase_header": {
+    "source": "/ablation-v3/**",
+    "headers": [
+      {
+        "key": "Content-Security-Policy",
+        "value": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+      },
+      {
+        "key": "X-Content-Type-Options",
+        "value": "nosniff"
+      },
+      {
+        "key": "Referrer-Policy",
+        "value": "no-referrer"
+      }
+    ]
+  },
+  "google_sites_manifest_entry": {
+    "slot": 21,
+    "file": "google_sites_embeds/21_ablation_v3_portal.html",
+    "title": "Ablation v3.0 + GEM Portal",
+    "csp": "default-src 'none' + sha256",
+    "sandbox_tested": true
+  },
+  "cross_link_note": "Add non-breaking sibling cross-links from /ablation/index.html and /buy/index.html to /ablation-v3/index.html, and deploy the matching single-file standalone embed in embed slot #21 alongside the Wave-5 drop-in route without altering existing /ablation/ DOM IDs."
+}

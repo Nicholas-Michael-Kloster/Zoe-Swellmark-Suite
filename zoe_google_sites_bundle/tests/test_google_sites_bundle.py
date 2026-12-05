@@ -6,6 +6,7 @@ Validates deliverables strictly against ORIGINAL_REQUEST.md and SPEC.md.
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import html
 import http.server
@@ -26,7 +27,7 @@ from playwright.sync_api import Browser, sync_playwright
 
 BUNDLE_ROOT = Path(__file__).resolve().parent.parent
 SOURCE_REPO = Path("/media/cowboy/research/nuclide-research.com")
-SOURCE_COMMIT = "542adf91324fcc7baed6c19397f6b446bb03ce01"
+SOURCE_COMMIT = "0984e1990a22111381ce618987a1bdf50f09dd5c"
 BASE_URL = "https://www.nuclide-research.com"
 CHROME_PATH = "/usr/bin/google-chrome"
 CHROME_ARGS = ["--no-sandbox", "--disable-dev-shm-usage"]
@@ -155,6 +156,11 @@ EXPECTED_ROUTES: tuple[ExpectedRoute, ...] = (
         20, "20_aza_studio_v3", "aza-studio-v3", "AZA Studio v3.0", "aza-studio-v3",
         f"{BASE_URL}/aza-studio-v3", "Autonomy Lab", "embeds/20_aza_studio_v3.html",
         "https://nuclide-research.com/aza-studio-v3/",
+    ),
+    ExpectedRoute(
+        21, "21_ablation_v3_portal", "ablation-v3", "Ablation v3.0 + GEM Portal", "ablation-v3",
+        f"{BASE_URL}/ablation-v3", "Ablation + GEM", "embeds/21_ablation_v3_portal.html",
+        "https://nuclide-research.com/ablation-v3/",
     ),
 )
 
@@ -409,12 +415,16 @@ def test_manifest_schema_hierarchy_and_hashes() -> None:
     assert manifest["top_nav_order"] == TOP_NAV_ORDER
 
     pages = manifest["pages"]
-    assert isinstance(pages, list) and len(pages) == 20
+    assert isinstance(pages, list) and len(pages) == 21
 
     top_level = [p for p in pages if p["parent_page"] is None]
-    nested = [p for p in pages if p["parent_page"] == "Autonomy Lab"]
+    autonomy_nested = [p for p in pages if p["parent_page"] == "Autonomy Lab"]
+    ablation_nested = [p for p in pages if p["parent_page"] == "Ablation + GEM"]
+    nested = [p for p in pages if p["parent_page"] is not None]
     assert len(top_level) == 7, f"Expected 7 top-level pages, got {len(top_level)}"
-    assert len(nested) == 13, f"Expected 13 nested Autonomy Lab pages, got {len(nested)}"
+    assert len(autonomy_nested) == 13, f"Expected 13 nested Autonomy Lab pages, got {len(autonomy_nested)}"
+    assert len(ablation_nested) == 1, f"Expected 1 nested Ablation + GEM page, got {len(ablation_nested)}"
+    assert len(nested) == 14, f"Expected 14 nested subpages, got {len(nested)}"
 
     for exp, actual in zip(EXPECTED_ROUTES, pages):
         assert actual["index"] == exp.index
@@ -547,6 +557,25 @@ def test_copy_embed_cli_smoke() -> None:
     assert p_aza_url.returncode == 0, p_aza_url.stderr
     assert p_aza_url.stdout.strip() == "https://nuclide-research.com/aza-studio-v3/"
 
+    p_v3 = subprocess.run(
+        [sys.executable, str(script), "21", "--stdout"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert p_v3.returncode == 0, p_v3.stderr
+    expected_v3 = (BUNDLE_ROOT / "embeds" / "21_ablation_v3_portal.html").read_text(encoding="utf-8")
+    assert p_v3.stdout == expected_v3
+
+    p_v3_url = subprocess.run(
+        [sys.executable, str(script), "ablation-v3", "--url", "--stdout"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert p_v3_url.returncode == 0, p_v3_url.stderr
+    assert p_v3_url.stdout.strip() == "https://nuclide-research.com/ablation-v3/"
+
     p_bad = subprocess.run(
         [sys.executable, str(script), "999", "--stdout"],
         capture_output=True,
@@ -614,9 +643,21 @@ def test_embed_secret_sauce_ip_lock_and_hygiene(route: ExpectedRoute) -> None:
     # CSP meta must permit inlined style/script and forbid network fetch
     assert parser.csp_metas, f"{route.embed_file} missing CSP meta tag"
     csp = parser.csp_metas[0]
-    assert "script-src 'unsafe-inline'" in csp
-    assert "style-src 'unsafe-inline'" in csp
+    assert "default-src 'none'" in csp
     assert "connect-src 'none'" in csp
+    if route.slug == "21_ablation_v3_portal":
+        assert "'unsafe-inline'" not in csp, f"{route.embed_file} must not allow unsafe-inline"
+        style_blocks = re.findall(r"<style\b[^>]*>([\s\S]*?)</style>", text, flags=re.IGNORECASE)
+        script_blocks = re.findall(r"<script\b[^>]*>([\s\S]*?)</script>", text, flags=re.IGNORECASE)
+        assert len(style_blocks) == 1, f"{route.embed_file} expected 1 <style> block, got {len(style_blocks)}"
+        assert len(script_blocks) == 1, f"{route.embed_file} expected 1 <script> block, got {len(script_blocks)}"
+        style_b64 = base64.b64encode(hashlib.sha256(style_blocks[0].encode("utf-8")).digest()).decode("ascii")
+        script_b64 = base64.b64encode(hashlib.sha256(script_blocks[0].encode("utf-8")).digest()).decode("ascii")
+        assert f"style-src 'sha256-{style_b64}'" in csp, f"{route.embed_file} style-src SHA-256 mismatch"
+        assert f"script-src 'sha256-{script_b64}'" in csp, f"{route.embed_file} script-src SHA-256 mismatch"
+    else:
+        assert "script-src 'unsafe-inline'" in csp
+        assert "style-src 'unsafe-inline'" in csp
 
     # Cross-page links rewritten cleanly
     for a in parser.anchors:
@@ -646,7 +687,14 @@ def test_embed_secret_sauce_ip_lock_and_hygiene(route: ExpectedRoute) -> None:
     if route.slug in WAVE2_3_SLUGS:
         assert 'class="zs-licensing-band"' in text, f"{route.embed_file} missing .zs-licensing-band"
         assert f"{BASE_URL}/buy?track=autonomy" in text, f"{route.embed_file} missing /buy?track=autonomy CTA"
-    elif route.slug in SHOWCASE_SLUGS or route.slug in {"01_home", "02_zoe", "03_slides", "05_ablation", "07_values"}:
+    elif route.slug in SHOWCASE_SLUGS or route.slug in {
+        "01_home",
+        "02_zoe",
+        "03_slides",
+        "05_ablation",
+        "07_values",
+        "21_ablation_v3_portal",
+    }:
         assert f"{BASE_URL}/buy" in text, f"{route.embed_file} missing /buy CTA"
 
 
@@ -692,7 +740,7 @@ def test_docs_and_paste_deck_hygiene() -> None:
 
 
 # ---------------------------------------------------------------------------
-# 3. Playwright Sandboxed Iframe QA (All 20 Embeds x 2 Viewports = 40 checks)
+# 3. Playwright Sandboxed Iframe QA (All 21 Embeds x 2 Viewports = 42 checks)
 # ---------------------------------------------------------------------------
 
 
@@ -974,9 +1022,10 @@ def test_paste_deck_live_integration(chrome_browser: Browser) -> None:
             page.wait_for_timeout(200)
 
             body_text = page.locator("body").inner_text()
-            assert "20-Page" in body_text, "Paste Deck missing 20-Page header/counter"
-            assert "/ 20" in body_text, "Paste Deck missing '/ 20' counter"
-            assert "7 Top + 13 Lab" in body_text, "Paste Deck missing '7 Top + 13 Lab' breakdown"
+            assert "21-Page" in body_text, "Paste Deck missing 21-Page header/counter"
+            assert "/ 21" in body_text, "Paste Deck missing '/ 21' counter"
+            assert "7 Top + 14 Subpages" in body_text, "Paste Deck missing '7 Top + 14 Subpages' breakdown"
+            assert "Ablation + GEM Subpage" in body_text, "Paste Deck missing 'Ablation + GEM Subpage' badge"
             for route in EXPECTED_ROUTES:
                 assert route.page_title in body_text, f"Paste Deck missing route title: {route.page_title}"
 

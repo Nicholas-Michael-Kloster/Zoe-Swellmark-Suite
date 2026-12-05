@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Compile the 20-page NuClide Research static site into self-contained embeds.
+"""Compile the 21-page NuClide Research static site into self-contained embeds.
 
 Reads strictly read-only from the source repository (defaulting to git commit
-542adf91324fcc7baed6c19397f6b446bb03ce01) and outputs:
-  - embeds/01_home.html .. embeds/20_aza_studio_v3.html
+0984e1990a22111381ce618987a1bdf50f09dd5c) and outputs:
+  - embeds/01_home.html .. embeds/21_ablation_v3_portal.html
   - assets/{zoe-gem-logo.png,favicon.png,zoe-gem.svg,favicon.svg,zoe-avatar-256.png}
   - manifest/google_sites_manifest.json
 """
@@ -29,7 +29,7 @@ from PIL import Image
 
 DEFAULT_SOURCE = "/media/cowboy/research/nuclide-research.com"
 DEFAULT_OUT = "/home/cowboy/teamwork_projects/zoe_google_sites_bundle"
-DEFAULT_COMMIT = "542adf91324fcc7baed6c19397f6b446bb03ce01"
+DEFAULT_COMMIT = "0984e1990a22111381ce618987a1bdf50f09dd5c"
 DEFAULT_BASE_URL = "https://www.nuclide-research.com"
 
 EMBED_CSP = (
@@ -255,6 +255,16 @@ ROUTES: List[Dict[str, Optional[str]]] = [
         "custom_url_path": "aza-studio-v3",
         "parent_page": "Autonomy Lab",
     },
+    {
+        "index": 21,
+        "slug": "21_ablation_v3_portal",
+        "route_slug": "ablation-v3",
+        "source_path": "ablation-v3/index.html",
+        "page_title": "Ablation v3.0 + GEM Portal",
+        "nav_label": "Ablation v3.0 + GEM Portal",
+        "custom_url_path": "ablation-v3",
+        "parent_page": "Ablation + GEM",
+    },
 ]
 
 CONSTITUTIONAL_INVARIANTS = [
@@ -425,7 +435,7 @@ def rewrite_route_href(raw_href: str, page_dir: str, base_url: str) -> Tuple[str
     return route_to_public_url(resolved, parsed.query, parsed.fragment, base_url), "_top"
 
 
-def build_shim_script(route_slug: str, integrity_json_text: Optional[str]) -> str:
+def build_shim_body(route_slug: str, integrity_json_text: Optional[str]) -> str:
     if route_slug == "buy" and integrity_json_text is not None:
         safe_json = re.sub(r"</(script)", r"<\\/\1", integrity_json_text, flags=re.IGNORECASE)
         precomputed_js = f'var PRECOMPUTED = {{"integrity.json": {safe_json}}};'
@@ -433,8 +443,7 @@ def build_shim_script(route_slug: str, integrity_json_text: Optional[str]) -> st
         precomputed_js = "var PRECOMPUTED = {};"
 
     # Keep comments and identifiers strictly free of vendor/personal words.
-    return f"""<script data-embed-shim="1">
-(function () {{
+    return f"""(function () {{
   "use strict";
   {precomputed_js}
 
@@ -546,8 +555,12 @@ def build_shim_script(route_slug: str, integrity_json_text: Optional[str]) -> st
       }};
     }}
   }}
-}})();
-</script>"""
+}})();"""
+
+
+def build_shim_script(route_slug: str, integrity_json_text: Optional[str]) -> str:
+    body = build_shim_body(route_slug, integrity_json_text)
+    return f'<script data-embed-shim="1">\n{body}\n</script>'
 
 
 def build_embed_guard_css(embed_mode: str) -> str:
@@ -931,6 +944,38 @@ def rewrite_js_content(
         assert old_mount_head in js_text, "Expected mountSiteNavigation header not found in split-system.js"
         js_text = js_text.replace(old_mount_head, new_mount_head, 1)
 
+    elif rel_js_path == "ablation-v3/portal_data.js":
+        js_text = re.sub(
+            r'"buy_href"\s*:\s*"([^"]+)"',
+            lambda m: '"buy_href": ' + json.dumps(rewrite_route_href(m.group(1), "ablation-v3", base)[0]),
+            js_text,
+        )
+
+    elif rel_js_path == "ablation-v3/portal.js":
+        buy_url = js_url("buy/index.html")
+        old_tier_href = 'href: t.buy_href || "../buy/index.html",'
+        new_tier_href = (
+            f'href: t.buy_href || {json.dumps(buy_url)},\n'
+            '          target: "_top",\n'
+            '          rel: "noopener noreferrer",'
+        )
+        assert old_tier_href in js_text, "Expected tier buy_href block not found in ablation-v3/portal.js"
+        js_text = js_text.replace(old_tier_href, new_tier_href, 1)
+
+        old_packet_route = 'route: "../buy/index.html?tier=" + encodeURIComponent(tid)'
+        new_packet_route = f'route: {json.dumps(buy_url + "?tier=")} + encodeURIComponent(tid)'
+        assert old_packet_route in js_text, "Expected packet route block not found in ablation-v3/portal.js"
+        js_text = js_text.replace(old_packet_route, new_packet_route, 1)
+
+        old_quote_link = '$("quoteBuyLink").setAttribute("href", "../buy/index.html?tier=" + encodeURIComponent(tid));'
+        new_quote_link = (
+            f'$("quoteBuyLink").setAttribute("href", {json.dumps(buy_url + "?tier=")} + encodeURIComponent(tid));\n'
+            '      $("quoteBuyLink").setAttribute("target", "_top");\n'
+            '      $("quoteBuyLink").setAttribute("rel", "noopener noreferrer");'
+        )
+        assert old_quote_link in js_text, "Expected quoteBuyLink block not found in ablation-v3/portal.js"
+        js_text = js_text.replace(old_quote_link, new_quote_link, 1)
+
     return js_text
 
 
@@ -1017,13 +1062,18 @@ def compile_page(
     route_slug = str(route["route_slug"])
     page_dir = posixpath.dirname(source_path)
     html = reader.read_text(source_path)
+    is_ablation_v3 = route_slug == "ablation-v3"
+    csp_placeholder = "__NUCLIDE_CSP_META_PLACEHOLDER__"
 
-    # 1. Rewrite CSP meta tag and insert pre-boot shim right after it
+    # 1. Rewrite CSP meta tag (for ablation-v3, compute SHA-256 digests after inlining)
     csp_re = re.compile(r'<meta\b[^>]*http-equiv\s*=\s*["\']Content-Security-Policy["\'][^>]*>', re.IGNORECASE)
     assert csp_re.search(html), f"Missing CSP meta tag in {source_path}"
-    shim_html = build_shim_script(route_slug, integrity_json_text)
-    csp_replacement = f'<meta http-equiv="Content-Security-Policy" content="{EMBED_CSP}">\n  {shim_html}'
-    html = csp_re.sub(lambda _m: csp_replacement, html, count=1)
+    if is_ablation_v3:
+        html = csp_re.sub(lambda _m: csp_placeholder, html, count=1)
+    else:
+        shim_html = build_shim_script(route_slug, integrity_json_text)
+        csp_replacement = f'<meta http-equiv="Content-Security-Policy" content="{EMBED_CSP}">\n  {shim_html}'
+        html = csp_re.sub(lambda _m: csp_replacement, html, count=1)
 
     # 2. Rewrite icon/canonical/og metadata in <head>
     def rewrite_link_tag(m: re.Match) -> str:
@@ -1038,6 +1088,8 @@ def compile_page(
             new_href, _ = rewrite_route_href(raw_href, page_dir, base_url)
             return tag[: href_m.start(3)] + new_href + tag[href_m.end(3) :]
         if "icon" in rel_val:
+            if raw_href.startswith("data:"):
+                return tag
             resolved = resolve_rel_path(page_dir, raw_href)
             if resolved == "favicon.svg":
                 data_uri = assets["favicon.svg"]
@@ -1070,12 +1122,15 @@ def compile_page(
 
     for m in matches:
         resolved_css = resolve_rel_path(page_dir, m.group(2))
+        if is_ablation_v3 and resolved_css == "split-system.css":
+            continue
         css_text = reader.read_text(resolved_css)
         css_text = re.sub(r"</(style)", r"<\/\1", css_text, flags=re.IGNORECASE)
         css_chunks.append(f"/* === {resolved_css} === */\n{css_text.rstrip()}")
 
     css_chunks.append(build_embed_guard_css(embed_mode))
-    consolidated_style = '<style data-bundle-css="1">\n' + "\n\n".join(css_chunks) + "\n</style>"
+    style_inner = "\n" + "\n\n".join(css_chunks) + "\n"
+    consolidated_style = f'<style data-bundle-css="1">{style_inner}</style>'
 
     # Replace first stylesheet link with consolidated style and remove the rest
     first = matches[0]
@@ -1116,6 +1171,57 @@ def compile_page(
 
     head_section = html[:head_close_idx]
     body_section = html[head_close_idx:]
+
+    if is_ablation_v3:
+        combined_js_chunks: List[str] = [build_shim_body(route_slug, integrity_json_text)]
+
+        def collect_v3_script(m: re.Match) -> str:
+            resolved_js = resolve_rel_path(page_dir, m.group(2))
+            if resolved_js in ("chrome.js", "split-system.js"):
+                return ""
+            js_text = reader.read_text(resolved_js)
+            js_text = rewrite_js_content(resolved_js, js_text, assets, base_url, embed_mode)
+            js_text = re.sub(r"</(script)", r"<\/\1", js_text, flags=re.IGNORECASE)
+            combined_js_chunks.append(f"/* === {resolved_js} === */\n{js_text.rstrip()}")
+            return ""
+
+        head_section = script_re.sub(collect_v3_script, head_section)
+        head_section = re.sub(r"\n(?:[ \t]*\n)+(?=</head>)", "\n", head_section, flags=re.IGNORECASE)
+        body_section = script_re.sub(collect_v3_script, body_section)
+        body_section = re.sub(r"\n(?:[ \t]*\n)+(?=</body>)", "\n", body_section, flags=re.IGNORECASE)
+
+        script_inner = "\n" + "\n\n".join(combined_js_chunks) + "\n"
+        combined_script = f'<script data-bundle-js="ablation-v3">{script_inner}</script>'
+        body_close_match = re.search(r"</body>", body_section, flags=re.IGNORECASE)
+        assert body_close_match, f"Missing </body> in {source_path}"
+        body_section = (
+            body_section[: body_close_match.start()]
+            + "  "
+            + combined_script
+            + "\n"
+            + body_section[body_close_match.start() :]
+        )
+        html = head_section + body_section
+
+        style_b64 = base64.b64encode(hashlib.sha256(style_inner.encode("utf-8")).digest()).decode("ascii")
+        script_b64 = base64.b64encode(hashlib.sha256(script_inner.encode("utf-8")).digest()).decode("ascii")
+        strict_v3_csp = (
+            "default-src 'none'; "
+            "connect-src 'none'; "
+            "img-src data:; "
+            "font-src 'none'; "
+            "object-src 'none'; "
+            "base-uri 'none'; "
+            "form-action 'none'; "
+            f"style-src 'sha256-{style_b64}'; "
+            f"script-src 'sha256-{script_b64}';"
+        )
+        html = html.replace(
+            csp_placeholder,
+            f'<meta http-equiv="Content-Security-Policy" content="{strict_v3_csp}">',
+            1,
+        )
+        return html
 
     relocated_scripts: List[str] = []
 
@@ -1160,6 +1266,8 @@ def check_embed_hygiene(html_text: str, slug: str) -> List[str]:
 
     if "\u2014" in html_text or "&mdash;" in html_text.lower():
         errors.append(f"{slug}: contains em dash")
+    if re.search(r"\bCRI\b", html_text) or re.search(r"Creative\s+Renaissance\s+Intelligence", html_text, re.IGNORECASE):
+        errors.append(f"{slug}: contains CRI branding")
 
     vendor_re = re.compile(
         r"\b(?:Claude|ChatGPT|GPT|OpenAI|Anthropic|Gemini|Google|Llama|Qwen|DeepSeek|Mistral|Cohere|xAI|Grok|Amazon|Bedrock|Ergo|Nova|Titan)\b",
@@ -1290,7 +1398,7 @@ def build_bundle(
 
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Compile 20-page Google Sites embed bundle.")
+    parser = argparse.ArgumentParser(description="Compile 21-page Google Sites embed bundle.")
     parser.add_argument("--source", default=DEFAULT_SOURCE, help="Read-only source repository path")
     parser.add_argument("--out", default=DEFAULT_OUT, help="Output bundle directory")
     parser.add_argument(

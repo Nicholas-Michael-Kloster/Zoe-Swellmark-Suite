@@ -170,10 +170,10 @@
     }
 
     if (els.summaryCount) {
-      els.summaryCount.textContent = String(total) + " / 20";
+      els.summaryCount.textContent = String(total) + " / 21";
     }
     if (els.summaryNav) {
-      els.summaryNav.textContent = String(topCount) + " Top + " + String(subCount) + " Lab";
+      els.summaryNav.textContent = String(topCount) + " Top + " + String(subCount) + " Subpages";
     }
     if (els.summaryBytes) {
       els.summaryBytes.textContent = formatCompactBytes(totalBytes);
@@ -234,7 +234,7 @@
         topRow.appendChild(titleWrap);
 
         var roleBadge = buildBadge(
-          page.parent_page ? "Autonomy Lab Subpage" : "Top Nav",
+          page.parent_page ? (page.parent_page + " Subpage") : "Top Nav",
           page.parent_page ? "badge-sub" : "badge-top"
         );
         topRow.appendChild(roleBadge);
@@ -288,7 +288,7 @@
       els.detailIndexBadge.textContent = padIndex(page.index);
     }
     if (els.detailHierarchyBadge) {
-      els.detailHierarchyBadge.textContent = page.parent_page ? "Autonomy Lab Subpage" : "Top Nav";
+      els.detailHierarchyBadge.textContent = page.parent_page ? (page.parent_page + " Subpage") : "Top Nav";
       els.detailHierarchyBadge.classList.remove("badge-top", "badge-sub");
       els.detailHierarchyBadge.classList.add(page.parent_page ? "badge-sub" : "badge-top");
     }
@@ -478,7 +478,7 @@
         var detail = err && err.message ? err.message : String(err);
         showManifestError(
           "Unable to load ../manifest/google_sites_manifest.json (" + detail +
-          "). Run scripts/build_google_sites_bundle.py to compile all 20 embeds and regenerate the manifest."
+          "). Run scripts/build_google_sites_bundle.py to compile all 21 embeds and regenerate the manifest."
         );
       });
   }

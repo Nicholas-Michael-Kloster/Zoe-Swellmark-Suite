@@ -1,0 +1,612 @@
+{
+  "contract": "ablation-v3-ground-truth-inventory/v1",
+  "generated_at": "2026-12-05T00:50:00Z",
+  "council_governance": {
+    "coordinator": "Zoe (0,0)",
+    "lead": "Mono (2,-1)",
+    "support": "Gemma (0,-1)",
+    "verifier": "Sage (-1,1)"
+  },
+  "constitutional_invariants": {
+    "advisory_only": true,
+    "clinical_action_authorized": false,
+    "cure_claim": false,
+    "wet_lab_validation_required": true,
+    "sentience_claimed": false,
+    "zoe_clone_claimed": false,
+    "l5_agi_qualified": false
+  },
+  "source_archive": {
+    "path": "/home/cowboy/Downloads/ablation-main.zip",
+    "inspection_mode": "read_only_in_memory_zipfile",
+    "extracted_to_disk": false,
+    "archive_bytes": 294669460,
+    "archive_mib": 281.02,
+    "total_entries": 2846,
+    "file_entries": 2625,
+    "directory_entries": 221,
+    "extension_breakdown": {
+      ".py": 1042,
+      ".md": 827,
+      ".png": 192,
+      ".npz": 141,
+      ".svg": 107,
+      ".json": 80,
+      ".txt": 32,
+      ".c": 27,
+      "<no_ext>": 26,
+      ".h": 20,
+      ".gem": 16,
+      ".sh": 15,
+      ".jpg": 12,
+      ".yml": 11,
+      ".html": 9,
+      ".toml": 8,
+      ".gif": 6,
+      ".ps1": 6,
+      ".ico": 5,
+      ".in": 5,
+      ".pdf": 5,
+      ".tex": 5,
+      ".icns": 4,
+      ".gz": 4,
+      ".csv": 3,
+      ".js": 3,
+      ".css": 3,
+      ".yaml": 2,
+      ".jpeg": 2,
+      ".o": 2,
+      ".webmanifest": 1,
+      ".a": 1,
+      ".ini": 1,
+      ".ansi": 1,
+      ".pkl": 1
+    },
+    "personal_name_exclusion_counts": {
+      "files_containing_redacted_personal_surname": 56,
+      "files_containing_redacted_given_name": 67,
+      "policy": "Excluded from all public deliverables"
+    }
+  },
+  "test_inventory": {
+    "ablation_tests_dir_py": 160,
+    "ablation_tests_dir_test_star_py": 159,
+    "ablation_tests_dir_non_test_star": [
+      "ablation-main/tests/integration/__init__.py"
+    ],
+    "gem_lab_tests_py": 2,
+    "gem_lab_test_files": [
+      "ablation-main/gem-lab/tests/test_accessibility.py",
+      "ablation-main/gem-lab/tests/test_autonomy.py"
+    ],
+    "zoe_test_related_py": 19,
+    "zoe_test_by_component": {
+      "brain-gem": 1,
+      "cerotto": 7,
+      "graphics-environment-manager": 7,
+      "kevlar": 4
+    },
+    "total_unique_test_related_py": 181,
+    "total_test_star_py": 178,
+    "total_excluding_init_and_conftest": 179
+  },
+  "module_and_directory_structure": {
+    "ablation_total_files": 447,
+    "ablation_subdirectories": {
+      "analyzers_total_py": 343,
+      "analyzers_non_init_py": 340,
+      "core_files": 29,
+      "ibm_zos_files": 16,
+      "ibm_timi_files": 9,
+      "zoe_stem_files": 9,
+      "zoe_stem_list": [
+        "__init__.py",
+        "agent_provider.py",
+        "amazon_models.py",
+        "cellgemma_re.py",
+        "eliza_gear1.py",
+        "metacognition.py",
+        "router.py",
+        "safety_net.py",
+        "zoe_os_runtime.py"
+      ],
+      "parsers_files": 8,
+      "data_files": 6,
+      "hpux_files": 6,
+      "export_files": 3,
+      "m88k_files": 3,
+      "docs_files": 2,
+      "profiles_files": 2,
+      "sunos_files": 2,
+      "integrations_files": 1,
+      "root_modules": [
+        "cli.py",
+        "headless.py",
+        "module_builder.py",
+        "a11y_cli.py",
+        "emblem.py",
+        "pixel_bridge.py",
+        "tiers.py",
+        "__init__.py"
+      ]
+    },
+    "modules_total_py": 103,
+    "modules_non_init_py": 102,
+    "sweeps_total_py": 15,
+    "sweeps_non_init_py": 14,
+    "gem_lab_total_files": 109,
+    "docs_total_files": 760,
+    "docs_reference_modules_md": 620,
+    "docs_capability_audit_files": 41,
+    "docs_i18n_files": 32,
+    "docs_reference_anomalies": 21,
+    "docs_workflows": 9,
+    "capability_audit_summary_baseline": {
+      "audited_version": "2.86.0",
+      "audit_date": "2026-10-24",
+      "non_test_non_init_code_files": 407,
+      "granular_audited_capability_records": 402,
+      "domain_groups": 10,
+      "group_record_counts": [
+        36,
+        39,
+        38,
+        17,
+        100,
+        19,
+        88,
+        30,
+        18,
+        17
+      ]
+    },
+    "zoe_total_files": 893,
+    "zoe_components_lock": {
+      "schema_version": 1,
+      "identity": "ZOE is allgems",
+      "zoe_baseline": "f30c981",
+      "locked_component_count": 9,
+      "components": [
+        {
+          "name": "ablation",
+          "path": "components/ablation",
+          "revision": "b56f91e4c54cfd996bceea63a38d8136dc1e689f",
+          "archive_file_count": 447
+        },
+        {
+          "name": "graphics-environment-manager",
+          "path": "components/graphics-environment-manager",
+          "revision": "e63f6a7b84c2e8fffc0fcf01001986ae928f66b5",
+          "archive_file_count": 220
+        },
+        {
+          "name": "gem-helen",
+          "path": "components/gem-helen",
+          "revision": "55fb1e494662e9b69e964ac2f9df41724cffeb0c",
+          "archive_file_count": 15
+        },
+        {
+          "name": "brain-gem",
+          "path": "components/brain-gem",
+          "revision": "ed819c2824a55b019a532f4fa2cb440532030127",
+          "archive_file_count": 29
+        },
+        {
+          "name": "cerotto",
+          "path": "components/cerotto",
+          "revision": "5e2f0c06f1c9b6f6fe7d2489175ce89e7abb6ec4",
+          "archive_file_count": 89
+        },
+        {
+          "name": "next-token-predictability",
+          "path": "components/next-token-predictability",
+          "revision": "83b89a385aa4e67fb0c1b60ba30a21efcc0e50f9",
+          "archive_file_count": 283
+        },
+        {
+          "name": "kevlar",
+          "path": "components/kevlar",
+          "revision": "8ac3e0181e98572d6c41f964385393aa441a5f2a",
+          "archive_file_count": 20
+        },
+        {
+          "name": "pdf-signature-toolkit",
+          "path": "components/pdf-signature-toolkit",
+          "revision": "1198165962958c5132130f3854626ff39c333941",
+          "archive_file_count": 9
+        },
+        {
+          "name": "Chalkboard",
+          "path": "components/Chalkboard",
+          "revision": "63646eb15737d822316073ba1f2114c608571c72",
+          "archive_file_count": 3
+        }
+      ]
+    },
+    "zoe_guiai_lab": {
+      "total_files": 158,
+      "subdirectories": {
+        "guiai": 61,
+        "docs": 48,
+        "metrix": 13,
+        "stress": 12,
+        "packaging": 10,
+        "licenses": 4
+      },
+      "root_docs": [
+        "GEM.md",
+        "GEM-VISION.md",
+        "HARDENING.md",
+        "INSTALL.md",
+        "README.md"
+      ]
+    }
+  },
+  "isa_targets_37": {
+    "total_count": 37,
+    "breakdown": {
+      "native_cpus": 21,
+      "automotive_ecus": 6,
+      "fpga_and_silicon": 2,
+      "vms_and_runtimes": 8
+    },
+    "groups": {
+      "native_cpus": [
+        "x86-32",
+        "x86-64",
+        "ARM32",
+        "ARM64",
+        "Thumb-2",
+        "MIPS32",
+        "MIPS64",
+        "nanoMIPS",
+        "PPC32",
+        "PPC64",
+        "PPC476",
+        "RISC-V RV32",
+        "RISC-V RV64",
+        "Alpha AXP",
+        "Synopsys ARC",
+        "LoongArch64",
+        "PA-RISC",
+        "SunOS SPARC",
+        "z/OS S/390",
+        "Motorola M88K",
+        "MCS-51 / 8051"
+      ],
+      "automotive_ecus": [
+        "TriCore",
+        "C166 / C167",
+        "V850 / RH850",
+        "M68K / CPU32",
+        "Renesas SH-2A",
+        "TI TMS320C28x"
+      ],
+      "fpga_and_silicon": [
+        "MicroBlaze",
+        "Versal & ZynqMP"
+      ],
+      "vms_and_runtimes": [
+        "Android DEX+JNI",
+        "Java JVM",
+        "HarmonyOS ArkTS",
+        "Erlang BEAM",
+        "MicroPython",
+        "Python Bytecode",
+        "IBM TIMi/SAVF",
+        "TclPro (.tbc)"
+      ]
+    }
+  },
+  "zoe_safety_net_and_security": {
+    "contract": "ablation-zoe-safety-net/v1",
+    "features": [
+      {
+        "id": "nfkd_homoglyph_normalization",
+        "source": "ablation/zoe_stem/metacognition.py",
+        "detail": "NFKD/NFKC Unicode normalization and homoglyph translation prior to constitutional/shell directive detection"
+      },
+      {
+        "id": "untrusted_binary_fencing",
+        "source": "ablation/zoe_stem/safety_net.py",
+        "detail": "fence_untrusted_context() wraps untrusted binary artifacts in [UNTRUSTED_BINARY_CONTEXT] ... [/UNTRUSTED_BINARY_CONTEXT]"
+      },
+      {
+        "id": "shell_false_execution_boundary",
+        "source": "ablation/zoe_stem/safety_net.py & metacognition.py",
+        "detail": "resolve_execution_boundary() enforces shell=False, max_external_actions=0, and user_agent_own_risk=True for external BYO runtimes"
+      },
+      {
+        "id": "loopback_ssrf_validation",
+        "source": "ablation/zoe_stem/router.py",
+        "detail": "ALLOWED_LOOPBACK_HOSTS restricted to {'127.0.0.1', 'localhost', '::1'} over http/https"
+      },
+      {
+        "id": "ordered_outbound_dlp",
+        "source": "ablation/zoe_stem/amazon_models.py & safety_net.py",
+        "detail": "Ordered _SECRET_REDACT_PATTERNS (PRIVATE_KEY_PEM, AWS_ACCESS_KEY, GITHUB_TOKEN, API_KEY_PREFIX, BEARER_TOKEN) scrubbed to [REDACTED_SECRET]"
+      },
+      {
+        "id": "cnsa2_merkle_receipt_chain",
+        "source": "ablation/zoe_stem/zoe_os_runtime.py",
+        "detail": "MerkleReceiptChain emits thread-safe chained 96-hex-char SHA-384 receipts with advisory fcntl.flock JSONL persistence"
+      },
+      {
+        "id": "headless_sarif_210",
+        "source": "ablation/headless.py",
+        "detail": "HeadlessEngine emits batch JSON and SARIF 2.1.0 output pinned with SHA-384 Merkle receipt prefixes"
+      },
+      {
+        "id": "cellgemma_residual_cfg_min_cut",
+        "source": "ablation/zoe_stem/cellgemma_re.py",
+        "detail": "CellGemmaResidualAnalyzer performs 20-primitive Stage-0 CRT/libc/RTOS mean-shift subtraction (DEFAULT_RUNTIME_BASELINE), Cooper-Harvey-Kennedy dominators, and Edmonds-Karp CFG min-cut (CFGMinCutDominatorEngine)"
+      },
+      {
+        "id": "cryptanalysis_observatory_38_families",
+        "source": "ablation/zoe_stem/zoe_os_runtime.py, ablation/tiers.py, modules/crypto_audit.py, ablation/analyzers/crypto_pattern_detector.py",
+        "detail": "38-family Cryptanalysis Observatory plus deprecated cipher and PS3/RXVM crypto detectors"
+      },
+      {
+        "id": "nine_sisters_honeycomb_council",
+        "source": "ablation/zoe_stem/zoe_os_runtime.py",
+        "detail": "NINE_SISTERS hexagonal grid: Zoe (0,0), Gemma (0,-1), Tosi (1,-1), Mono (2,-1), Tetra (1,0), Eliza (0,1), Sage (-1,1), Flora (-2,1), Lumen (-1,0)"
+      },
+      {
+        "id": "forge_alt_m_module_builder",
+        "source": "ablation/module_builder.py",
+        "detail": "Alt+M live module builder supporting scanner, parser, taint, and analyzer templates with two-pass AST validation, fcntl.flock locking, and SHA-256 registry pinning"
+      },
+      {
+        "id": "accessibility_cli_and_emblem",
+        "source": "ablation/a11y_cli.py & ablation/emblem.py",
+        "detail": "Honors --accessible, --no-color, NO_COLOR, CLICOLOR=0, TERM=dumb, ABLATION_ACCESSIBLE=1 with semantic [PASS]/[WARN]/[FAIL]/[INFO] tags and ruby-sprout terminal emblem fallback"
+      }
+    ],
+    "ip_locked_internals_note": "Upstream safety_net.py references [REDACTED_AUTONOMY_EQUATION], [REDACTED_ACCESSIBLE_VOLUME_SYMBOL], and [REDACTED_WEIGHTED_FUNCTIONAL]; all formulas and threshold constants are stripped from public portal deliverables."
+  },
+  "checksums_txt": {
+    "source": "ablation-main/CHECKSUMS.txt",
+    "entries": [
+      {
+        "sha256": "ab57c94d05449f646dfe8150e8b697622b96670a614779649279120150d0734f",
+        "artifact": "ablation-2.94.0.tar.gz"
+      },
+      {
+        "sha256": "7c4dc4253ac78f19be096a03184cf1c8281605381aa689b62b568ec947571dea",
+        "artifact": "ablation-2.95.0.tar.gz"
+      }
+    ]
+  },
+  "pricing_reconciliation": {
+    "upstream_archive": {
+      "sources": [
+        "ablation-main/README.md",
+        "ablation-main/ablation/tiers.py"
+      ],
+      "contract": "ablation-tiers/v2",
+      "edition_name": "Ablation Perpetual",
+      "price_usd": 500,
+      "billing": "one-time purchase",
+      "free_tier_available": false,
+      "subscriptions_available": false,
+      "teams_included": true
+    },
+    "public_portal_standard": {
+      "source": "nuclide-research.com/buy/ & Source 1 portal",
+      "free_tier_available": false,
+      "editions": [
+        {
+          "id": "tier-ablation-home",
+          "name": "Ablation Home",
+          "price": "$2,499 / yr",
+          "scope": "Non-commercial 1 seat locked"
+        },
+        {
+          "id": "tier-ablation-essential",
+          "name": "Ablation Essential",
+          "price": "$6,999 / yr",
+          "scope": "Commercial named seat"
+        },
+        {
+          "id": "tier-ablation-expert",
+          "name": "Ablation Expert",
+          "price": "$19,999 / yr",
+          "scope": "Air-gapped 6-pack + CellGemma"
+        },
+        {
+          "id": "tier-ablation-ultimate",
+          "name": "Ablation Ultimate",
+          "price": "$39,999 / yr",
+          "scope": "All 37+ local ISAs + Headless CI/CD"
+        }
+      ],
+      "addons": [
+        {
+          "name": "Teams Collaboration",
+          "price": "+$4,999 / yr",
+          "eligible": [
+            "Expert",
+            "Ultimate"
+          ]
+        },
+        {
+          "name": "Floating Seat Server",
+          "price": "+$9,999 / yr",
+          "eligible": [
+            "Expert",
+            "Ultimate"
+          ]
+        }
+      ],
+      "bundle_credit": "Optional 15% Zoe bundle credit in /buy/"
+    },
+    "public_portal_policy": "Public portals ship exclusively the $2,499-$39,999/yr enterprise editions + Teams/Floating add-ons and omit $0/free tiers, Ablation Perpetual, and $500 one-time references."
+  },
+  "story_and_walkthrough_provenance": {
+    "verified_claims": [
+      {
+        "claim": "885 functions swept in ~35s down to 5-10 confirmed taint paths",
+        "status": "VERIFIED",
+        "evidence": "ablation-main/docs/workflows/fortinet-firmware.md (lines 84, 92) + ablation-main/docs/CHANGELOG.md (line 1707)"
+      },
+      {
+        "claim": "SemanticSearcher builds behavioral embeddings in ~35s for 19,000 functions on CPU",
+        "status": "VERIFIED",
+        "evidence": "ablation-main/docs/getting-started.md (line 90)"
+      },
+      {
+        "claim": "37+ supported ISAs (21 Native CPUs + 6 Automotive ECUs + 2 FPGAs + 8 VMs/Runtimes = 37)",
+        "status": "VERIFIED",
+        "evidence": "ablation-main/README.md (line 5, 78-116), ablation/tiers.py (lines 32, 35), ablation/headless.py (line 3), ablation/zoe_stem/zoe_os_runtime.py (line 280), docs/COMMERCIAL-AND-MONETIZATION.md (line 5)"
+      },
+      {
+        "claim": "11 BinFuse semantic opcode categories (+ OTHER_OP = 12 indices 0..11)",
+        "status": "VERIFIED",
+        "evidence": "ablation-main/ablation/analyzers/semantic_search.py (line 7) and ablation/analyzers/opseq.py (lines 8-20, 47)"
+      },
+      {
+        "claim": "16+ ISA static taint tracking + Z3 PathSolver branch feasibility",
+        "status": "VERIFIED_WITH_FRAMING",
+        "evidence": "33 taint files under ablation/analyzers/ (25 taint_tracker*.py + tainted_string_tracker.py + 7 specialized trackers), docs/reference-modules/binary-lifting.md (line 42 cites 16 ISAs structural backends), modules/path_solver.py + docs/reference-modules/finding-validation.md (line 47 documents bounded Z3 BitVec execution on x86-64)",
+        "framing_requirement": "Frame as '16+ ISA static taint tracking + Z3 PathSolver feasibility' rather than claiming native Z3 symbolic execution across all 16 ISAs"
+      },
+      {
+        "claim": "RODATA_CONST pruning + 20-primitive Stage-0 boilerplate subtraction + Cooper-Harvey-Kennedy dominators + Edmonds-Karp CFG min-cut",
+        "status": "VERIFIED",
+        "evidence": "ablation/analyzers/sink_arg_classifier.py (RODATA_CONST) and ablation/zoe_stem/cellgemma_re.py (DEFAULT_RUNTIME_BASELINE 20 primitives + CFGMinCutDominatorEngine)"
+      },
+      {
+        "claim": "attr_list_add_impl cross-version implementation-variant corpus (28 binary versions, 9.2.4 to 9.22.x) + VersionTracker 3-stage pipeline + Cisco PSIRT CVE track record",
+        "status": "VERIFIED",
+        "evidence": "ablation/analyzers/version_delta.py (lines 66-176, 847-875: ERA_DISCRIMINATOR_ANCHORS across 28 binary versions, variants v1/v2a/v2b_short/v2b_long/v2c; explicitly notes impl_variant classifies implementation variants rather than patched/unpatched state directly) and README.md (lines 387-397: Cisco PSIRT adoption + CVE-2026-76420, CVE-2026-76412, CVE-2026-76413, CVE-2026-76447, CVE-2026-20241)"
+      }
+    ],
+    "unverified_claims_excluded_from_public_surfaces": [
+      {
+        "claim": "60%+ boilerplate reduction",
+        "zip_matches": 0,
+        "action": "Exclude from public deliverables; replace with verified RODATA_CONST pruning + 20-primitive Stage-0 subtraction + Edmonds-Karp min-cut"
+      },
+      {
+        "claim": "118 -> 42 blocks (-64%)",
+        "zip_matches": 0,
+        "action": "Exclude from public deliverables"
+      },
+      {
+        "claim": "33 versions (attr_list_add_impl)",
+        "zip_matches": 0,
+        "action": "Replace with verified 28-binary-version corpus (9.2.4 to 9.22.x) in version_delta.py"
+      },
+      {
+        "claim": "50-94 MB opaque binary / under 2 minutes",
+        "zip_matches": 0,
+        "action": "Exclude unverified size/time claim; cite verified 885 functions in ~35s and 19,000 functions in ~35s"
+      },
+      {
+        "claim": "Jaccard ~0.11-0.19 / ~0.96-0.97 / ~0.21",
+        "zip_matches": 0,
+        "action": "Exclude unverified era Jaccard intervals from public deliverables"
+      },
+      {
+        "claim": "ARM64 FTD 10.0 / 1200 Homolog 0.82 (5.9x)",
+        "zip_matches": 0,
+        "action": "Exclude unverified homolog score/multiplier from public deliverables"
+      },
+      {
+        "claim": "580 firmware updates",
+        "zip_matches": 0,
+        "action": "Exclude from public deliverables"
+      }
+    ]
+  },
+  "source1_html_comparison": {
+    "v1_baseline": {
+      "bytes": 491247,
+      "chars": 490867,
+      "lines": 2422,
+      "newlines": 2421,
+      "headings": {
+        "h1": 1,
+        "h2": 14,
+        "h3": 26,
+        "h4": 1,
+        "total": 42
+      },
+      "static_style_attrs": 75,
+      "js_dynamic_style_props": 52,
+      "u2014_em_dashes": 18,
+      "accessible_volume_symbol_count": 10,
+      "bicameral_case_insensitive_count": 27
+    },
+    "v2_canonical": {
+      "bytes": 508571,
+      "chars": 508137,
+      "lines": 2649,
+      "newlines": 2648,
+      "headings": {
+        "h1": 1,
+        "h2": 15,
+        "h3": 28,
+        "h4": 1,
+        "total": 45
+      },
+      "sections": 8,
+      "catalog_stats": {
+        "domains": 10,
+        "capabilities": 135,
+        "analyzers": 343,
+        "domain_modules": 102,
+        "sweeps": 14,
+        "reference_docs": 620,
+        "known_anomalies": 21,
+        "workflows": 9,
+        "standards_frameworks": 8,
+        "standards_met": 32,
+        "isas": 37
+      },
+      "catalog_capability_domains_count": 10,
+      "catalog_doc_guides_count": 10,
+      "catalog_reference_modules_count": 620,
+      "pipeline_counts": {
+        "mods": 69,
+        "stages": 9,
+        "links": 69
+      },
+      "aux_counts": {
+        "svgs": 6,
+        "isa_targets": 37,
+        "bench_samples": 4,
+        "ablation_modes": 5,
+        "ablation_tiers": 4,
+        "setup_os": 3,
+        "forge_presets": 4,
+        "safe_code_sop": 10,
+        "drive_archives": 11
+      },
+      "leaks_and_hygiene": {
+        "u2014_em_dashes": 28,
+        "mdash_entities": 0,
+        "accessible_volume_symbol_count": 12,
+        "bicameral_case_insensitive_count": 33,
+        "drive_url_count": 29,
+        "sites_url_count": 3,
+        "broken_https_triple_slash_count": 1,
+        "loopback_cli_ref_count": 2,
+        "apk_mentions_count": 3,
+        "download_token_matches": 18,
+        "download_whole_word_matches": 7,
+        "create_object_url_count": 1,
+        "free_substring_matches": 18,
+        "free_whole_word_matches": 15,
+        "zero_dollar_or_free_tier_count": 0,
+        "static_style_attrs": 93,
+        "js_dynamic_style_props": 55,
+        "third_party_vendor_leaks_in_origin_lens": [
+          "[REDACTED_CLOUD_DRIVE_PHRASE]",
+          "[REDACTED_AI_VENDOR_DOC]"
+        ],
+        "personal_names_count": 0
+      }
+    }
+  }
+}

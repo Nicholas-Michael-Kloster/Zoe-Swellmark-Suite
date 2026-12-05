@@ -1,7 +1,7 @@
 # Zero-Downtime Squarespace DNS to Google Sites Cutover Guide
 
 **Target Production Domain:** `https://www.nuclide-research.com` (with apex `https://nuclide-research.com` 301 redirect)
-**Pinned Source Commit:** `542adf91324fcc7baed6c19397f6b446bb03ce01`
+**Pinned Source Commit:** `0984e1990a22111381ce618987a1bdf50f09dd5c`
 **DNS Registrar / Host:** Squarespace Domains
 **Previous Static Host:** GitHub Pages (`nuclide-research.com` `CNAME`)
 **Target Host:** Google Sites (`ghs.googlehosted.com`)
@@ -18,12 +18,12 @@ Follow these five steps strictly in order to transition `nuclide-research.com` f
 
 ---
 
-## Step 1: Build & Verify All 20 Pages in the Draft Google Site
+## Step 1: Build & Verify All 21 Pages in the Draft Google Site
 
 Before touching DNS or GitHub Pages:
 
-1. Complete the theme, branding, announcement banner, constitutional footer, 7+13 navigation structure, and 20 Full Page Embeds using `docs/GOOGLE_SITES_THEME_AND_ASSEMBLY_GUIDE.md`.
-2. Open Google Sites **Preview** and test all 20 routes at both Desktop (`1440px`) and Mobile (`390px`) widths:
+1. Complete the theme, branding, announcement banner, constitutional footer, 7+14 navigation structure, and 21 Full Page Embeds using `docs/GOOGLE_SITES_THEME_AND_ASSEMBLY_GUIDE.md`.
+2. Open Google Sites **Preview** and test all 21 routes at both Desktop (`1440px`) and Mobile (`390px`) widths:
    - `Home` (`/home` as homepage `/`)
    - `Zoe` (`/zoe`)
    - `Slides` (`/slides`)
@@ -31,7 +31,7 @@ Before touching DNS or GitHub Pages:
    - `Ablation + GEM` (`/ablation`)
    - `Buy & Download` (`/buy`)
    - `Values` (`/values`)
-   - All 13 showcase routes: `/tomography-arena`, `/poetic-resonance`, `/gam1-biomechanics`, `/edge-stack`, `/am1-vessel`, `/autonomy64`, `/universal-kernel`, `/gem1986`, `/blueprint`, `/zoe-identity`, `/unified-architecture`, `/research-universe`, `/aza-studio-v3`
+   - All 14 nested subpages: `/tomography-arena`, `/poetic-resonance`, `/gam1-biomechanics`, `/edge-stack`, `/am1-vessel`, `/autonomy64`, `/universal-kernel`, `/gem1986`, `/blueprint`, `/zoe-identity`, `/unified-architecture`, `/research-universe`, `/aza-studio-v3`, `/ablation-v3`
 3. Confirm:
    - Zero console errors or blank embed frames.
    - Interactive controls (Decision Demo, Storyboard, Slide Deck, Package Configurator, `#themeToggle`) function properly inside the draft preview.
@@ -142,7 +142,7 @@ Allow 10 to 30 minutes for DNS propagation and Google managed TLS certificate pr
    curl -I https://nuclide-research.com/
    # Expected: HTTP 301 Location: https://www.nuclide-research.com/
    ```
-3. **20-Route Availability Audit (Zero 404s):**
+3. **21-Route Availability Audit (Zero 404s):**
    Verify every canonical route returns HTTP `200` and renders cleanly in a private/incognito browser window:
    - [ ] `https://www.nuclide-research.com/`
    - [ ] `https://www.nuclide-research.com/zoe`
@@ -164,6 +164,7 @@ Allow 10 to 30 minutes for DNS propagation and Google managed TLS certificate pr
    - [ ] `https://www.nuclide-research.com/unified-architecture`
    - [ ] `https://www.nuclide-research.com/research-universe`
    - [ ] `https://www.nuclide-research.com/aza-studio-v3`
+   - [ ] `https://www.nuclide-research.com/ablation-v3`
 4. **Cross-Page Navigation & Invariants Audit:**
    - Click internal links from `Home` and `Autonomy Lab` to confirm `target="_top"` transitions cleanly within `https://www.nuclide-research.com/<slug>`.
    - Confirm `#themeToggle` (`Nocturnal` / `Vellum`) works on live pages.

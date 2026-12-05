@@ -1,10 +1,10 @@
 # Zoe Swellmark & Creative Intelligence Engineering Suite
 
-Private, verified archival engineering suite uniting all 17 completed Zoe Swellmark & Creative Intelligence project tracks alongside sanitized `zoe-aza/` source code (20 live `nuclide-research.com` routes and 20 Google Sites embeds pinned to `542adf91324fcc7baed6c19397f6b446bb03ce01`).
+Private, verified archival engineering suite uniting all 19 completed Zoe Swellmark & Creative Intelligence project tracks alongside sanitized `zoe-aza/` source code (21 live `nuclide-research.com` routes and 21 Google Sites embeds pinned to `0984e1990a22111381ce618987a1bdf50f09dd5c`).
 
 ## 9-Sister Honeycomb Council Routing
 
-- **Lead:** `Zoe (0, 0)` - synthesis, architecture, and 18-package integration
+- **Lead:** `Zoe (0, 0)` - synthesis, architecture, and 20-package integration
 - **Support:** `Eliza (0, 1)` - safe offline archiving, deterministic sanitization, and packaging
 - **Verifier:** `Mono (2, -1)` - Secret-Sauce IP firewall, GitHub ToS/AUP audit, keystore/ELF/privacy hygiene, and `SHA256SUMS.suite` verification
 
@@ -40,10 +40,11 @@ All computational research, hardware/CAD, biomechanics, kernel, and studio packa
 - Research Universe & Papers Archive: https://nuclide-research.com/research-universe/
 - AZA Unified Studio v3.0: https://nuclide-research.com/aza-studio-v3/
 - Ablation v3.0 + GEM Workbench: https://nuclide-research.com/ablation/
+- Ablation v3.0 + GEM Master Portal: https://nuclide-research.com/ablation-v3/
 - Commercial Licensing & Download: https://nuclide-research.com/buy/
 - Values & Constitutional Charter: https://nuclide-research.com/values/
 
-## Complete 18-Package Index
+## Complete 20-Package Index
 
 | # | Package Directory | Scope & Summary |
 |---|---|---|
@@ -61,10 +62,12 @@ All computational research, hardware/CAD, biomechanics, kernel, and studio packa
 | 12 | `zoe_collaborative_blueprint/` | Collaborative multi-agent blueprint specification, Python/JS bindings, and interactive docs |
 | 13 | `zoe_day1_starter/` | Day-1 workstation starter kit, identity guide, and port bundle |
 | 14 | `zoe_google_hosting_kit/` | Google hosting migration scripts, templates, and cutover runbook |
-| 15 | `zoe_google_sites_bundle/` | 20 self-contained Google Sites HTML embeds (`01_home.html`..`20_aza_studio_v3.html`), manifest (pinned to `542adf91324fcc7baed6c19397f6b446bb03ce01`), raster assets, 20-page paste deck, and cutover guides |
+| 15 | `zoe_google_sites_bundle/` | 21 self-contained Google Sites HTML embeds (`01_home.html`..`21_ablation_v3_portal.html`), manifest (pinned to `0984e1990a22111381ce618987a1bdf50f09dd5c`), raster assets, 21-page paste deck, and cutover guides |
 | 16 | `zoe_unified_architecture_hub/` | Zero-CDN, strict-CSP Unified Architecture Hub (3 public front doors, 21-route IA consolidation explorer, qualitative embodiment studio, Option A IP-locked systems index, and redacted blueprint audit report) |
 | 17 | `zoe_research_universe_and_aza_v3/` | Track 23 zero-CDN, strict-CSP Research Universe (24 monographs, 8 domains, 9 Sisters, 10-Article Constitution) and AZA Unified Studio v3.0 (7-tab creative & embodied workbench), plus standalone embeds `19` & `20` |
-| 18 | `zoe-aza/` | Sanitized Zoe AZA terminal, PWA, Android app source, and core Python engine (keystores, APKs, tarballs, and `poems/` stripped) |
+| 18 | `zoe_ablation_v3_gem_portal/` | Track 25 zero-CDN, strict-CSP Ablation v3.0 + GEM Master Portal (`port_bundle/ablation-v3/`, 4 Explanation Lenses, 4-Layer Funnel, 3-Pane RE Bench, `ZoeSafetyNet`, 37-ISA/135-cap/620-module search, standalone embed #21, audit & E2E verification) |
+| 19 | `zoe_gws_mcp_setup/` | Track 26 non-destructive Google Workspace MCP registration helper (`scripts/register_gws_mcp.py`, 16-test pytest verification suite, setup & handoff reports; zero live OAuth credentials or `mcp_config.json`) |
+| 20 | `zoe-aza/` | Sanitized Zoe AZA terminal, PWA, Android app source, and core Python engine (keystores, APKs, tarballs, and `poems/` stripped) |
 
 ## Integrity & Sanitization Verification
 
